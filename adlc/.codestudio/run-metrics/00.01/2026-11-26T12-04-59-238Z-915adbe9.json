@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 2,
+  "methodologyKey": "code-studio-adlc",
+  "methodologyVersion": "4.1.0",
+  "activityDisplayId": "00.01",
+  "runId": "2026-11-26T12-04-59-238Z-915adbe9",
+  "scopeKey": null,
+  "operation": "run",
+  "cycleId": "PLAN-PROJECT-001",
+  "startedAt": "2026-11-26T12:04:59.238Z",
+  "activityId": "00.01",
+  "endedAt": "2026-11-26T12:07:17.347Z",
+  "elapsedMs": 138109,
+  "completionState": "completed",
+  "tokens": {
+    "prompt": null,
+    "cachedPrompt": null,
+    "uncachedPrompt": null,
+    "completion": null,
+    "total": null,
+    "source": "runtime-not-exposed"
+  },
+  "activityIncrementalTokenAccounting": {
+    "tokenAccountingMethod": "AIT-v1",
+    "modelCalls": null,
+    "activityIncrementalTokens": null,
+    "uncachedPromptTokens": null,
+    "completionTokens": null
+  },
+  "modelCalls": null
+}

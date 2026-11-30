@@ -1,0 +1,2123 @@
+{
+  "schemaVersion": 1,
+  "instanceKind": "project-methodology-workflows",
+  "prompt": "What do you want to do?",
+  "defaultWorkflowId": "develop-solution",
+  "methodology": {
+    "key": "code-studio-adlc",
+    "version": "4.1.0"
+  },
+  "project": {
+    "key": "delivery-governance-platform",
+    "name": "Delivery Governance Platform"
+  },
+  "instances": [
+    {
+      "instanceId": "delivery-governance-platform:plan-project:available",
+      "workflowId": "plan-project",
+      "title": "Plan Project",
+      "description": "Establish project intake and approve the combined Requirements and Flow baseline that Design will consume.",
+      "category": "Planning",
+      "default": false,
+      "disabled": false,
+      "recommendedNextWorkflowId": "design-solution",
+      "status": "available",
+      "scope": {
+        "kind": "project",
+        "id": "delivery-governance-platform"
+      },
+      "progress": {
+        "completedRequiredSteps": 0,
+        "requiredSteps": 2
+      },
+      "steps": [
+        {
+          "stepId": "plan-project-01",
+          "sequence": 1,
+          "targetKind": "activity",
+          "stageId": "00-project-intake",
+          "stageName": "Project Intake",
+          "activityId": "01-intake-analysis",
+          "activityDisplayId": "00.01",
+          "activityName": "Intake Classification",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "plan-project-02",
+          "sequence": 2,
+          "targetKind": "activity",
+          "stageId": "01-plan",
+          "stageName": "Plan",
+          "activityId": "01-requirements-and-flow",
+          "activityDisplayId": "01.01",
+          "activityName": "Requirements And Flow Definition",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        }
+      ]
+    },
+    {
+      "instanceId": "delivery-governance-platform:plan-project:project:delivery-governance-platform:cycle:PLAN-PROJECT-001",
+      "workflowId": "plan-project",
+      "title": "Plan Project",
+      "description": "Establish project intake and approve the combined Requirements and Flow baseline that Design will consume.",
+      "category": "Planning",
+      "default": false,
+      "disabled": false,
+      "recommendedNextWorkflowId": "design-solution",
+      "status": "complete",
+      "activatedAt": "2026-11-26T12:02:01.562Z",
+      "cycleId": "PLAN-PROJECT-001",
+      "fulfillmentMode": "executed",
+      "scope": {
+        "kind": "project",
+        "id": "delivery-governance-platform"
+      },
+      "progress": {
+        "completedRequiredSteps": 2,
+        "requiredSteps": 2
+      },
+      "steps": [
+        {
+          "stepId": "plan-project-01",
+          "sequence": 1,
+          "targetKind": "activity",
+          "stageId": "00-project-intake",
+          "stageName": "Project Intake",
+          "activityId": "01-intake-analysis",
+          "activityDisplayId": "00.01",
+          "activityName": "Intake Classification",
+          "required": true,
+          "status": "complete",
+          "fulfillmentMode": "executed",
+          "operation": "run",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "plan-project-02",
+          "sequence": 2,
+          "targetKind": "activity",
+          "stageId": "01-plan",
+          "stageName": "Plan",
+          "activityId": "01-requirements-and-flow",
+          "activityDisplayId": "01.01",
+          "activityName": "Requirements And Flow Definition",
+          "required": true,
+          "status": "complete",
+          "fulfillmentMode": "executed",
+          "operation": "run",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        }
+      ]
+    },
+    {
+      "instanceId": "delivery-governance-platform:design-solution:available",
+      "workflowId": "design-solution",
+      "title": "Design Solution",
+      "description": "Create the project-level process, architecture, quality, experience, and solution design foundations.",
+      "category": "Solution design",
+      "default": false,
+      "disabled": false,
+      "status": "available",
+      "scope": {
+        "kind": "project",
+        "id": "delivery-governance-platform"
+      },
+      "progress": {
+        "completedRequiredSteps": 0,
+        "requiredSteps": 5
+      },
+      "steps": [
+        {
+          "stepId": "design-solution-02",
+          "sequence": 1,
+          "targetKind": "activity",
+          "stageId": "02-design",
+          "stageName": "Design",
+          "activityId": "02-02-architecture-decisioning",
+          "activityDisplayId": "02.02",
+          "activityName": "High-Level Architecture",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "design-solution-03",
+          "sequence": 2,
+          "targetKind": "activity",
+          "stageId": "02-design",
+          "stageName": "Design",
+          "activityId": "qa-strategy",
+          "activityDisplayId": "02.03",
+          "activityName": "QA Strategy",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "design-solution-04",
+          "sequence": 3,
+          "targetKind": "activity",
+          "stageId": "02-design",
+          "stageName": "Design",
+          "activityId": "02-04-experience-design-system",
+          "activityDisplayId": "02.04",
+          "activityName": "Experience Design System",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "design-solution-05",
+          "sequence": 4,
+          "targetKind": "activity",
+          "stageId": "02-design",
+          "stageName": "Design",
+          "activityId": "02-05-solution-design",
+          "activityDisplayId": "02.05",
+          "activityName": "Solution Blueprint",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "design-solution-06",
+          "sequence": 5,
+          "targetKind": "activity",
+          "stageId": "02-design",
+          "stageName": "Design",
+          "activityId": "02-06-data-architecture",
+          "activityDisplayId": "02.06",
+          "activityName": "Data Architecture",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        }
+      ]
+    },
+    {
+      "instanceId": "delivery-governance-platform:design-solution:project:delivery-governance-platform:cycle:DESIGN-SOLUTION-001",
+      "workflowId": "design-solution",
+      "title": "Design Solution",
+      "description": "Create the project-level process, architecture, quality, experience, and solution design foundations.",
+      "category": "Solution design",
+      "default": false,
+      "disabled": false,
+      "status": "complete",
+      "activatedAt": "2026-11-26T12:16:20.233Z",
+      "cycleId": "DESIGN-SOLUTION-001",
+      "fulfillmentMode": "executed",
+      "scope": {
+        "kind": "project",
+        "id": "delivery-governance-platform"
+      },
+      "progress": {
+        "completedRequiredSteps": 5,
+        "requiredSteps": 5
+      },
+      "steps": [
+        {
+          "stepId": "design-solution-02",
+          "sequence": 1,
+          "targetKind": "activity",
+          "stageId": "02-design",
+          "stageName": "Design",
+          "activityId": "02-02-architecture-decisioning",
+          "activityDisplayId": "02.02",
+          "activityName": "High-Level Architecture",
+          "required": true,
+          "status": "complete",
+          "fulfillmentMode": "executed",
+          "operation": "run",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "design-solution-03",
+          "sequence": 2,
+          "targetKind": "activity",
+          "stageId": "02-design",
+          "stageName": "Design",
+          "activityId": "qa-strategy",
+          "activityDisplayId": "02.03",
+          "activityName": "QA Strategy",
+          "required": true,
+          "status": "complete",
+          "fulfillmentMode": "executed",
+          "operation": "run",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "design-solution-04",
+          "sequence": 3,
+          "targetKind": "activity",
+          "stageId": "02-design",
+          "stageName": "Design",
+          "activityId": "02-04-experience-design-system",
+          "activityDisplayId": "02.04",
+          "activityName": "Experience Design System",
+          "required": true,
+          "status": "complete",
+          "fulfillmentMode": "executed",
+          "operation": "run",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "design-solution-05",
+          "sequence": 4,
+          "targetKind": "activity",
+          "stageId": "02-design",
+          "stageName": "Design",
+          "activityId": "02-05-solution-design",
+          "activityDisplayId": "02.05",
+          "activityName": "Solution Blueprint",
+          "required": true,
+          "status": "complete",
+          "fulfillmentMode": "executed",
+          "operation": "run",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "design-solution-06",
+          "sequence": 5,
+          "targetKind": "activity",
+          "stageId": "02-design",
+          "stageName": "Design",
+          "activityId": "02-06-data-architecture",
+          "activityDisplayId": "02.06",
+          "activityName": "Data Architecture",
+          "required": true,
+          "status": "complete",
+          "fulfillmentMode": "executed",
+          "operation": "run",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        }
+      ]
+    },
+    {
+      "instanceId": "delivery-governance-platform:create-product-backlog:available",
+      "workflowId": "create-product-backlog",
+      "title": "Product Backlog",
+      "description": "Create or refresh the governed project Product Backlog from approved requirements, architecture, QA, experience, and Solution Blueprint inputs.",
+      "category": "Planning",
+      "default": false,
+      "disabled": false,
+      "status": "available",
+      "scope": {
+        "kind": "project",
+        "id": "delivery-governance-platform"
+      },
+      "progress": {
+        "completedRequiredSteps": 0,
+        "requiredSteps": 1
+      },
+      "steps": [
+        {
+          "stepId": "create-product-backlog-01",
+          "sequence": 1,
+          "targetKind": "activity",
+          "stageId": "03-develop",
+          "stageName": "Develop",
+          "activityId": "product-backlog-management",
+          "activityDisplayId": "03.01",
+          "activityName": "Product Backlog Management",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        }
+      ]
+    },
+    {
+      "instanceId": "delivery-governance-platform:create-product-backlog:project:delivery-governance-platform:cycle:CREATE-PRODUCT-BACKLOG-001",
+      "workflowId": "create-product-backlog",
+      "title": "Product Backlog",
+      "description": "Create or refresh the governed project Product Backlog from approved requirements, architecture, QA, experience, and Solution Blueprint inputs.",
+      "category": "Planning",
+      "default": false,
+      "disabled": false,
+      "status": "complete",
+      "activatedAt": "2026-11-26T13:10:37.240Z",
+      "cycleId": "CREATE-PRODUCT-BACKLOG-001",
+      "fulfillmentMode": "executed",
+      "scope": {
+        "kind": "project",
+        "id": "delivery-governance-platform"
+      },
+      "progress": {
+        "completedRequiredSteps": 1,
+        "requiredSteps": 1
+      },
+      "steps": [
+        {
+          "stepId": "create-product-backlog-01",
+          "sequence": 1,
+          "targetKind": "activity",
+          "stageId": "03-develop",
+          "stageName": "Develop",
+          "activityId": "product-backlog-management",
+          "activityDisplayId": "03.01",
+          "activityName": "Product Backlog Management",
+          "required": true,
+          "status": "complete",
+          "fulfillmentMode": "executed",
+          "operation": "run",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        }
+      ]
+    },
+    {
+      "instanceId": "delivery-governance-platform:deliver-feature:available",
+      "workflowId": "deliver-feature",
+      "title": "Deliver a Feature",
+      "description": "Take a selected Feature through focused design, implementation, independent validation, and traceability.",
+      "category": "Product delivery",
+      "default": false,
+      "disabled": false,
+      "completionOutcome": {
+        "target": "workflow-scope",
+        "backlogStatus": "done"
+      },
+      "status": "available",
+      "scope": {
+        "kind": "feature"
+      },
+      "progress": {
+        "completedRequiredSteps": 0,
+        "requiredSteps": 13
+      },
+      "steps": [
+        {
+          "stepId": "deliver-feature-02",
+          "sequence": 1,
+          "targetKind": "activity",
+          "stageId": "02-design",
+          "stageName": "Design",
+          "activityId": "02-02-architecture-decisioning",
+          "activityDisplayId": "02.02",
+          "activityName": "High-Level Architecture",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "feature"
+          }
+        },
+        {
+          "stepId": "deliver-feature-03",
+          "sequence": 2,
+          "targetKind": "activity",
+          "stageId": "02-design",
+          "stageName": "Design",
+          "activityId": "qa-strategy",
+          "activityDisplayId": "02.03",
+          "activityName": "QA Strategy",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "feature"
+          }
+        },
+        {
+          "stepId": "deliver-feature-04",
+          "sequence": 3,
+          "targetKind": "activity",
+          "stageId": "02-design",
+          "stageName": "Design",
+          "activityId": "02-05-solution-design",
+          "activityDisplayId": "02.05",
+          "activityName": "Solution Blueprint",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "feature"
+          }
+        },
+        {
+          "stepId": "deliver-feature-05",
+          "sequence": 4,
+          "targetKind": "activity",
+          "stageId": "02-design",
+          "stageName": "Design",
+          "activityId": "02-06-data-architecture",
+          "activityDisplayId": "02.06",
+          "activityName": "Data Architecture",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "feature"
+          }
+        },
+        {
+          "stepId": "deliver-feature-06",
+          "sequence": 5,
+          "targetKind": "activity",
+          "stageId": "03-develop",
+          "stageName": "Develop",
+          "activityId": "03-02-screen-mock-planning",
+          "activityDisplayId": "03.02",
+          "activityName": "Screen Mock Planning",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "feature"
+          }
+        },
+        {
+          "stepId": "deliver-feature-07",
+          "sequence": 6,
+          "targetKind": "activity",
+          "stageId": "03-develop",
+          "stageName": "Develop",
+          "activityId": "03-03-generate-screen-mock",
+          "activityDisplayId": "03.03",
+          "activityName": "Generate Screen Mock Slices",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "backlog-item"
+          }
+        },
+        {
+          "stepId": "deliver-feature-10",
+          "sequence": 7,
+          "targetKind": "activity",
+          "stageId": "03-develop",
+          "stageName": "Develop",
+          "activityId": "implement-backlog-item",
+          "activityDisplayId": "03.06",
+          "activityName": "Implement Backlog Item",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "backlog-item"
+          }
+        },
+        {
+          "stepId": "deliver-feature-11",
+          "sequence": 8,
+          "targetKind": "activity",
+          "stageId": "05-test",
+          "stageName": "Test",
+          "activityId": "05-01-test-planning",
+          "activityDisplayId": "05.01",
+          "activityName": "Test Planning",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "feature"
+          }
+        },
+        {
+          "stepId": "deliver-feature-12",
+          "sequence": 9,
+          "targetKind": "activity",
+          "stageId": "05-test",
+          "stageName": "Test",
+          "activityId": "05-02-test-case-planning",
+          "activityDisplayId": "05.02",
+          "activityName": "Test Case Planning",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "feature"
+          }
+        },
+        {
+          "stepId": "deliver-feature-13",
+          "sequence": 10,
+          "targetKind": "activity",
+          "stageId": "05-test",
+          "stageName": "Test",
+          "activityId": "05-03-test-data-environment-readiness",
+          "activityDisplayId": "05.03",
+          "activityName": "Test Data And Environment Readiness",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "feature"
+          }
+        },
+        {
+          "stepId": "deliver-feature-14",
+          "sequence": 11,
+          "targetKind": "activity",
+          "stageId": "05-test",
+          "stageName": "Test",
+          "activityId": "05-04-implement-test-automation",
+          "activityDisplayId": "05.04",
+          "activityName": "Implement Test Automation",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "backlog-item"
+          }
+        },
+        {
+          "stepId": "deliver-feature-15",
+          "sequence": 12,
+          "targetKind": "activity",
+          "stageId": "05-test",
+          "stageName": "Test",
+          "activityId": "05-05-execute-tests",
+          "activityDisplayId": "05.05",
+          "activityName": "Execute Tests",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "backlog-item"
+          }
+        },
+        {
+          "stepId": "deliver-feature-16",
+          "sequence": 13,
+          "targetKind": "activity",
+          "stageId": "05-test",
+          "stageName": "Test",
+          "activityId": "05-07-test-exit-product-acceptance",
+          "activityDisplayId": "05.07",
+          "activityName": "Test Exit And Product Acceptance",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "feature"
+          }
+        }
+      ]
+    },
+    {
+      "instanceId": "delivery-governance-platform:deliver-user-story:available",
+      "workflowId": "deliver-user-story",
+      "title": "Deliver a User Story",
+      "description": "Take a selected User Story from backlog readiness through optional UI design, implementation, independent validation, and traceability. Screen mock activities apply only to UI-bearing stories.",
+      "category": "Product delivery",
+      "default": false,
+      "disabled": false,
+      "completionOutcome": {
+        "target": "workflow-scope",
+        "backlogStatus": "done"
+      },
+      "status": "available",
+      "scope": {
+        "kind": "backlog-item"
+      },
+      "progress": {
+        "completedRequiredSteps": 0,
+        "requiredSteps": 5
+      },
+      "steps": [
+        {
+          "stepId": "deliver-user-story-01",
+          "sequence": 1,
+          "targetKind": "activity",
+          "stageId": "03-develop",
+          "stageName": "Develop",
+          "activityId": "03-02-screen-mock-planning",
+          "activityDisplayId": "03.02",
+          "activityName": "Screen Mock Planning",
+          "required": false,
+          "status": "optional",
+          "scope": {
+            "kind": "feature"
+          }
+        },
+        {
+          "stepId": "deliver-user-story-02",
+          "sequence": 2,
+          "targetKind": "activity",
+          "stageId": "03-develop",
+          "stageName": "Develop",
+          "activityId": "03-03-generate-screen-mock",
+          "activityDisplayId": "03.03",
+          "activityName": "Generate Screen Mock Slices",
+          "required": false,
+          "status": "optional",
+          "scope": {
+            "kind": "backlog-item"
+          }
+        },
+        {
+          "stepId": "deliver-user-story-05",
+          "sequence": 4,
+          "targetKind": "activity",
+          "stageId": "03-develop",
+          "stageName": "Develop",
+          "activityId": "implement-backlog-item",
+          "activityDisplayId": "03.06",
+          "activityName": "Implement Backlog Item",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "backlog-item"
+          }
+        },
+        {
+          "stepId": "deliver-user-story-06",
+          "sequence": 5,
+          "targetKind": "activity",
+          "stageId": "05-test",
+          "stageName": "Test",
+          "activityId": "05-02-test-case-planning",
+          "activityDisplayId": "05.02",
+          "activityName": "Test Case Planning",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "backlog-item"
+          }
+        },
+        {
+          "stepId": "deliver-user-story-07",
+          "sequence": 6,
+          "targetKind": "activity",
+          "stageId": "05-test",
+          "stageName": "Test",
+          "activityId": "05-04-implement-test-automation",
+          "activityDisplayId": "05.04",
+          "activityName": "Implement Test Automation",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "backlog-item"
+          }
+        },
+        {
+          "stepId": "deliver-user-story-08",
+          "sequence": 7,
+          "targetKind": "activity",
+          "stageId": "05-test",
+          "stageName": "Test",
+          "activityId": "05-05-execute-tests",
+          "activityDisplayId": "05.05",
+          "activityName": "Execute Tests",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "backlog-item"
+          }
+        },
+        {
+          "stepId": "deliver-user-story-09",
+          "sequence": 8,
+          "targetKind": "activity",
+          "stageId": "05-test",
+          "stageName": "Test",
+          "activityId": "05-07-test-exit-product-acceptance",
+          "activityDisplayId": "05.07",
+          "activityName": "Test Exit And Product Acceptance",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "backlog-item"
+          }
+        }
+      ]
+    },
+    {
+      "instanceId": "delivery-governance-platform:fix-defect:available",
+      "workflowId": "fix-defect",
+      "title": "Fix a Defect",
+      "description": "Triage, plan, remediate, retest, and close a governed Defect without replaying unrelated lifecycle work.",
+      "category": "Remediation",
+      "default": false,
+      "disabled": false,
+      "completionOutcome": {
+        "target": "workflow-scope",
+        "backlogStatus": "done"
+      },
+      "status": "available",
+      "scope": {
+        "kind": "defect"
+      },
+      "progress": {
+        "completedRequiredSteps": 0,
+        "requiredSteps": 5
+      },
+      "steps": [
+        {
+          "stepId": "fix-defect-01",
+          "sequence": 1,
+          "targetKind": "activity",
+          "stageId": "05-test",
+          "stageName": "Test",
+          "activityId": "05-06-defect-triage-remediation-planning",
+          "activityDisplayId": "05.06",
+          "activityName": "Defect Triage And Remediation Planning",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "defect"
+          }
+        },
+        {
+          "stepId": "fix-defect-03",
+          "sequence": 2,
+          "targetKind": "activity",
+          "stageId": "03-develop",
+          "stageName": "Develop",
+          "activityId": "implement-backlog-item",
+          "activityDisplayId": "03.06",
+          "activityName": "Implement Backlog Item",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "defect"
+          }
+        },
+        {
+          "stepId": "fix-defect-04",
+          "sequence": 3,
+          "targetKind": "activity",
+          "stageId": "05-test",
+          "stageName": "Test",
+          "activityId": "05-05-execute-tests",
+          "activityDisplayId": "05.05",
+          "activityName": "Execute Tests",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "backlog-item"
+          }
+        },
+        {
+          "stepId": "fix-defect-05",
+          "sequence": 4,
+          "targetKind": "activity",
+          "stageId": "05-test",
+          "stageName": "Test",
+          "activityId": "05-07-test-exit-product-acceptance",
+          "activityDisplayId": "05.07",
+          "activityName": "Test Exit And Product Acceptance",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "defect"
+          }
+        },
+        {
+          "stepId": "fix-defect-06",
+          "sequence": 5,
+          "targetKind": "activity",
+          "stageId": "09-govern",
+          "stageName": "Govern",
+          "activityId": "traceability-consolidation",
+          "activityDisplayId": "09.01",
+          "activityName": "Traceability Consolidation",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "defect"
+          }
+        }
+      ]
+    },
+    {
+      "instanceId": "delivery-governance-platform:enhance-product:available",
+      "workflowId": "enhance-product",
+      "title": "Add an Enhancement",
+      "description": "Deliver a bounded enhancement through focused impact, implementation, regression, and governance evidence. Screen mock activities apply only when the enhancement changes the frontend experience.",
+      "category": "Enhancement",
+      "default": false,
+      "disabled": false,
+      "completionOutcome": {
+        "target": "workflow-scope",
+        "backlogStatus": "done"
+      },
+      "status": "available",
+      "scope": {
+        "kind": "backlog-item"
+      },
+      "progress": {
+        "completedRequiredSteps": 0,
+        "requiredSteps": 5
+      },
+      "steps": [
+        {
+          "stepId": "enhance-product-02",
+          "sequence": 1,
+          "targetKind": "activity",
+          "stageId": "03-develop",
+          "stageName": "Develop",
+          "activityId": "03-02-screen-mock-planning",
+          "activityDisplayId": "03.02",
+          "activityName": "Screen Mock Planning",
+          "required": false,
+          "status": "optional",
+          "scope": {
+            "kind": "feature"
+          }
+        },
+        {
+          "stepId": "enhance-product-03",
+          "sequence": 2,
+          "targetKind": "activity",
+          "stageId": "03-develop",
+          "stageName": "Develop",
+          "activityId": "03-03-generate-screen-mock",
+          "activityDisplayId": "03.03",
+          "activityName": "Generate Screen Mock Slices",
+          "required": false,
+          "status": "optional",
+          "scope": {
+            "kind": "backlog-item"
+          }
+        },
+        {
+          "stepId": "enhance-product-06",
+          "sequence": 4,
+          "targetKind": "activity",
+          "stageId": "03-develop",
+          "stageName": "Develop",
+          "activityId": "implement-backlog-item",
+          "activityDisplayId": "03.06",
+          "activityName": "Implement Backlog Item",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "backlog-item"
+          }
+        },
+        {
+          "stepId": "enhance-product-07",
+          "sequence": 5,
+          "targetKind": "activity",
+          "stageId": "05-test",
+          "stageName": "Test",
+          "activityId": "05-02-test-case-planning",
+          "activityDisplayId": "05.02",
+          "activityName": "Test Case Planning",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "backlog-item"
+          }
+        },
+        {
+          "stepId": "enhance-product-08",
+          "sequence": 6,
+          "targetKind": "activity",
+          "stageId": "05-test",
+          "stageName": "Test",
+          "activityId": "05-04-implement-test-automation",
+          "activityDisplayId": "05.04",
+          "activityName": "Implement Test Automation",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "backlog-item"
+          }
+        },
+        {
+          "stepId": "enhance-product-09",
+          "sequence": 7,
+          "targetKind": "activity",
+          "stageId": "05-test",
+          "stageName": "Test",
+          "activityId": "05-05-execute-tests",
+          "activityDisplayId": "05.05",
+          "activityName": "Execute Tests",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "backlog-item"
+          }
+        },
+        {
+          "stepId": "enhance-product-10",
+          "sequence": 8,
+          "targetKind": "activity",
+          "stageId": "05-test",
+          "stageName": "Test",
+          "activityId": "05-07-test-exit-product-acceptance",
+          "activityDisplayId": "05.07",
+          "activityName": "Test Exit And Product Acceptance",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "backlog-item"
+          }
+        }
+      ]
+    },
+    {
+      "instanceId": "delivery-governance-platform:assess-change-request:available",
+      "workflowId": "assess-change-request",
+      "title": "Assess a Change Request",
+      "description": "Capture a Change Request, assess its impact, make the governed decision, and consolidate the decision evidence.",
+      "category": "Change control",
+      "default": false,
+      "disabled": false,
+      "status": "available",
+      "scope": {
+        "kind": "change-request"
+      },
+      "progress": {
+        "completedRequiredSteps": 0,
+        "requiredSteps": 4
+      },
+      "steps": [
+        {
+          "stepId": "assess-change-request-01",
+          "sequence": 1,
+          "targetKind": "activity",
+          "stageId": "00-project-intake",
+          "stageName": "Project Intake",
+          "activityId": "change-intake",
+          "activityDisplayId": "00.02",
+          "activityName": "Change Intake",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "change-request"
+          }
+        },
+        {
+          "stepId": "assess-change-request-02",
+          "sequence": 2,
+          "targetKind": "activity",
+          "stageId": "01-plan",
+          "stageName": "Plan",
+          "activityId": "change-impact-analysis",
+          "activityDisplayId": "01.02",
+          "activityName": "Change Impact Analysis",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "change-request"
+          }
+        },
+        {
+          "stepId": "assess-change-request-03",
+          "sequence": 3,
+          "targetKind": "activity",
+          "stageId": "01-plan",
+          "stageName": "Plan",
+          "activityId": "change-decision-checkpoint",
+          "activityDisplayId": "01.03",
+          "activityName": "Change Decision Checkpoint",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "change-request"
+          }
+        },
+        {
+          "stepId": "assess-change-request-04",
+          "sequence": 4,
+          "targetKind": "activity",
+          "stageId": "09-govern",
+          "stageName": "Govern",
+          "activityId": "change-govern-rollup",
+          "activityDisplayId": "09.02",
+          "activityName": "Change Govern Rollup",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "change-request"
+          }
+        }
+      ]
+    },
+    {
+      "instanceId": "delivery-governance-platform:implement-approved-change:available",
+      "workflowId": "implement-approved-change",
+      "title": "Implement an Approved Change",
+      "description": "Plan, implement, validate, and govern the slices authorized by an approved Change Request.",
+      "category": "Change control",
+      "default": false,
+      "disabled": false,
+      "status": "available",
+      "scope": {
+        "kind": "change-request"
+      },
+      "progress": {
+        "completedRequiredSteps": 0,
+        "requiredSteps": 4
+      },
+      "steps": [
+        {
+          "stepId": "implement-approved-change-01",
+          "sequence": 1,
+          "targetKind": "activity",
+          "stageId": "03-develop",
+          "stageName": "Develop",
+          "activityId": "change-slice-planning",
+          "activityDisplayId": "03.09",
+          "activityName": "Change Slice Planning",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "change-request"
+          }
+        },
+        {
+          "stepId": "implement-approved-change-02",
+          "sequence": 2,
+          "targetKind": "activity",
+          "stageId": "03-develop",
+          "stageName": "Develop",
+          "activityId": "implement-change-slice",
+          "activityDisplayId": "03.10",
+          "activityName": "Implement Change Slice",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "backlog-item"
+          }
+        },
+        {
+          "stepId": "implement-approved-change-03",
+          "sequence": 3,
+          "targetKind": "activity",
+          "stageId": "05-test",
+          "stageName": "Test",
+          "activityId": "change-validation",
+          "activityDisplayId": "05.08",
+          "activityName": "Change Validation",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "change-request"
+          }
+        },
+        {
+          "stepId": "implement-approved-change-04",
+          "sequence": 4,
+          "targetKind": "activity",
+          "stageId": "09-govern",
+          "stageName": "Govern",
+          "activityId": "change-govern-rollup",
+          "activityDisplayId": "09.02",
+          "activityName": "Change Govern Rollup",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "change-request"
+          }
+        }
+      ]
+    },
+    {
+      "instanceId": "delivery-governance-platform:establish-brownfield-baseline:available",
+      "workflowId": "establish-brownfield-baseline",
+      "title": "Reconstruct a brownfield baseline",
+      "description": "Reconstruct source inventory, code, data, runtime, screens, tests, the C4 architecture model, requirements and flows, HLD, QA Strategy, Solution Blueprint, and final traceability in evidence-backed order, then optionally approve and promote the reconciled current-state baseline.",
+      "category": "Brownfield foundation",
+      "default": false,
+      "disabled": false,
+      "status": "available",
+      "scope": {
+        "kind": "project",
+        "id": "delivery-governance-platform"
+      },
+      "progress": {
+        "completedRequiredSteps": 0,
+        "requiredSteps": 13
+      },
+      "steps": [
+        {
+          "stepId": "establish-brownfield-baseline-01",
+          "sequence": 1,
+          "targetKind": "activity",
+          "stageId": "00-project-intake",
+          "stageName": "Project Intake",
+          "activityId": "brownfield-inventory",
+          "activityDisplayId": "00.03",
+          "activityName": "Brownfield Source Inventory And Decomposition",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "establish-brownfield-baseline-02",
+          "sequence": 2,
+          "targetKind": "activity",
+          "stageId": "00-project-intake",
+          "stageName": "Project Intake",
+          "activityId": "brownfield-code-view",
+          "activityDisplayId": "00.04",
+          "activityName": "Reconstruct C4 Code View",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "establish-brownfield-baseline-03",
+          "sequence": 3,
+          "targetKind": "activity",
+          "stageId": "00-project-intake",
+          "stageName": "Project Intake",
+          "activityId": "brownfield-code-element-records",
+          "activityDisplayId": "00.05",
+          "activityName": "Reconstruct Code Element Records",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "establish-brownfield-baseline-04",
+          "sequence": 4,
+          "targetKind": "activity",
+          "stageId": "00-project-intake",
+          "stageName": "Project Intake",
+          "activityId": "brownfield-data-architecture",
+          "activityDisplayId": "00.06",
+          "activityName": "Reconstruct Data Architecture",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "establish-brownfield-baseline-05",
+          "sequence": 5,
+          "targetKind": "activity",
+          "stageId": "00-project-intake",
+          "stageName": "Project Intake",
+          "activityId": "brownfield-technology-runtime-operability",
+          "activityDisplayId": "00.07",
+          "activityName": "Reconstruct Technology, Runtime And Operability",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "establish-brownfield-baseline-06",
+          "sequence": 6,
+          "targetKind": "activity",
+          "stageId": "00-project-intake",
+          "stageName": "Project Intake",
+          "activityId": "brownfield-screen-experience",
+          "activityDisplayId": "00.08",
+          "activityName": "Reconstruct Screen Experience",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "establish-brownfield-baseline-07",
+          "sequence": 7,
+          "targetKind": "activity",
+          "stageId": "00-project-intake",
+          "stageName": "Project Intake",
+          "activityId": "brownfield-test-reconstruction",
+          "activityDisplayId": "00.09",
+          "activityName": "Reconstruct Test Stage",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "establish-brownfield-baseline-08",
+          "sequence": 8,
+          "targetKind": "activity",
+          "stageId": "00-project-intake",
+          "stageName": "Project Intake",
+          "activityId": "brownfield-c4-architecture-model",
+          "activityDisplayId": "00.10",
+          "activityName": "Reconstruct C4 Architecture Model",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "establish-brownfield-baseline-09",
+          "sequence": 9,
+          "targetKind": "activity",
+          "stageId": "00-project-intake",
+          "stageName": "Project Intake",
+          "activityId": "brownfield-requirements-and-flow",
+          "activityDisplayId": "00.11",
+          "activityName": "Reconstruct Requirements And Flows",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "establish-brownfield-baseline-10",
+          "sequence": 10,
+          "targetKind": "activity",
+          "stageId": "00-project-intake",
+          "stageName": "Project Intake",
+          "activityId": "brownfield-architecture",
+          "activityDisplayId": "00.12",
+          "activityName": "Reconstruct High-Level Design",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "establish-brownfield-baseline-11",
+          "sequence": 11,
+          "targetKind": "activity",
+          "stageId": "00-project-intake",
+          "stageName": "Project Intake",
+          "activityId": "brownfield-qa-strategy",
+          "activityDisplayId": "00.13",
+          "activityName": "Reconstruct QA Strategy",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "establish-brownfield-baseline-12",
+          "sequence": 12,
+          "targetKind": "activity",
+          "stageId": "00-project-intake",
+          "stageName": "Project Intake",
+          "activityId": "brownfield-solution-blueprint",
+          "activityDisplayId": "00.14",
+          "activityName": "Reconstruct Solution Blueprint",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "establish-brownfield-baseline-13",
+          "sequence": 13,
+          "targetKind": "activity",
+          "stageId": "00-project-intake",
+          "stageName": "Project Intake",
+          "activityId": "brownfield-traceability-reconciliation",
+          "activityDisplayId": "00.15",
+          "activityName": "Reconcile Reconstruction Traceability",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "establish-brownfield-baseline-14",
+          "sequence": 14,
+          "targetKind": "activity",
+          "stageId": "00-project-intake",
+          "stageName": "Project Intake",
+          "activityId": "brownfield-baseline-promotion",
+          "activityDisplayId": "00.16",
+          "activityName": "Approve And Promote Brownfield Baseline",
+          "required": false,
+          "status": "optional",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        }
+      ]
+    },
+    {
+      "instanceId": "delivery-governance-platform:design-feature-experience:available",
+      "workflowId": "design-feature-experience",
+      "title": "Design the experience for a feature",
+      "description": "Use approved experience foundations and governed Product Backlog scope to plan and generate Feature- or Story-linked screen mocks.",
+      "category": "Experience design",
+      "default": false,
+      "disabled": true,
+      "status": "available",
+      "scope": {
+        "kind": "product",
+        "id": "delivery-governance-platform"
+      },
+      "progress": {
+        "completedRequiredSteps": 0,
+        "requiredSteps": 3
+      },
+      "steps": [
+        {
+          "stepId": "design-feature-experience-02",
+          "sequence": 1,
+          "targetKind": "activity",
+          "stageId": "02-design",
+          "stageName": "Design",
+          "activityId": "02-04-experience-design-system",
+          "activityDisplayId": "02.04",
+          "activityName": "Experience Design System",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "product",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "design-feature-experience-04",
+          "sequence": 2,
+          "targetKind": "activity",
+          "stageId": "03-develop",
+          "stageName": "Develop",
+          "activityId": "03-02-screen-mock-planning",
+          "activityDisplayId": "03.02",
+          "activityName": "Screen Mock Planning",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "feature"
+          }
+        },
+        {
+          "stepId": "design-feature-experience-05",
+          "sequence": 3,
+          "targetKind": "activity",
+          "stageId": "03-develop",
+          "stageName": "Develop",
+          "activityId": "03-03-generate-screen-mock",
+          "activityDisplayId": "03.03",
+          "activityName": "Generate Screen Mock Slices",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "backlog-item"
+          }
+        }
+      ]
+    },
+    {
+      "instanceId": "delivery-governance-platform:validate-feature:available",
+      "workflowId": "validate-feature",
+      "title": "Validate a Feature",
+      "description": "Plan Feature coverage, prepare test data and environments, automate and execute selected Test Cases by Product Backlog item, and record Test exit and Product acceptance.",
+      "category": "Quality assurance",
+      "default": false,
+      "disabled": true,
+      "status": "available",
+      "scope": {
+        "kind": "feature"
+      },
+      "progress": {
+        "completedRequiredSteps": 0,
+        "requiredSteps": 7
+      },
+      "steps": [
+        {
+          "stepId": "validate-feature-01",
+          "sequence": 1,
+          "targetKind": "activity",
+          "stageId": "02-design",
+          "stageName": "Design",
+          "activityId": "qa-strategy",
+          "activityDisplayId": "02.03",
+          "activityName": "QA Strategy",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "feature"
+          }
+        },
+        {
+          "stepId": "validate-feature-02",
+          "sequence": 2,
+          "targetKind": "activity",
+          "stageId": "05-test",
+          "stageName": "Test",
+          "activityId": "05-01-test-planning",
+          "activityDisplayId": "05.01",
+          "activityName": "Test Planning",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "feature"
+          }
+        },
+        {
+          "stepId": "validate-feature-03",
+          "sequence": 3,
+          "targetKind": "activity",
+          "stageId": "05-test",
+          "stageName": "Test",
+          "activityId": "05-02-test-case-planning",
+          "activityDisplayId": "05.02",
+          "activityName": "Test Case Planning",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "feature"
+          }
+        },
+        {
+          "stepId": "validate-feature-04",
+          "sequence": 4,
+          "targetKind": "activity",
+          "stageId": "05-test",
+          "stageName": "Test",
+          "activityId": "05-03-test-data-environment-readiness",
+          "activityDisplayId": "05.03",
+          "activityName": "Test Data And Environment Readiness",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "feature"
+          }
+        },
+        {
+          "stepId": "validate-feature-05",
+          "sequence": 5,
+          "targetKind": "activity",
+          "stageId": "05-test",
+          "stageName": "Test",
+          "activityId": "05-04-implement-test-automation",
+          "activityDisplayId": "05.04",
+          "activityName": "Implement Test Automation",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "backlog-item"
+          }
+        },
+        {
+          "stepId": "validate-feature-06",
+          "sequence": 6,
+          "targetKind": "activity",
+          "stageId": "05-test",
+          "stageName": "Test",
+          "activityId": "05-05-execute-tests",
+          "activityDisplayId": "05.05",
+          "activityName": "Execute Tests",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "backlog-item"
+          }
+        },
+        {
+          "stepId": "validate-feature-07",
+          "sequence": 7,
+          "targetKind": "activity",
+          "stageId": "05-test",
+          "stageName": "Test",
+          "activityId": "05-07-test-exit-product-acceptance",
+          "activityDisplayId": "05.07",
+          "activityName": "Test Exit And Product Acceptance",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "backlog-item"
+          }
+        }
+      ]
+    },
+    {
+      "instanceId": "delivery-governance-platform:prepare-release:available",
+      "workflowId": "prepare-release",
+      "title": "Prepare an increment for release",
+      "description": "Build, validate, consolidate traceability, deploy, and establish operational readiness for an approved release increment.",
+      "category": "Release",
+      "default": false,
+      "disabled": true,
+      "status": "available",
+      "scope": {
+        "kind": "release"
+      },
+      "progress": {
+        "completedRequiredSteps": 0,
+        "requiredSteps": 6
+      },
+      "steps": [
+        {
+          "stepId": "prepare-release-01",
+          "sequence": 1,
+          "targetKind": "stage",
+          "stageId": "04-build",
+          "stageName": "Build",
+          "activityName": "Build",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "release"
+          }
+        },
+        {
+          "stepId": "prepare-release-02",
+          "sequence": 2,
+          "targetKind": "activity",
+          "stageId": "05-test",
+          "stageName": "Test",
+          "activityId": "05-05-execute-tests",
+          "activityDisplayId": "05.05",
+          "activityName": "Execute Tests",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "backlog-item"
+          }
+        },
+        {
+          "stepId": "prepare-release-03",
+          "sequence": 3,
+          "targetKind": "activity",
+          "stageId": "05-test",
+          "stageName": "Test",
+          "activityId": "05-07-test-exit-product-acceptance",
+          "activityDisplayId": "05.07",
+          "activityName": "Test Exit And Product Acceptance",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "release"
+          }
+        },
+        {
+          "stepId": "prepare-release-04",
+          "sequence": 4,
+          "targetKind": "activity",
+          "stageId": "09-govern",
+          "stageName": "Govern",
+          "activityId": "traceability-consolidation",
+          "activityDisplayId": "09.01",
+          "activityName": "Traceability Consolidation",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "release"
+          }
+        },
+        {
+          "stepId": "prepare-release-05",
+          "sequence": 5,
+          "targetKind": "stage",
+          "stageId": "06-deploy",
+          "stageName": "Deploy",
+          "activityName": "Deploy",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "release"
+          }
+        },
+        {
+          "stepId": "prepare-release-06",
+          "sequence": 6,
+          "targetKind": "stage",
+          "stageId": "07-operate",
+          "stageName": "Operate",
+          "activityName": "Operate",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "release"
+          }
+        }
+      ]
+    },
+    {
+      "instanceId": "delivery-governance-platform:operate-and-improve:available",
+      "workflowId": "operate-and-improve",
+      "title": "Operate and improve the product",
+      "description": "Establish operating evidence, monitor outcomes, and return actionable improvement work to the Product Backlog.",
+      "category": "Operations",
+      "default": false,
+      "disabled": true,
+      "status": "available",
+      "scope": {
+        "kind": "product",
+        "id": "delivery-governance-platform"
+      },
+      "progress": {
+        "completedRequiredSteps": 0,
+        "requiredSteps": 4
+      },
+      "steps": [
+        {
+          "stepId": "operate-and-improve-01",
+          "sequence": 1,
+          "targetKind": "stage",
+          "stageId": "07-operate",
+          "stageName": "Operate",
+          "activityName": "Operate",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "product",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "operate-and-improve-02",
+          "sequence": 2,
+          "targetKind": "stage",
+          "stageId": "08-monitor",
+          "stageName": "Monitor",
+          "activityName": "Monitor",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "product",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "operate-and-improve-03",
+          "sequence": 3,
+          "targetKind": "activity",
+          "stageId": "03-develop",
+          "stageName": "Develop",
+          "activityId": "product-backlog-management",
+          "activityDisplayId": "03.01",
+          "activityName": "Product Backlog Management",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "backlog-item"
+          }
+        },
+        {
+          "stepId": "operate-and-improve-04",
+          "sequence": 4,
+          "targetKind": "activity",
+          "stageId": "09-govern",
+          "stageName": "Govern",
+          "activityId": "traceability-consolidation",
+          "activityDisplayId": "09.01",
+          "activityName": "Traceability Consolidation",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "product",
+            "id": "delivery-governance-platform"
+          }
+        }
+      ]
+    },
+    {
+      "instanceId": "delivery-governance-platform:develop-solution:available",
+      "workflowId": "develop-solution",
+      "title": "Develop a Working Solution",
+      "description": "Execute the complete governed SAA delivery path from intake through delivery, operation, monitoring, and traceability.",
+      "category": "Solution delivery",
+      "default": true,
+      "disabled": true,
+      "status": "available",
+      "scope": {
+        "kind": "project",
+        "id": "delivery-governance-platform"
+      },
+      "progress": {
+        "completedRequiredSteps": 0,
+        "requiredSteps": 22
+      },
+      "steps": [
+        {
+          "stepId": "develop-solution-01",
+          "sequence": 1,
+          "targetKind": "activity",
+          "stageId": "00-project-intake",
+          "stageName": "Project Intake",
+          "activityId": "01-intake-analysis",
+          "activityDisplayId": "00.01",
+          "activityName": "Intake Classification",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "develop-solution-02",
+          "sequence": 2,
+          "targetKind": "activity",
+          "stageId": "01-plan",
+          "stageName": "Plan",
+          "activityId": "01-requirements-and-flow",
+          "activityDisplayId": "01.01",
+          "activityName": "Requirements And Flow Definition",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "develop-solution-05",
+          "sequence": 3,
+          "targetKind": "activity",
+          "stageId": "02-design",
+          "stageName": "Design",
+          "activityId": "02-02-architecture-decisioning",
+          "activityDisplayId": "02.02",
+          "activityName": "High-Level Architecture",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "develop-solution-06",
+          "sequence": 4,
+          "targetKind": "activity",
+          "stageId": "02-design",
+          "stageName": "Design",
+          "activityId": "qa-strategy",
+          "activityDisplayId": "02.03",
+          "activityName": "QA Strategy",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "develop-solution-07",
+          "sequence": 5,
+          "targetKind": "activity",
+          "stageId": "02-design",
+          "stageName": "Design",
+          "activityId": "02-04-experience-design-system",
+          "activityDisplayId": "02.04",
+          "activityName": "Experience Design System",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "develop-solution-08",
+          "sequence": 6,
+          "targetKind": "activity",
+          "stageId": "02-design",
+          "stageName": "Design",
+          "activityId": "02-05-solution-design",
+          "activityDisplayId": "02.05",
+          "activityName": "Solution Blueprint",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "develop-solution-09",
+          "sequence": 7,
+          "targetKind": "activity",
+          "stageId": "02-design",
+          "stageName": "Design",
+          "activityId": "02-06-data-architecture",
+          "activityDisplayId": "02.06",
+          "activityName": "Data Architecture",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "develop-solution-03",
+          "sequence": 8,
+          "targetKind": "activity",
+          "stageId": "03-develop",
+          "stageName": "Develop",
+          "activityId": "product-backlog-management",
+          "activityDisplayId": "03.01",
+          "activityName": "Product Backlog Management",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "develop-solution-10",
+          "sequence": 9,
+          "targetKind": "activity",
+          "stageId": "03-develop",
+          "stageName": "Develop",
+          "activityId": "03-02-screen-mock-planning",
+          "activityDisplayId": "03.02",
+          "activityName": "Screen Mock Planning",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "feature"
+          }
+        },
+        {
+          "stepId": "develop-solution-11",
+          "sequence": 10,
+          "targetKind": "activity",
+          "stageId": "03-develop",
+          "stageName": "Develop",
+          "activityId": "03-03-generate-screen-mock",
+          "activityDisplayId": "03.03",
+          "activityName": "Generate Screen Mock Slices",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "backlog-item"
+          }
+        },
+        {
+          "stepId": "develop-solution-15",
+          "sequence": 11,
+          "targetKind": "activity",
+          "stageId": "03-develop",
+          "stageName": "Develop",
+          "activityId": "implement-backlog-item",
+          "activityDisplayId": "03.06",
+          "activityName": "Implement Backlog Item",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "backlog-item"
+          }
+        },
+        {
+          "stepId": "develop-solution-16",
+          "sequence": 12,
+          "targetKind": "stage",
+          "stageId": "04-build",
+          "stageName": "Build",
+          "activityName": "Build",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "develop-solution-17",
+          "sequence": 13,
+          "targetKind": "activity",
+          "stageId": "05-test",
+          "stageName": "Test",
+          "activityId": "05-01-test-planning",
+          "activityDisplayId": "05.01",
+          "activityName": "Test Planning",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "develop-solution-18",
+          "sequence": 14,
+          "targetKind": "activity",
+          "stageId": "05-test",
+          "stageName": "Test",
+          "activityId": "05-02-test-case-planning",
+          "activityDisplayId": "05.02",
+          "activityName": "Test Case Planning",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "develop-solution-19",
+          "sequence": 15,
+          "targetKind": "activity",
+          "stageId": "05-test",
+          "stageName": "Test",
+          "activityId": "05-03-test-data-environment-readiness",
+          "activityDisplayId": "05.03",
+          "activityName": "Test Data And Environment Readiness",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "develop-solution-20",
+          "sequence": 16,
+          "targetKind": "activity",
+          "stageId": "05-test",
+          "stageName": "Test",
+          "activityId": "05-04-implement-test-automation",
+          "activityDisplayId": "05.04",
+          "activityName": "Implement Test Automation",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "backlog-item"
+          }
+        },
+        {
+          "stepId": "develop-solution-21",
+          "sequence": 17,
+          "targetKind": "activity",
+          "stageId": "05-test",
+          "stageName": "Test",
+          "activityId": "05-05-execute-tests",
+          "activityDisplayId": "05.05",
+          "activityName": "Execute Tests",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "backlog-item"
+          }
+        },
+        {
+          "stepId": "develop-solution-22",
+          "sequence": 18,
+          "targetKind": "activity",
+          "stageId": "05-test",
+          "stageName": "Test",
+          "activityId": "05-07-test-exit-product-acceptance",
+          "activityDisplayId": "05.07",
+          "activityName": "Test Exit And Product Acceptance",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "develop-solution-23",
+          "sequence": 19,
+          "targetKind": "stage",
+          "stageId": "06-deploy",
+          "stageName": "Deploy",
+          "activityName": "Deploy",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "release"
+          }
+        },
+        {
+          "stepId": "develop-solution-24",
+          "sequence": 20,
+          "targetKind": "stage",
+          "stageId": "07-operate",
+          "stageName": "Operate",
+          "activityName": "Operate",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "develop-solution-25",
+          "sequence": 21,
+          "targetKind": "stage",
+          "stageId": "08-monitor",
+          "stageName": "Monitor",
+          "activityName": "Monitor",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        },
+        {
+          "stepId": "develop-solution-26",
+          "sequence": 22,
+          "targetKind": "activity",
+          "stageId": "09-govern",
+          "stageName": "Govern",
+          "activityId": "traceability-consolidation",
+          "activityDisplayId": "09.01",
+          "activityName": "Traceability Consolidation",
+          "required": true,
+          "status": "pending",
+          "scope": {
+            "kind": "project",
+            "id": "delivery-governance-platform"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Plan Workspace</title>
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --surface-low: #f1f5f9;
+        --border: #cbd5e1;
+        --text: #0f172a;
+        --muted: #64748b;
+        --blue: #2563eb;
+        --green: #15803d;
+        --amber: #b45309;
+        --red: #b91c1c;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Inter, ui-sans-serif, system-ui, "Segoe UI", Arial, sans-serif;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .page {
+        width: min(1440px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 24px 0 48px;
+      }
+
+      .topbar,
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: flex-start;
+      }
+
+      .back {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+        padding: 9px 12px;
+        color: var(--muted);
+        font-size: 0.9rem;
+        font-weight: 700;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        margin-top: 4px;
+        font-size: 1.75rem;
+      }
+
+      h2 {
+        font-size: 1rem;
+      }
+
+      h3 {
+        font-size: 0.95rem;
+      }
+
+      .eyebrow {
+        color: var(--muted);
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .grid {
+        display: grid;
+        gap: 16px;
+      }
+
+      .summary-grid {
+        grid-template-columns: minmax(0, 1fr) repeat(5, minmax(128px, 0.22fr));
+      }
+
+      .panel,
+      .metric,
+      .activity,
+      .artifact,
+      .gate {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+      }
+
+      .panel {
+        padding: 18px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+      }
+
+      .metric,
+      .activity,
+      .artifact,
+      .gate {
+        padding: 12px;
+      }
+
+      .metric strong {
+        display: block;
+        margin-top: 6px;
+        font-size: 1.45rem;
+      }
+
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 10px;
+        border-radius: 999px;
+        background: var(--surface-low);
+        padding: 4px 8px;
+        font-size: 0.72rem;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      .status::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+
+      .approved,
+      .pass,
+      .present,
+      .ready {
+        color: var(--green);
+      }
+
+      .pending,
+      .warning {
+        color: var(--amber);
+      }
+
+      .blocked,
+      .missing,
+      .not-ready {
+        color: var(--red);
+      }
+
+      .activity {
+        display: grid;
+        gap: 12px;
+        min-width: 0;
+      }
+
+      .activity-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .activity-head {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: 12px;
+        align-items: start;
+      }
+
+      .ordinal {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 36px;
+        border-radius: 8px;
+        background: var(--surface-low);
+        color: var(--blue);
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 0.78rem;
+        font-weight: 800;
+      }
+
+      .gate-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+      }
+
+      th,
+      td {
+        border-top: 1px solid var(--border);
+        padding: 10px 8px;
+        text-align: left;
+        vertical-align: top;
+        font-size: 0.86rem;
+      }
+
+      th {
+        border-top: 0;
+        color: var(--muted);
+        font-size: 0.7rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .path {
+        color: var(--muted);
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 0.78rem;
+        overflow-wrap: anywhere;
+      }
+
+      @media (max-width: 1180px) {
+        .summary-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .page {
+          width: min(100% - 20px, 1440px);
+        }
+
+        .topbar,
+        .section-head,
+        .activity-head {
+          grid-template-columns: 1fr;
+          display: grid;
+        }
+
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">code-studio-adlc-workbench</p>
+          <h1 id="title">Plan Workspace</h1>
+          <p class="muted" id="purpose">Loading generated snapshot...</p>
+        </div>
+        <a class="back" href="./workflow-dashboard.html">Back to Dashboard</a>
+      </header>
+
+      <section class="grid" style="margin-top: 18px">
+        <section class="grid summary-grid" id="summary"></section>
+
+        <article class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Activities</p>
+              <h2>Plan Activity Status</h2>
+            </div>
+          </div>
+          <div class="activity-row" id="activities" style="margin-top: 12px"></div>
+        </article>
+
+        <article class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Gates</p>
+              <h2>Readiness Checks</h2>
+            </div>
+          </div>
+          <div class="gate-list" id="gates" style="margin-top: 12px"></div>
+        </article>
+      </section>
+    </main>
+
+    <script src="./workflow-dashboard.generated.js"></script>
+    <script>
+      const dashboard = window.CS_SAA_DASHBOARD_DATA || { workspaces: {}, phases: [] };
+      const workspace = dashboard.workspaces?.['01-plan'];
+      const phase = dashboard.phases?.find((item) => item.id === '01-plan');
+      const byId = (id) => document.getElementById(id);
+      const cssKey = (value) => String(value || '').toLowerCase().replace(/\s+/g, '-');
+      const escapeHtml = (value) =>
+        String(value ?? '').replace(/[&<>"']/g, (character) => {
+          const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+          return entities[character];
+        });
+
+      function render() {
+        if (!workspace) {
+          byId('purpose').textContent =
+            'Plan workspace data was not found. Regenerate the dashboard snapshot.';
+          return;
+        }
+
+        byId('title').textContent = `${workspace.displayId} ${workspace.name} Workspace`;
+        byId('purpose').textContent = workspace.purpose;
+        byId('summary').innerHTML = [
+          {
+            label: 'stage status',
+            value: phase?.readiness ?? workspace.status,
+            status: phase?.status ?? workspace.status,
+          },
+          ...workspace.metrics,
+        ]
+          .map(
+            (metric) => `
+              <article class="metric">
+                <span class="eyebrow">${escapeHtml(metric.label)}</span>
+                <strong>${escapeHtml(metric.value)}</strong>
+                ${metric.status ? `<span class="status ${cssKey(metric.status)}">${escapeHtml(metric.status)}</span>` : ''}
+              </article>
+            `,
+          )
+          .join('');
+
+        byId('activities').innerHTML = renderEmptyAware(
+          workspace.activities,
+          'No Plan activities are declared in the methodology snapshot.',
+          renderActivity,
+        );
+        byId('gates').innerHTML = renderEmptyAware(workspace.gates, 'No Plan gates declared.', renderGate);
+      }
+
+      function renderActivity(activity) {
+        const artifactRows =
+          activity.artifacts.length === 0
+            ? '<tr><td colspan="3">No activity artifacts declared.</td></tr>'
+            : activity.artifacts
+                .map(
+                  (artifact) => `
+                    <tr>
+                      <td><strong>${escapeHtml(artifact.artifactKey)}</strong></td>
+                      <td><span class="status ${cssKey(artifact.status)}">${escapeHtml(artifact.status)}</span></td>
+                      <td class="path">${escapeHtml(artifact.path)}</td>
+                    </tr>
+                  `,
+                )
+                .join('');
+
+        return `
+          <article class="activity">
+            <div class="activity-head">
+              <span class="ordinal">${escapeHtml(activity.displayId)}</span>
+              <div>
+                <h3>${escapeHtml(activity.name)}</h3>
+                <p class="muted" style="margin-top: 6px">${escapeHtml(activity.purpose)}</p>
+                <p class="muted" style="margin-top: 8px">${escapeHtml(activity.nextAction)}</p>
+              </div>
+              <span class="status ${cssKey(activity.status)}">${escapeHtml(activity.status)}</span>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Artifact</th>
+                  <th>Status</th>
+                  <th>Path</th>
+                </tr>
+              </thead>
+              <tbody>${artifactRows}</tbody>
+            </table>
+            <p class="muted">
+              Handoffs: ${escapeHtml(activity.handoffs.length)} | Worklogs: ${escapeHtml(activity.worklogs.length)}
+            </p>
+          </article>
+        `;
+      }
+
+      function renderGate(gate) {
+        return `
+          <article class="gate">
+            <span class="status ${cssKey(gate.status)}">${escapeHtml(gate.status)}</span>
+            <h3 style="margin-top: 8px">${escapeHtml(gate.label)}</h3>
+            <p class="muted" style="margin-top: 6px">${escapeHtml(gate.evidence)}</p>
+          </article>
+        `;
+      }
+
+      function renderEmptyAware(items, emptyText, renderer) {
+        return items.length === 0
+          ? `<article class="artifact"><p class="muted">${escapeHtml(emptyText)}</p></article>`
+          : items.map(renderer).join('');
+      }
+
+      render();
+    </script>
+  </body>
+</html>

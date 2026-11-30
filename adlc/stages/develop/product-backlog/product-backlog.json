@@ -1,0 +1,2643 @@
+{
+  "schemaVersion": 2,
+  "revision": "1",
+  "product": {
+    "key": "delivery-governance-platform",
+    "name": "Delivery Governance Platform",
+    "deliveryContext": "greenfield",
+    "accountableOwner": "role.projectOwner",
+    "productGoal": {
+      "id": "PG-001",
+      "statement": "Replace the 2026 Delivery Dashboard Excel workbook with a single governed web platform enabling sub-30-second executive risk drill-down, engagement-type phase-gate checklists with immutable snapshots and audit history, objective rule-based RAG computation, and enterprise scale across US and India teams.",
+      "sourceRefs": [
+        "BG-001",
+        "BG-002",
+        "BG-003",
+        "BG-004",
+        "SCP-001",
+        "SCP-002",
+        "SCP-003",
+        "SCP-004",
+        "SCP-005",
+        "SCP-006",
+        "SCP-007"
+      ],
+      "measureRefs": [
+        "SC-001",
+        "SC-002",
+        "SC-003",
+        "SC-004",
+        "SC-005",
+        "SC-006",
+        "SC-007",
+        "SC-008",
+        "QAR-001",
+        "QAR-002",
+        "QAR-003",
+        "QAR-004"
+      ]
+    }
+  },
+  "items": [
+    {
+      "id": "EPIC-001",
+      "workType": "epic",
+      "title": "Platform Foundation, SSO Scope Governance, Master Data & Immutable Audit Core",
+      "outcome": "Engineering and delivery users authenticate via Microsoft Entra ID into an accessible Fluent UI shell backed by the PostgreSQL 16 system of record, immutable audit core, and deduplicated Customer and Engagement master data.",
+      "status": "ready",
+      "workOrigin": "product-roadmap",
+      "governancePath": "standard",
+      "sourceRefs": [
+        "BG-003",
+        "SCP-001",
+        "SCP-002",
+        "SCP-007",
+        "SCP-009",
+        "MOD-001",
+        "MOD-002"
+      ],
+      "requirementRefs": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-015",
+        "REQ-018"
+      ],
+      "acceptanceRefs": [
+        "AC-001",
+        "AC-002",
+        "AC-003",
+        "AC-004",
+        "AC-005",
+        "AC-006",
+        "AC-007",
+        "AC-008",
+        "AC-009",
+        "AC-010",
+        "AC-011",
+        "AC-057",
+        "AC-058"
+      ],
+      "applicabilityRefs": [
+        "SCP-001",
+        "SCP-002",
+        "SCP-009"
+      ],
+      "architectureRefs": [
+        "ARCH-ELEM-002",
+        "ARCH-ELEM-003",
+        "ARCH-ELEM-005",
+        "ARCH-ELEM-006",
+        "ADR-001",
+        "ADR-002",
+        "ADR-003",
+        "QAS-003"
+      ],
+      "solutionRefs": [
+        "SOL-DEC-001",
+        "SOL-DEC-003",
+        "SOL-OBL-001",
+        "SOL-OBL-004",
+        "DATA-MIG-000",
+        "DATA-MIG-004"
+      ],
+      "qualityRefs": [
+        "QAR-003",
+        "QAR-004",
+        "QG-001",
+        "QG-002",
+        "QG-003"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "FEAT-001",
+      "parentId": "EPIC-001",
+      "workType": "feature",
+      "title": "Monorepo Workspace, Shared Contracts & PostgreSQL 16 Baseline",
+      "outcome": "All developed containers share locked TypeScript 5.7/Node 22.12 LTS packages, normalized error/correlation/clock/redaction helpers, OpenAPI 3.1 contracts, and a verified PostgreSQL 16 schema with append-only immutability and operational seeds.",
+      "title": "Monorepo Core, PostgreSQL 16 Immutable Baseline, Entra ID SSO Scope Policy & Accessible Shell",
+      "outcome": "Users authenticate via Entra ID in browsers or Teams tabs into the WCAG 2.1 AA Fluent UI shell backed by TypeScript 5.7/Node 22.12 workspaces, PostgreSQL 16 schema dgp, hash-chained AuditEvents, and server-side 404/403 scope isolation.",
+      "status": "ready",
+      "workOrigin": "new-development",
+      "governancePath": "standard",
+      "sourceRefs": [
+        "SCP-007",
+        "SCP-009",
+        "MOD-011",
+        "MOD-012"
+      ],
+      "requirementRefs": [
+        "REQ-015",
+        "REQ-018"
+      ],
+      "completionConditions": [
+        "SOL-OBL-001 through SOL-OBL-005 workspace topology and startup env checks pass tsc -b --noEmit and ESLint security rules (QG-001)",
+        "DATA-VERIFY-001 through DATA-VERIFY-004 pass against ephemeral PostgreSQL 16 confirming 38 tables, 28 indexes, 11 append-only triggers/grants, and v1.0 seed templates"
+      ],
+      "applicabilityRefs": [
+        "SCP-007",
+        "SCP-009"
+      ],
+      "architectureRefs": [
+        "ARCH-ELEM-003",
+        "ARCH-ELEM-004",
+        "ARCH-ELEM-005",
+        "ARCH-ELEM-006",
+        "ADR-001",
+        "ADR-002",
+        "ADR-005"
+      ],
+      "solutionRefs": [
+        "SOL-OBL-001",
+        "SOL-OBL-003",
+        "SOL-OBL-004",
+        "SOL-DEC-001",
+        "SOL-DEC-002",
+        "SOL-DEC-003",
+        "SOL-DEC-008",
+        "SOL-DEC-010",
+        "DATA-MIG-000",
+        "DATA-MIG-001",
+        "DATA-MIG-002",
+        "DATA-MIG-003",
+        "DATA-MIG-004"
+      ],
+      "qualityRefs": [
+        "QAR-002",
+        "QAR-003",
+        "QAR-005",
+        "QG-001",
+        "QG-002",
+        "QG-003",
+        "QA-TOOL-008"
+      ],
+      "sourceRefs": [
+        "MOD-001",
+        "MOD-011",
+        "MOD-012",
+        "REQ-001",
+        "FLOW-001",
+        "REQ-015"
+      ],
+      "requirementRefs": [
+        "REQ-001",
+        "REQ-015",
+        "REQ-017",
+        "REQ-018"
+      ],
+      "acceptanceRefs": [
+        "AC-001",
+        "AC-002",
+        "AC-003",
+        "AC-004",
+        "AC-005",
+        "AC-057",
+        "AC-058"
+      ],
+      "applicabilityRefs": [
+        "SCP-001",
+        "SCP-007",
+        "SCP-009"
+      ],
+      "architectureRefs": [
+        "ARCH-ELEM-002",
+        "ARCH-ELEM-003",
+        "ARCH-ELEM-004",
+        "ARCH-ELEM-005",
+        "ARCH-ELEM-006",
+        "ARCH-ELEM-EXT01",
+        "ARCH-ELEM-EXT02",
+        "ADR-001",
+        "ADR-002",
+        "ADR-003",
+        "PAT-003",
+        "PAT-004",
+        "QAS-003"
+      ],
+      "solutionRefs": [
+        "SOL-OBL-001",
+        "SOL-OBL-003",
+        "SOL-OBL-004",
+        "SOL-COMP-005",
+        "SOL-COMP-006",
+        "SOL-COMP-007",
+        "SOL-COMP-011",
+        "SOL-COMP-017",
+        "SOL-COMP-018",
+        "SOL-COMP-019",
+        "SOL-CTRL-001",
+        "SOL-CTRL-002",
+        "SOL-CTRL-004",
+        "SOL-SCEN-001",
+        "DATA-MIG-000",
+        "DATA-MIG-004"
+      ],
+      "qualityRefs": [
+        "QAR-002",
+        "QAR-003",
+        "QAR-004",
+        "QAR-005",
+        "QR-003",
+        "QR-006",
+        "QG-001",
+        "QG-002",
+        "QG-003",
+        "QA-TOOL-008"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "EN-001",
+      "parentId": "FEAT-001",
+      "workType": "enabler",
+      "title": "Initialize Monorepo Workspaces, Contracts Package & Shared Time/Validation/Logging Core",
+      "outcome": "Developers and automated tests can compile and import shared Zod schemas, OpenAPI 3.1 contracts, calendar-date helpers (America/Chicago reference zone), and PII/SOW-redacted Pino logging across packages/domain-kernel, packages/contracts, apps/api, apps/worker, and apps/web.",
+      "status": "ready",
+      "workOrigin": "new-development",
+      "governancePath": "standard",
+      "sourceRefs": [
+        "NFR-001",
+        "NFR-003",
+        "QAR-005"
+      ],
+      "requirementRefs": [
+        "REQ-018"
+      ],
+      "completionConditions": [
+        "Root npm workspaces, tsconfig.base.json, .nvmrc (Node 22.12 LTS), ESLint security config, and Vitest test runner execute cleanly with strict TypeScript checking (SOL-DEC-001, QG-001)",
+        "packages/domain-kernel exports zero-I/O time/calendar validation schemas and packages/contracts exposes OpenAPI 3.1 error, X-Request-Id, ETag/If-Match, and Idempotency-Key types (SOL-CONTRACT-001, SOL-CONTRACT-002)",
+        "API/Worker env validation and Pino logger unit tests prove fail-fast startup on invalid config and zero leakage of sowValue, email, comments, or authorization headers in logs (SOL-DEC-010)"
+      ],
+      "applicabilityRefs": [
+        "SCP-007",
+        "SCP-009"
+      ],
+      "architectureRefs": [
+        "ARCH-ELEM-002",
+        "ARCH-ELEM-003",
+        "ARCH-ELEM-004",
+        "ARCH-ELEM-006",
+        "ADR-001",
+        "ADR-005",
+        "ADR-006"
+      ],
+      "solutionRefs": [
+        "SOL-OBL-001",
+        "SOL-OBL-003",
+        "SOL-COMP-004",
+        "SOL-COMP-008",
+        "SOL-DEC-001",
+        "SOL-DEC-002",
+        "SOL-DEC-004",
+        "SOL-DEC-008",
+        "SOL-DEC-010",
+        "SOL-DEC-012",
+        "SOL-CONTRACT-001",
+        "SOL-CONTRACT-002"
+      ],
+      "qualityRefs": [
+        "QAR-002",
+        "QAR-005",
+        "QG-001",
+        "QA-TOOL-001",
+        "QA-TOOL-007"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "EN-002",
+      "parentId": "FEAT-001",
+      "workType": "enabler",
+      "title": "Build PostgreSQL 16 Schema Migrations, Append-Only Immutability Triggers, Roles & Operational Seeds",
+      "outcome": "An empty PostgreSQL 16 database migrates deterministically via node-pg-migrate into schema dgp with all 38 structures, 28 indexes, least-privilege roles, SHA-256 hash-chain audit enforcement, and v1.0 control templates seeded.",
+      "status": "ready",
+      "workOrigin": "new-development",
+      "governancePath": "standard",
+      "sourceRefs": [
+        "NFR-002",
+        "NFR-003",
+        "QAR-003"
+      ],
+      "requirementRefs": [
+        "REQ-015",
+        "REQ-017"
+      ],
+      "completionConditions": [
+        "Ordered forward migrations DATA-MIG-000 through DATA-MIG-004 apply idempotently on fresh Testcontainers PostgreSQL 16 schema dgp (DATA-VERIFY-001)",
+        "Automated SQL probes verify dgp_api_app and dgp_worker_app cannot UPDATE or DELETE any of the 11 append-only tables and triggers raise SQLSTATE 42501 (DATA-VERIFY-002, SC-006)",
+        "Operational seed assertions verify 14 reference list types, 3 SummaryGroups, 8 BR-1.1 rules, 17 RAG thresholds, 4 control templates (89/18/18/17 controls), Unassigned PM placeholder, and INITIAL_PMO_ADMIN_EMAIL admin role (DATA-VERIFY-004)"
+      ],
+      "applicabilityRefs": [
+        "SCP-002",
+        "SCP-003",
+        "SCP-007"
+      ],
+      "architectureRefs": [
+        "ARCH-ELEM-005",
+        "ADR-002",
+        "PAT-004",
+        "PAT-005",
+        "QAS-003"
+      ],
+      "solutionRefs": [
+        "SOL-OBL-004",
+        "SOL-DATA-001",
+        "SOL-DATA-002",
+        "SOL-DATA-003",
+        "SOL-DATA-004",
+        "SOL-DATA-005",
+        "SOL-DATA-006",
+        "SOL-DATA-007",
+        "SOL-DATA-008",
+        "SOL-DATA-009",
+        "SOL-DATA-010",
+        "SOL-DATA-011",
+        "DATA-CONST-001",
+        "DATA-ROLE-001",
+        "DATA-ROLE-002",
+        "DATA-ROLE-003",
+        "DATA-ROLE-004",
+        "DATA-MIG-000",
+        "DATA-MIG-001",
+        "DATA-MIG-002",
+        "DATA-MIG-003",
+        "DATA-MIG-004",
+        "DATA-SEED-001",
+        "DATA-SEED-002",
+        "DATA-SEED-003",
+        "DATA-SEED-004",
+        "DATA-VERIFY-001",
+        "DATA-VERIFY-002",
+        "DATA-VERIFY-004"
+      ],
+      "qualityRefs": [
+        "QAR-003",
+        "QR-003",
+        "QG-002",
+        "QG-003",
+        "QA-TOOL-008",
+        "QA-TOOL-009"
+      ],
+      "dependencies": [
+        "EN-001"
+      ]
+    },
+    {
+      "id": "FEAT-002",
+      "parentId": "EPIC-001",
+      "workType": "feature",
+      "title": "Entra ID SSO Authentication, 404/403 Scope Policy, Transactional Audit & Accessible Shell",
+      "outcome": "Users sign in through Entra ID in browsers or Microsoft Teams tabs, land in the WCAG 2.1 AA Fluent UI shell filtered by server-verified multi-role scope, and every state mutation writes a hash-chained AuditEvent atomically.",
+      "status": "ready",
+      "workOrigin": "new-development",
+      "governancePath": "standard",
+      "sourceRefs": [
+        "MOD-001",
+        "MOD-011",
+        "REQ-001",
+        "FLOW-001",
+        "REQ-015"
+      ],
+      "requirementRefs": [
+        "REQ-001",
+        "REQ-015"
+      ],
+      "acceptanceRefs": [
+        "AC-001",
+        "AC-002",
+        "AC-003",
+        "AC-004",
+        "AC-005",
+        "AC-057",
+        "AC-058"
+      ],
+      "applicabilityRefs": [
+        "SCP-001",
+        "SCP-009"
+      ],
+      "architectureRefs": [
+        "ARCH-ELEM-002",
+        "ARCH-ELEM-003",
+        "ARCH-ELEM-006",
+        "ARCH-ELEM-EXT01",
+        "ARCH-ELEM-EXT02",
+        "ADR-003",
+        "PAT-003",
+        "PAT-004",
+        "QAS-003"
+      ],
+      "solutionRefs": [
+        "SOL-COMP-005",
+        "SOL-COMP-006",
+        "SOL-COMP-007",
+        "SOL-COMP-011",
+        "SOL-COMP-017",
+        "SOL-COMP-018",
+        "SOL-COMP-019",
+        "SOL-CTRL-001",
+        "SOL-CTRL-002",
+        "SOL-CTRL-004",
+        "SOL-SCEN-001"
+      ],
+      "qualityRefs": [
+        "QAR-003",
+        "QAR-004",
+        "QR-003",
+        "QR-006",
+        "QG-001",
+        "QG-002",
+        "QG-003"
+      ],
+      "dependencies": [
+        "EN-001",
+        "EN-002"
+      ]
+    },
+    {
+      "id": "US-001",
+      "parentId": "FEAT-002",
+      "parentId": "FEAT-001",
+      "workType": "story",
+      "title": "Enforce Entra ID JWT Verification, Multi-Role can() 404/403 Scope Masking & Audited View-As Mode",
+      "outcome": "Every protected /api/v1 request verifies Entra ID JWKS tokens, enforces active user status and multi-role can(actor, action, resource) predicates returning HTTP 404 for out-of-scope resources, records PMO View-As impersonation, and logs hash-chained AuditEvents transactionally.",
+      "status": "ready",
+      "workOrigin": "new-development",
+      "governancePath": "standard",
+      "sourceRefs": [
+        "REQ-001",
+        "FLOW-001",
+        "RULE-001",
+        "RULE-002",
+        "REQ-015"
+      ],
+      "requirementRefs": [
+        "REQ-001",
+        "REQ-015"
+      ],
+      "acceptanceRefs": [
+        "AC-001",
+        "AC-002",
+        "AC-003",
+        "AC-004",
+        "AC-005",
+        "AC-057",
+        "AC-058"
+      ],
+      "applicabilityRefs": [
+        "SCP-001",
+        "SCP-009"
+      ],
+      "architectureRefs": [
+        "ARCH-ELEM-003",
+        "ARCH-ELEM-005",
+        "ARCH-ELEM-006",
+        "ARCH-ELEM-EXT01",
+        "ADR-003",
+        "PAT-003",
+        "PAT-004",
+        "QAS-003"
+      ],
+      "solutionRefs": [
+        "SOL-COMP-005",
+        "SOL-COMP-006",
+        "SOL-COMP-007",
+        "SOL-COMP-008",
+        "SOL-COMP-011",
+        "SOL-CTRL-001",
+        "SOL-CTRL-002",
+        "SOL-CTRL-004",
+        "SOL-CONTRACT-002",
+        "SOL-CONTRACT-003",
+        "SOL-CONTRACT-005",
+        "SOL-INT-001",
+        "SOL-SCEN-001",
+        "DATA-PHYS-001",
+        "DATA-PHYS-002",
+        "DATA-PHYS-032"
+      ],
+      "qualityRefs": [
+        "QAR-003",
+        "QR-003",
+        "QG-001",
+        "QG-002",
+        "QG-003",
+        "QA-TOOL-001",
+        "QA-TOOL-003",
+        "QA-TOOL-009"
+      ],
+      "dependencies": [
+        "EN-001",
+        "EN-002"
+      ]
+    },
+    {
+      "id": "US-002",
+      "parentId": "FEAT-002",
+      "parentId": "FEAT-001",
+      "workType": "story",
+      "title": "Build Fluent UI AppShell, MSAL/Teams Tab Authentication, Role Navigation & No-Role Empty State",
+      "outcome": "Authenticated users access the sticky global-shell.html SPA with --dgp-* light/dark tokens, role-filtered navigation, skip-link accessibility, Teams iframe silent/popup auth, PMO View-As banner, freshness header, and safe empty/403/404 states.",
+      "status": "ready",
+      "workOrigin": "new-development",
+      "governancePath": "standard",
+      "sourceRefs": [
+        "REQ-001",
+        "FLOW-001",
+        "MOD-001",
+        "UX-SHELL-001",
+        "UX-SHELL-002",
+        "UX-SHELL-003",
+        "UX-SHELL-004",
+        "UX-IA-001",
+        "UX-IA-003",
+        "UX-IA-004"
+      ],
+      "requirementRefs": [
+        "REQ-001"
+      ],
+      "acceptanceRefs": [
+        "AC-001",
+        "AC-004",
+        "AC-005"
+      ],
+      "applicabilityRefs": [
+        "SCP-001",
+        "SCP-009"
+      ],
+      "architectureRefs": [
+        "ARCH-ELEM-002",
+        "ARCH-ELEM-EXT01",
+        "ARCH-ELEM-EXT02",
+        "ADR-003",
+        "ADR-006"
+      ],
+      "solutionRefs": [
+        "SOL-COMP-017",
+        "SOL-COMP-018",
+        "SOL-COMP-019",
+        "SOL-DEC-005",
+        "SOL-DEC-006",
+        "SOL-DEC-011",
+        "SOL-INT-005",
+        "SOL-SCEN-001",
+        "UX-LAYOUT-001",
+        "UX-COMP-007"
+      ],
+      "qualityRefs": [
+        "QAR-004",
+        "QR-006",
+        "QG-001",
+        "QG-002",
+        "QA-TOOL-002",
+        "QA-TOOL-004",
+        "QA-TOOL-005",
+        "QA-TOOL-006"
+      ],
+      "dependencies": [
+        "US-001"
+      ]
+    },
+    {
+      "id": "FEAT-003",
+      "parentId": "EPIC-001",
+      "workType": "feature",
+      "title": "Customer Deduplication & Engagement Master Data Management",
+      "outcome": "DMs and PMO Admins create and maintain deduplicated Customers and SOW-level Engagements with BR-1.1 auto-classification, lifecycle initialization, assignment history, ETag concurrency, and mandatory-outcome closure/cancellation.",
+      "status": "ready",
+      "workOrigin": "new-development",
+      "governancePath": "standard",
+      "sourceRefs": [
+        "MOD-002",
+        "REQ-002",
+        "REQ-003",
+        "FLOW-002",
+        "RULE-003",
+        "RULE-004",
+        "RULE-005"
+      ],
+      "requirementRefs": [
+        "REQ-002",
+        "REQ-003",
+        "REQ-018"
+      ],
+      "acceptanceRefs": [
+        "AC-006",
+        "AC-007",
+        "AC-008",
+        "AC-009",
+        "AC-010",
+        "AC-011",
+        "AC-067",
+        "AC-069"
+      ],
+      "applicabilityRefs": [
+        "SCP-002"
+      ],
+      "architectureRefs": [
+        "ARCH-ELEM-002",
+        "ARCH-ELEM-003",
+        "ARCH-ELEM-005",
+        "ARCH-ELEM-006",
+        "ADR-001",
+        "ADR-002"
+      ],
+      "solutionRefs": [
+        "SOL-COMP-003",
+        "SOL-COMP-004",
+        "SOL-COMP-009",
+        "SOL-COMP-021",
+        "SOL-CTRL-003",
+        "DATA-PHYS-004",
+        "DATA-PHYS-005",
+        "DATA-PHYS-006",
+        "DATA-PHYS-021"
+      ],
+      "qualityRefs": [
+        "QAR-002",
+        "QR-001",
+        "QR-002",
+        "QG-001",
+        "QG-002"
+      ],
+      "dependencies": [
+        "US-001",
+        "US-002"
+      ]
+    },
+    {
+      "id": "US-003",
+      "parentId": "FEAT-003",
+      "workType": "story",
+      "title": "Manage Customers with Near-Duplicate Prompting and Engagements with BR-1.1 Auto-Classification & Closure",
+      "outcome": "DMs and PMO Admins manage normalized Customers (aliases/BDL/territory/AM) and create/edit Engagements (PRJ-nnn codes, BR-1.1 type suggestion or MANUAL override, ETag If-Match 412 guard, PM/DM assignment history, type changes, and outcome-validated close/cancel).",
+      "status": "ready",
+      "workOrigin": "new-development",
+      "governancePath": "standard",
+      "sourceRefs": [
+        "REQ-002",
+        "REQ-003",
+        "FLOW-002",
+        "RULE-003",
+        "RULE-004",
+        "RULE-005",
+        "REQ-018"
+      ],
+      "requirementRefs": [
+        "REQ-002",
+        "REQ-003",
+        "REQ-018"
+      ],
+      "acceptanceRefs": [
+        "AC-006",
+        "AC-007",
+        "AC-008",
+        "AC-009",
+        "AC-010",
+        "AC-011",
+        "AC-067",
+        "AC-069"
+      ],
+      "applicabilityRefs": [
+        "SCP-002"
+      ],
+      "architectureRefs": [
+        "ARCH-ELEM-002",
+        "ARCH-ELEM-003",
+        "ARCH-ELEM-005",
+        "ARCH-ELEM-006",
+        "PAT-002",
+        "PAT-005"
+      ],
+      "solutionRefs": [
+        "SOL-COMP-003",
+        "SOL-COMP-004",
+        "SOL-COMP-008",
+        "SOL-COMP-009",
+        "SOL-COMP-021",
+        "SOL-CONTRACT-001",
+        "SOL-CONTRACT-002",
+        "SOL-CONTRACT-004",
+        "SOL-CTRL-003",
+        "DATA-PHYS-004",
+        "DATA-PHYS-005",
+        "DATA-PHYS-006",
+        "DATA-PHYS-012",
+        "DATA-PHYS-021"
+      ],
+      "qualityRefs": [
+        "QAR-002",
+        "QR-001",
+        "QR-002",
+        "QG-001",
+        "QG-002",
+        "QA-TOOL-001",
+        "QA-TOOL-003",
+        "QA-TOOL-004"
+      ],
+      "dependencies": [
+        "US-001",
+        "US-002"
+      ]
+    },
+    {
+      "id": "EPIC-002",
+      "workType": "epic",
+      "title": "Tailored Lifecycle Checklists, Deviations & DM Gate Approvals",
+      "outcome": "PMs complete tailored phase/stage checklists and track deviations in under five minutes while DMs review pending submissions, decide critical exceptions, and lock immutable PhaseSnapshots and ApprovalRecords.",
+      "status": "ready",
+      "workOrigin": "product-roadmap",
+      "governancePath": "standard",
+      "sourceRefs": [
+        "BG-002",
+        "SC-002",
+        "SC-003",
+        "SCP-003",
+        "MOD-003",
+        "MOD-004"
+      ],
+      "requirementRefs": [
+        "REQ-004",
+        "REQ-005",
+        "REQ-006",
+        "REQ-018"
+      ],
+      "acceptanceRefs": [
+        "AC-012",
+        "AC-013",
+        "AC-014",
+        "AC-015",
+        "AC-016",
+        "AC-017",
+        "AC-018",
+        "AC-019",
+        "AC-020",
+        "AC-021",
+        "AC-022",
+        "AC-023",
+        "AC-024",
+        "AC-025",
+        "AC-068"
+      ],
+      "applicabilityRefs": [
+        "SCP-003",
+        "SCP-008"
+      ],
+      "architectureRefs": [
+        "ARCH-ELEM-002",
+        "ARCH-ELEM-003",
+        "ARCH-ELEM-005",
+        "ARCH-ELEM-006",
+        "QAS-002",
+        "QAS-003"
+      ],
+      "solutionRefs": [
+        "SOL-COMP-003",
+        "SOL-COMP-009",
+        "SOL-COMP-010",
+        "SOL-COMP-011",
+        "SOL-COMP-021",
+        "SOL-SCEN-002",
+        "SOL-SCEN-003"
+      ],
+      "qualityRefs": [
+        "QAR-001",
+        "QAR-002",
+        "QAR-003",
+        "QG-001",
+        "QG-002",
+        "QG-003"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "FEAT-004",
+      "parentId": "EPIC-002",
+      "workType": "feature",
+      "title": "Engagement-Type Phase Checklists, Inline Deviations & Backfill / Monthly Period Execution",
+      "outcome": "Each engagement renders only applicable phase/stage slots and template controls with immediate one-click control saves, evidence URLs, PMO exclusions, backfill support, recurring periods, and auto-linked deviations.",
+      "status": "ready",
+      "workOrigin": "new-development",
+      "governancePath": "standard",
+      "sourceRefs": [
+        "MOD-003",
+        "REQ-004",
+        "REQ-005",
+        "FLOW-003",
+        "FLOW-004"
+      ],
+      "requirementRefs": [
+        "REQ-004",
+        "REQ-005",
+        "REQ-018"
+      ],
+      "acceptanceRefs": [
+        "AC-012",
+        "AC-013",
+        "AC-014",
+        "AC-015",
+        "AC-016",
+        "AC-017",
+        "AC-018",
+        "AC-019",
+        "AC-020",
+        "AC-068"
+      ],
+      "applicabilityRefs": [
+        "SCP-003"
+      ],
+      "architectureRefs": [
+        "ARCH-ELEM-002",
+        "ARCH-ELEM-003",
+        "ARCH-ELEM-005",
+        "ARCH-ELEM-006",
+        "QAS-002"
+      ],
+      "solutionRefs": [
+        "SOL-COMP-003",
+        "SOL-COMP-009",
+        "SOL-COMP-011",
+        "SOL-COMP-021",
+        "SOL-SCEN-002",
+        "DATA-PHYS-008",
+        "DATA-PHYS-012",
+        "DATA-PHYS-013",
+        "DATA-PHYS-014"
+      ],
+      "qualityRefs": [
+        "QAR-001",
+        "QAR-004",
+        "QR-002",
+        "QG-001",
+        "QG-002"
+      ],
+      "dependencies": [
+        "US-002",
+        "US-003"
+      ]
+    },
+    {
+      "id": "US-004",
+      "parentId": "FEAT-004",
+      "workType": "story",
+      "title": "Execute One-Click Phase Checklists, Backfill Phases, Recurring Periods, Evidence Links & Exclusions",
+      "outcome": "PMs answer applicable phase/stage controls in one click (Yes/No/N/A/Later) with collision-free <=500ms saves, HTTPS SharePoint evidence links, backfill on imported phases, recurring monthly Stage 3 periods, PMO control exclusions, and BR-2.7 submission validation.",
+      "status": "ready",
+      "workOrigin": "new-development",
+      "governancePath": "standard",
+      "sourceRefs": [
+        "REQ-004",
+        "FLOW-003",
+        "RULE-006",
+        "RULE-007",
+        "RULE-008",
+        "REQ-018"
+      ],
+      "requirementRefs": [
+        "REQ-004",
+        "REQ-018"
+      ],
+      "acceptanceRefs": [
+        "AC-012",
+        "AC-013",
+        "AC-014",
+        "AC-015",
+        "AC-016",
+        "AC-017",
+        "AC-068"
+      ],
+      "applicabilityRefs": [
+        "SCP-003"
+      ],
+      "architectureRefs": [
+        "ARCH-ELEM-002",
+        "ARCH-ELEM-003",
+        "ARCH-ELEM-005",
+        "ARCH-ELEM-006",
+        "ARCH-ELEM-EXT02",
+        "QAS-002"
+      ],
+      "solutionRefs": [
+        "SOL-COMP-003",
+        "SOL-COMP-008",
+        "SOL-COMP-009",
+        "SOL-COMP-011",
+        "SOL-COMP-021",
+        "SOL-CONTRACT-001",
+        "SOL-CONTRACT-002",
+        "SOL-CONTRACT-004",
+        "SOL-SCEN-002",
+        "DATA-PHYS-008",
+        "DATA-PHYS-012",
+        "DATA-PHYS-013",
+        "DATA-INDEX-013",
+        "UX-COMP-003",
+        "UX-COMP-005"
+      ],
+      "qualityRefs": [
+        "QAR-001",
+        "QAR-002",
+        "QAR-004",
+        "QR-002",
+        "QR-006",
+        "QG-001",
+        "QG-002",
+        "QA-TOOL-001",
+        "QA-TOOL-002",
+        "QA-TOOL-003"
+      ],
+      "dependencies": [
+        "US-002",
+        "US-003"
+      ]
+    },
+    {
+      "id": "US-005",
+      "parentId": "FEAT-004",
+      "workType": "story",
+      "title": "Manage Checklist Deviation & Critical Control Exception Request Lifecycle (BR-3)",
+      "outcome": "Answering No on a control creates an inline sequential PRJ-nnn-Dnn Deviation (defaulting TO_DM escalation and REQUESTED exception on critical controls), while re-answering Yes/N/A/Later deletes empty drafts or closes populated deviations with actor notes.",
+      "status": "ready",
+      "workOrigin": "new-development",
+      "governancePath": "standard",
+      "sourceRefs": [
+        "REQ-005",
+        "FLOW-004",
+        "RULE-009"
+      ],
+      "requirementRefs": [
+        "REQ-005"
+      ],
+      "acceptanceRefs": [
+        "AC-018",
+        "AC-019",
+        "AC-020"
+      ],
+      "applicabilityRefs": [
+        "SCP-003"
+      ],
+      "architectureRefs": [
+        "ARCH-ELEM-002",
+        "ARCH-ELEM-003",
+        "ARCH-ELEM-005",
+        "ARCH-ELEM-006"
+      ],
+      "solutionRefs": [
+        "SOL-COMP-003",
+        "SOL-COMP-009",
+        "SOL-COMP-021",
+        "SOL-SCEN-002",
+        "DATA-PHYS-013",
+        "DATA-PHYS-014",
+        "UX-COMP-006"
+      ],
+      "qualityRefs": [
+        "QAR-001",
+        "QAR-002",
+        "QR-002",
+        "QG-001",
+        "QG-002",
+        "QA-TOOL-001",
+        "QA-TOOL-002"
+      ],
+      "dependencies": [
+        "US-004"
+      ]
+    },
+    {
+      "id": "FEAT-005",
+      "parentId": "EPIC-002",
+      "workType": "feature",
+      "title": "DM Gate Approval Queue, Exception Authorization, Immutable PhaseSnapshots & Reopen",
+      "outcome": "DMs decide submitted phases and critical exceptions in an idempotent queue creating immutable PhaseSnapshots and ApprovalRecords, PMO Admins reassign approvers, and Executives/PMO Admins reopen approved gates by exception.",
+      "status": "ready",
+      "workOrigin": "new-development",
+      "governancePath": "standard",
+      "sourceRefs": [
+        "MOD-004",
+        "REQ-006",
+        "FLOW-005",
+        "RULE-010",
+        "RULE-011",
+        "RULE-012"
+      ],
+      "requirementRefs": [
+        "REQ-006"
+      ],
+      "acceptanceRefs": [
+        "AC-021",
+        "AC-022",
+        "AC-023",
+        "AC-024",
+        "AC-025"
+      ],
+      "applicabilityRefs": [
+        "SCP-003"
+      ],
+      "architectureRefs": [
+        "ARCH-ELEM-002",
+        "ARCH-ELEM-003",
+        "ARCH-ELEM-005",
+        "ARCH-ELEM-006",
+        "PAT-004",
+        "PAT-005",
+        "QAS-003"
+      ],
+      "solutionRefs": [
+        "SOL-COMP-003",
+        "SOL-COMP-009",
+        "SOL-COMP-011",
+        "SOL-COMP-020",
+        "SOL-COMP-021",
+        "SOL-CTRL-003",
+        "SOL-CTRL-004",
+        "SOL-SCEN-003",
+        "DATA-PHYS-029",
+        "DATA-PHYS-030"
+      ],
+      "qualityRefs": [
+        "QAR-002",
+        "QAR-003",
+        "QR-002",
+        "QR-003",
+        "QG-001",
+        "QG-002",
+        "QG-003"
+      ],
+      "dependencies": [
+        "US-005"
+      ]
+    },
+    {
+      "id": "US-006",
+      "parentId": "FEAT-005",
+      "workType": "story",
+      "title": "Review Submitted Gates, Authorize Exceptions, Freeze PhaseSnapshots, Reassign Approvers & Reopen Gates",
+      "outcome": "DMs inspect waiting days and summary counts in Approvals, authorize or decline critical exceptions, idempotently approve (unlocking next phase and freezing PhaseSnapshot) or reject (>=10 char comment), while PMO/Exec handle approver reassignment and exception gate reopening.",
+      "status": "ready",
+      "workOrigin": "new-development",
+      "governancePath": "standard",
+      "sourceRefs": [
+        "REQ-006",
+        "FLOW-005",
+        "RULE-010",
+        "RULE-011",
+        "RULE-012"
+      ],
+      "requirementRefs": [
+        "REQ-006"
+      ],
+      "acceptanceRefs": [
+        "AC-021",
+        "AC-022",
+        "AC-023",
+        "AC-024",
+        "AC-025"
+      ],
+      "applicabilityRefs": [
+        "SCP-003"
+      ],
+      "architectureRefs": [
+        "ARCH-ELEM-002",
+        "ARCH-ELEM-003",
+        "ARCH-ELEM-005",
+        "ARCH-ELEM-006",
+        "PAT-004",
+        "PAT-005",
+        "QAS-003"
+      ],
+      "solutionRefs": [
+        "SOL-COMP-003",
+        "SOL-COMP-008",
+        "SOL-COMP-009",
+        "SOL-COMP-011",
+        "SOL-COMP-020",
+        "SOL-COMP-021",
+        "SOL-CONTRACT-004",
+        "SOL-CONTRACT-005",
+        "SOL-SCEN-003",
+        "DATA-PHYS-012",
+        "DATA-PHYS-029",
+        "DATA-PHYS-030",
+        "DATA-PHYS-037",
+        "DATA-INDEX-012"
+      ],
+      "qualityRefs": [
+        "QAR-002",
+        "QAR-003",
+        "QR-002",
+        "QR-003",
+        "QG-001",
+        "QG-002",
+        "QG-003",
+        "QA-TOOL-003",
+        "QA-TOOL-004",
+        "QA-TOOL-009"
+      ],
+      "dependencies": [
+        "US-005"
+      ]
+    },
+    {
+      "id": "EPIC-003",
+      "workType": "epic",
+      "title": "Rule-Based RAG Engine, Baselines/Register/Status Tracking & Executive Risk Drill-Down",
+      "outcome": "Leadership diagnoses at-risk customers and engagements in under 30 seconds from materialized EngagementHealth read models backed by test-verified RAG rules, locked baselines/CRs, mitigated register items, and periodic status/metric tracking.",
+      "status": "ready",
+      "workOrigin": "product-roadmap",
+      "governancePath": "standard",
+      "sourceRefs": [
+        "BG-001",
+        "BG-002",
+        "SC-001",
+        "SC-005",
+        "SCP-004",
+        "SCP-005",
+        "SCP-008",
+        "MOD-005",
+        "MOD-006",
+        "MOD-007",
+        "MOD-008",
+        "MOD-009"
+      ],
+      "requirementRefs": [
+        "REQ-007",
+        "REQ-008",
+        "REQ-009",
+        "REQ-010",
+        "REQ-011",
+        "REQ-012",
+        "REQ-013"
+      ],
+      "acceptanceRefs": [
+        "AC-026",
+        "AC-027",
+        "AC-028",
+        "AC-029",
+        "AC-030",
+        "AC-033",
+        "AC-034",
+        "AC-035",
+        "AC-036",
+        "AC-037",
+        "AC-038",
+        "AC-039",
+        "AC-040",
+        "AC-041",
+        "AC-042",
+        "AC-043",
+        "AC-044",
+        "AC-045",
+        "AC-046",
+        "AC-047",
+        "AC-048",
+        "AC-049",
+        "AC-050",
+        "AC-051"
+      ],
+      "applicabilityRefs": [
+        "SCP-004",
+        "SCP-005",
+        "SCP-008"
+      ],
+      "architectureRefs": [
+        "ARCH-ELEM-002",
+        "ARCH-ELEM-003",
+        "ARCH-ELEM-005",
+        "ARCH-ELEM-006",
+        "PAT-001",
+        "PAT-002",
+        "QAS-001",
+        "QAS-002"
+      ],
+      "solutionRefs": [
+        "SOL-COMP-001",
+        "SOL-COMP-002",
+        "SOL-COMP-010",
+        "SOL-COMP-020",
+        "SOL-COMP-021",
+        "SOL-SCEN-004",
+        "SOL-SCEN-005"
+      ],
+      "qualityRefs": [
+        "QAR-001",
+        "QAR-002",
+        "QAR-004",
+        "QR-001",
+        "QR-005",
+        "QR-006",
+        "QG-001",
+        "QG-002",
+        "QG-004"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "FEAT-006",
+      "parentId": "EPIC-003",
+      "workType": "feature",
+      "title": "Deterministic RAG Health Engine, Materialized Read Model & Executive Overrides",
+      "outcome": "Every engagement calculates identical explainable RAG, eight dimension severities, source links, and weekly trend inside shared packages/domain-kernel (T1-T24 verified >=90% coverage), persisted atomically to engagement_health with Executive override governance.",
+      "status": "ready",
+      "workOrigin": "new-development",
+      "governancePath": "standard",
+      "sourceRefs": [
+        "MOD-005",
+        "REQ-007",
+        "REQ-008",
+        "FLOW-006",
+        "FLOW-007",
+        "RULE-013",
+        "RULE-014",
+        "RULE-015"
+      ],
+      "requirementRefs": [
+        "REQ-007",
+        "REQ-008"
+      ],
+      "acceptanceRefs": [
+        "AC-026",
+        "AC-027",
+        "AC-028",
+        "AC-029",
+        "AC-030",
+        "AC-033"
+      ],
+      "applicabilityRefs": [
+        "SCP-004",
+        "SCP-008"
+      ],
+      "architectureRefs": [
+        "ARCH-ELEM-002",
+        "ARCH-ELEM-003",
+        "ARCH-ELEM-005",
+        "ARCH-ELEM-006",
+        "PAT-001",
+        "PAT-002",
+        "QAS-001",
+        "QAS-002"
+      ],
+      "solutionRefs": [
+        "SOL-COMP-001",
+        "SOL-COMP-010",
+        "SOL-CTRL-005",
+        "DATA-PHYS-015",
+        "DATA-PHYS-019"
+      ],
+      "qualityRefs": [
+        "QAR-001",
+        "QAR-002",
+        "QR-001",
+        "QG-001",
+        "QG-002"
+      ],
+      "dependencies": [
+        "US-001",
+        "US-003"
+      ]
+    },
+    {
+      "id": "US-007",
+      "parentId": "FEAT-006",
+      "workType": "story",
+      "title": "Implement Pure RAG Rules Kernel (T1-T24), Materialized EngagementHealth Coordinator & Executive Overrides",
+      "outcome": "The pure rules kernel passes 100% of T1-T24 worked examples (>=90% V8 coverage), excludes checklist completion and SOW end dates (FR-053), synchronously updates engagement_health on engagement writes, and enables Executives to apply/clear time-boxed RAG overrides.",
+      "status": "ready",
+      "workOrigin": "new-development",
+      "governancePath": "standard",
+      "sourceRefs": [
+        "REQ-007",
+        "REQ-008",
+        "FLOW-006",
+        "FLOW-007",
+        "RULE-013",
+        "RULE-014",
+        "RULE-015"
+      ],
+      "requirementRefs": [
+        "REQ-007",
+        "REQ-008"
+      ],
+      "acceptanceRefs": [
+        "AC-026",
+        "AC-027",
+        "AC-028",
+        "AC-029",
+        "AC-030",
+        "AC-033"
+      ],
+      "applicabilityRefs": [
+        "SCP-004",
+        "SCP-008"
+      ],
+      "architectureRefs": [
+        "ARCH-ELEM-002",
+        "ARCH-ELEM-003",
+        "ARCH-ELEM-005",
+        "ARCH-ELEM-006",
+        "PAT-001",
+        "PAT-002",
+        "QAS-001",
+        "QAS-002"
+      ],
+      "solutionRefs": [
+        "SOL-OBL-002",
+        "SOL-COMP-001",
+        "SOL-COMP-010",
+        "SOL-COMP-021",
+        "SOL-CONTRACT-001",
+        "SOL-CONTRACT-002",
+        "SOL-CTRL-005",
+        "DATA-PHYS-015",
+        "DATA-PHYS-017",
+        "DATA-PHYS-019",
+        "UX-COMP-001"
+      ],
+      "qualityRefs": [
+        "QAR-001",
+        "QAR-002",
+        "QR-001",
+        "QG-001",
+        "QG-002",
+        "QA-TOOL-001",
+        "QA-TOOL-003"
+      ],
+      "dependencies": [
+        "US-001",
+        "US-003"
+      ]
+    },
+    {
+      "id": "FEAT-007",
+      "parentId": "EPIC-003",
+      "workType": "feature",
+      "title": "Locked Baselines, Change Control, Milestones & R/I/D/A Register",
+      "outcome": "Engagements govern locked baselines strictly via customer-approved CRs, track delivery milestones and decisions, and manage Risks/Issues/Dependencies/Actions with BR-5 credible mitigation validation.",
+      "status": "ready",
+      "workOrigin": "new-development",
+      "governancePath": "standard",
+      "sourceRefs": [
+        "MOD-006",
+        "MOD-007",
+        "REQ-009",
+        "REQ-010",
+        "FLOW-008",
+        "FLOW-009"
+      ],
+      "requirementRefs": [
+        "REQ-009",
+        "REQ-010",
+        "REQ-018"
+      ],
+      "acceptanceRefs": [
+        "AC-034",
+        "AC-035",
+        "AC-036",
+        "AC-037",
+        "AC-038",
+        "AC-039",
+        "AC-040",
+        "AC-041",
+        "AC-067",
+        "AC-069"
+      ],
+      "applicabilityRefs": [
+        "SCP-004",
+        "SCP-008"
+      ],
+      "architectureRefs": [
+        "ARCH-ELEM-002",
+        "ARCH-ELEM-003",
+        "ARCH-ELEM-005",
+        "ARCH-ELEM-006",
+        "PAT-005"
+      ],
+      "solutionRefs": [
+        "SOL-COMP-001",
+        "SOL-COMP-004",
+        "SOL-COMP-009",
+        "SOL-COMP-010",
+        "SOL-COMP-021",
+        "SOL-SCEN-005",
+        "DATA-PHYS-007",
+        "DATA-PHYS-021",
+        "DATA-PHYS-022",
+        "DATA-PHYS-023",
+        "DATA-PHYS-024"
+      ],
+      "qualityRefs": [
+        "QAR-001",
+        "QAR-002",
+        "QR-001",
+        "QR-002",
+        "QG-001",
+        "QG-002"
+      ],
+      "dependencies": [
+        "US-002",
+        "US-005",
+        "US-007"
+      ]
+    },
+    {
+      "id": "US-008",
+      "parentId": "FEAT-007",
+      "workType": "story",
+      "title": "Manage Original/Approved Baselines, Change Requests (CR-nn), Milestones & Decision Log",
+      "outcome": "DM baseline approval locks direct date/effort/value edits, requiring customer-signed and DM-approved CR-nn requests (ETag + Idempotency-Key protected) that update Approved Baseline, refresh EngagementHealth, and track milestones (excluding isContractEnd from RAG) plus decisions.",
+      "status": "ready",
+      "workOrigin": "new-development",
+      "governancePath": "standard",
+      "sourceRefs": [
+        "REQ-009",
+        "FLOW-008",
+        "RULE-016",
+        "RULE-017",
+        "REQ-018"
+      ],
+      "requirementRefs": [
+        "REQ-009",
+        "REQ-018"
+      ],
+      "acceptanceRefs": [
+        "AC-034",
+        "AC-035",
+        "AC-036",
+        "AC-037",
+        "AC-067"
+      ],
+      "applicabilityRefs": [
+        "SCP-004",
+        "SCP-008"
+      ],
+      "architectureRefs": [
+        "ARCH-ELEM-002",
+        "ARCH-ELEM-003",
+        "ARCH-ELEM-005",
+        "ARCH-ELEM-006",
+        "PAT-005"
+      ],
+      "solutionRefs": [
+        "SOL-COMP-004",
+        "SOL-COMP-008",
+        "SOL-COMP-009",
+        "SOL-COMP-010",
+        "SOL-COMP-011",
+        "SOL-COMP-021",
+        "SOL-CONTRACT-002",
+        "SOL-CONTRACT-004",
+        "SOL-SCEN-005",
+        "DATA-PHYS-007",
+        "DATA-PHYS-021",
+        "DATA-PHYS-022",
+        "DATA-PHYS-023"
+      ],
+      "qualityRefs": [
+        "QAR-002",
+        "QR-002",
+        "QG-001",
+        "QG-002",
+        "QA-TOOL-002",
+        "QA-TOOL-003",
+        "QA-TOOL-004"
+      ],
+      "dependencies": [
+        "US-002",
+        "US-007"
+      ]
+    },
+    {
+      "id": "US-009",
+      "parentId": "FEAT-007",
+      "workType": "story",
+      "title": "Manage Risk, Issue, Dependency & Action Register with BR-5 Credible Mitigation Validation",
+      "outcome": "PMs and DMs create, update, and close typed register items (PRJ-nnn-R/I/D/A) unified alongside checklist deviations in the Register tab, enforcing BR-5 credible mitigation (>=12 chars, owner, valid targetDate) on UI and API High/Critical items and refreshing RAG.",
+      "status": "ready",
+      "workOrigin": "new-development",
+      "governancePath": "standard",
+      "sourceRefs": [
+        "REQ-010",
+        "FLOW-009",
+        "RULE-018",
+        "RULE-019",
+        "REQ-018"
+      ],
+      "requirementRefs": [
+        "REQ-010",
+        "REQ-018"
+      ],
+      "acceptanceRefs": [
+        "AC-038",
+        "AC-039",
+        "AC-040",
+        "AC-041",
+        "AC-069"
+      ],
+      "applicabilityRefs": [
+        "SCP-004"
+      ],
+      "architectureRefs": [
+        "ARCH-ELEM-002",
+        "ARCH-ELEM-003",
+        "ARCH-ELEM-005",
+        "ARCH-ELEM-006"
+      ],
+      "solutionRefs": [
+        "SOL-COMP-001",
+        "SOL-COMP-004",
+        "SOL-COMP-009",
+        "SOL-COMP-010",
+        "SOL-COMP-021",
+        "SOL-CONTRACT-001",
+        "SOL-CONTRACT-002",
+        "SOL-SCEN-002",
+        "DATA-PHYS-014",
+        "DATA-PHYS-024",
+        "UX-COMP-006"
+      ],
+      "qualityRefs": [
+        "QAR-001",
+        "QAR-002",
+        "QR-001",
+        "QR-002",
+        "QG-001",
+        "QG-002",
+        "QA-TOOL-001",
+        "QA-TOOL-002",
+        "QA-TOOL-003"
+      ],
+      "dependencies": [
+        "US-002",
+        "US-005",
+        "US-007"
+      ]
+    },
+    {
+      "id": "FEAT-008",
+      "parentId": "EPIC-003",
+      "workType": "feature",
+      "title": "Append-Only Periodic Status Updates & Delivery Metric Snapshots",
+      "outcome": "PMs and DMs record immutable periodic StatusUpdates and Effort/Capacity/Quality snapshots that feed RAG strictly from latest records while surfacing overdue cadence reminders without distorting health.",
+      "status": "ready",
+      "workOrigin": "new-development",
+      "governancePath": "standard",
+      "sourceRefs": [
+        "MOD-008",
+        "REQ-011",
+        "FLOW-010",
+        "RULE-020",
+        "RULE-021"
+      ],
+      "requirementRefs": [
+        "REQ-011"
+      ],
+      "acceptanceRefs": [
+        "AC-042",
+        "AC-043",
+        "AC-044"
+      ],
+      "applicabilityRefs": [
+        "SCP-004"
+      ],
+      "architectureRefs": [
+        "ARCH-ELEM-002",
+        "ARCH-ELEM-003",
+        "ARCH-ELEM-005",
+        "ARCH-ELEM-006",
+        "PAT-004"
+      ],
+      "solutionRefs": [
+        "SOL-COMP-001",
+        "SOL-COMP-004",
+        "SOL-COMP-009",
+        "SOL-COMP-010",
+        "SOL-COMP-021",
+        "DATA-PHYS-025",
+        "DATA-PHYS-026",
+        "DATA-PHYS-027",
+        "DATA-PHYS-028"
+      ],
+      "qualityRefs": [
+        "QAR-001",
+        "QAR-003",
+        "QR-001",
+        "QR-003",
+        "QG-001",
+        "QG-002",
+        "QG-003"
+      ],
+      "dependencies": [
+        "US-004",
+        "US-007"
+      ]
+    },
+    {
+      "id": "US-010",
+      "parentId": "FEAT-008",
+      "workType": "story",
+      "title": "Submit Append-Only Periodic Status Updates (Pre-Fill / No-Change) and Effort, Capacity & Quality Snapshots",
+      "outcome": "PMs and DMs submit immutable StatusUpdates (with prior-update pre-fill, No change shortcut, numeric/ratio/text CSAT) and dated Effort, Capacity, and Quality snapshots, updating RAG immediately and surfacing cadence-overdue reminders.",
+      "status": "ready",
+      "workOrigin": "new-development",
+      "governancePath": "standard",
+      "sourceRefs": [
+        "REQ-011",
+        "FLOW-010",
+        "RULE-020",
+        "RULE-021"
+      ],
+      "requirementRefs": [
+        "REQ-011"
+      ],
+      "acceptanceRefs": [
+        "AC-042",
+        "AC-043",
+        "AC-044"
+      ],
+      "applicabilityRefs": [
+        "SCP-004"
+      ],
+      "architectureRefs": [
+        "ARCH-ELEM-002",
+        "ARCH-ELEM-003",
+        "ARCH-ELEM-005",
+        "ARCH-ELEM-006",
+        "PAT-004"
+      ],
+      "solutionRefs": [
+        "SOL-COMP-001",
+        "SOL-COMP-004",
+        "SOL-COMP-009",
+        "SOL-COMP-010",
+        "SOL-COMP-011",
+        "SOL-COMP-021",
+        "SOL-SCEN-002",
+        "DATA-PHYS-025",
+        "DATA-PHYS-026",
+        "DATA-PHYS-027",
+        "DATA-PHYS-028"
+      ],
+      "qualityRefs": [
+        "QAR-001",
+        "QAR-002",
+        "QAR-003",
+        "QR-001",
+        "QR-003",
+        "QG-001",
+        "QG-002",
+        "QG-003",
+        "QA-TOOL-001",
+        "QA-TOOL-003",
+        "QA-TOOL-004"
+      ],
+      "dependencies": [
+        "US-004",
+        "US-007"
+      ]
+    },
+    {
+      "id": "FEAT-009",
+      "parentId": "EPIC-003",
+      "workType": "feature",
+      "title": "Executive Summary Portfolio Dashboard, Group Drill-Down & Operational Worklists",
+      "outcome": "Executives, Account Managers, DMs, and PMs view sub-2s worst-first portfolio summaries, interactive KPI filter tiles, per-currency SOW totals, deep-linked group drill-down pages, My Work queues, and searchable Engagements directory.",
+      "status": "ready",
+      "workOrigin": "new-development",
+      "governancePath": "standard",
+      "sourceRefs": [
+        "MOD-009",
+        "REQ-012",
+        "REQ-013",
+        "FLOW-011",
+        "FLOW-012",
+        "RULE-022",
+        "RULE-023"
+      ],
+      "requirementRefs": [
+        "REQ-012",
+        "REQ-013"
+      ],
+      "acceptanceRefs": [
+        "AC-045",
+        "AC-046",
+        "AC-047",
+        "AC-048",
+        "AC-049",
+        "AC-050",
+        "AC-051"
+      ],
+      "applicabilityRefs": [
+        "SCP-005",
+        "SCP-008"
+      ],
+      "architectureRefs": [
+        "ARCH-ELEM-002",
+        "ARCH-ELEM-003",
+        "ARCH-ELEM-005",
+        "ARCH-ELEM-006",
+        "PAT-001",
+        "QAS-001"
+      ],
+      "solutionRefs": [
+        "SOL-COMP-002",
+        "SOL-COMP-010",
+        "SOL-COMP-020",
+        "SOL-SCEN-004",
+        "DATA-PHYS-015",
+        "DATA-PHYS-016",
+        "DATA-INDEX-007",
+        "DATA-INDEX-010"
+      ],
+      "qualityRefs": [
+        "QAR-001",
+        "QAR-004",
+        "QR-005",
+        "QR-006",
+        "QG-002",
+        "QG-004"
+      ],
+      "dependencies": [
+        "US-002",
+        "US-006",
+        "US-007",
+        "US-008",
+        "US-009",
+        "US-010"
+      ]
+    },
+    {
+      "id": "US-011",
+      "parentId": "FEAT-009",
+      "workType": "story",
+      "title": "Deliver Executive Summary, Service-Line Toggle, KPI Filter Chips, Group Drill-Down, My Work & Engagements Views",
+      "outcome": "Leadership and PMs navigate Executive Summary (Data default toggle, 5 grouping dimensions, collapsed Green groups, per-currency SOW totals, zero SOW-end KPIs), worst-first Group drill-down with deep links to source records, PM My Work, and multi-filter Engagements directory.",
+      "status": "ready",
+      "workOrigin": "new-development",
+      "governancePath": "standard",
+      "sourceRefs": [
+        "REQ-012",
+        "REQ-013",
+        "FLOW-011",
+        "FLOW-012",
+        "RULE-022",
+        "RULE-023"
+      ],
+      "requirementRefs": [
+        "REQ-012",
+        "REQ-013"
+      ],
+      "acceptanceRefs": [
+        "AC-045",
+        "AC-046",
+        "AC-047",
+        "AC-048",
+        "AC-049",
+        "AC-050",
+        "AC-051"
+      ],
+      "applicabilityRefs": [
+        "SCP-005",
+        "SCP-008"
+      ],
+      "architectureRefs": [
+        "ARCH-ELEM-002",
+        "ARCH-ELEM-003",
+        "ARCH-ELEM-005",
+        "ARCH-ELEM-006",
+        "PAT-001",
+        "QAS-001"
+      ],
+      "solutionRefs": [
+        "SOL-COMP-002",
+        "SOL-COMP-010",
+        "SOL-COMP-020",
+        "SOL-CONTRACT-002",
+        "SOL-SCEN-004",
+        "DATA-ACCESS-001",
+        "DATA-ACCESS-003",
+        "DATA-PHYS-015",
+        "DATA-PHYS-016",
+        "UX-LAYOUT-002",
+        "UX-LAYOUT-003",
+        "UX-IA-002",
+        "UX-COMP-001",
+        "UX-COMP-002",
+        "UX-COMP-004"
+      ],
+      "qualityRefs": [
+        "QAR-001",
+        "QAR-004",
+        "QR-005",
+        "QR-006",
+        "QG-001",
+        "QG-002",
+        "QG-004",
+        "QA-TOOL-002",
+        "QA-TOOL-003",
+        "QA-TOOL-004",
+        "QA-TOOL-005",
+        "QA-TOOL-006"
+      ],
+      "dependencies": [
+        "US-002",
+        "US-006",
+        "US-007",
+        "US-008",
+        "US-009",
+        "US-010"
+      ]
+    },
+    {
+      "id": "EPIC-004",
+      "workType": "epic",
+      "title": "Workbook Migration, Audit/Exports/Notifications, PMO Settings & Staging Release Hardening",
+      "outcome": "PMO Admins migrate the 2026 Excel workbook idempotently with exact golden reconciliation and post-cutover locking, operate global audit/exports/notifications and live configuration, and validate production readiness at 1,000-engagement scale.",
+      "status": "ready",
+      "workOrigin": "product-roadmap",
+      "governancePath": "standard",
+      "sourceRefs": [
+        "BG-003",
+        "BG-004",
+        "SC-004",
+        "SC-006",
+        "SC-007",
+        "SC-008",
+        "SCP-006",
+        "SCP-007",
+        "MOD-010",
+        "MOD-011",
+        "MOD-012"
+      ],
+      "requirementRefs": [
+        "REQ-014",
+        "REQ-015",
+        "REQ-016",
+        "REQ-017"
+      ],
+      "acceptanceRefs": [
+        "AC-052",
+        "AC-053",
+        "AC-054",
+        "AC-055",
+        "AC-056",
+        "AC-057",
+        "AC-058",
+        "AC-059",
+        "AC-060",
+        "AC-061",
+        "AC-062",
+        "AC-063",
+        "AC-064",
+        "AC-065",
+        "AC-066"
+      ],
+      "applicabilityRefs": [
+        "SCP-006",
+        "SCP-007"
+      ],
+      "architectureRefs": [
+        "ARCH-ELEM-002",
+        "ARCH-ELEM-003",
+        "ARCH-ELEM-004",
+        "ARCH-ELEM-005",
+        "ARCH-ELEM-EXT03",
+        "ARCH-ELEM-EXT04",
+        "ARCH-ELEM-SYS01",
+        "ADR-004",
+        "ADR-007"
+      ],
+      "solutionRefs": [
+        "SOL-COMP-012",
+        "SOL-COMP-013",
+        "SOL-COMP-014",
+        "SOL-COMP-015",
+        "SOL-COMP-016",
+        "SOL-SCEN-006",
+        "SOL-SCEN-007",
+        "SOL-SCEN-008",
+        "SOL-DEPLOY-001",
+        "SOL-DEPLOY-002",
+        "SOL-DEPLOY-003"
+      ],
+      "qualityRefs": [
+        "QAR-001",
+        "QAR-002",
+        "QAR-003",
+        "QR-003",
+        "QR-004",
+        "QR-005",
+        "QG-002",
+        "QG-003",
+        "QG-004"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "FEAT-010",
+      "parentId": "EPIC-004",
+      "workType": "feature",
+      "title": "Macro-Free 2026 Workbook Preview, Idempotent Import Merge & Cut-Over Disablement",
+      "outcome": "PMO Admins upload .xlsx/.xlsm workbooks (<=25 MB, zero macro execution), preview exact customer/person/classification/data-quality diffs, apply idempotently without overwriting fieldCorrections or MANUAL types, and permanently lock import post-cutover.",
+      "status": "ready",
+      "workOrigin": "new-development",
+      "governancePath": "standard",
+      "sourceRefs": [
+        "MOD-010",
+        "REQ-014",
+        "FLOW-013",
+        "RULE-024"
+      ],
+      "requirementRefs": [
+        "REQ-014"
+      ],
+      "acceptanceRefs": [
+        "AC-052",
+        "AC-053",
+        "AC-054",
+        "AC-055",
+        "AC-056"
+      ],
+      "applicabilityRefs": [
+        "SCP-006"
+      ],
+      "architectureRefs": [
+        "ARCH-ELEM-002",
+        "ARCH-ELEM-003",
+        "ARCH-ELEM-005",
+        "ARCH-ELEM-EXT04",
+        "TCAP-006",
+        "ADR-004"
+      ],
+      "solutionRefs": [
+        "SOL-COMP-012",
+        "SOL-COMP-021",
+        "SOL-CTRL-007",
+        "SOL-CONTRACT-006",
+        "SOL-INT-006",
+        "SOL-SCEN-006",
+        "DATA-PHYS-034",
+        "DATA-PHYS-035",
+        "DATA-FLOW-001"
+      ],
+      "qualityRefs": [
+        "QAR-002",
+        "QR-004",
+        "QG-001",
+        "QG-002",
+        "QG-003",
+        "QA-TOOL-009"
+      ],
+      "dependencies": [
+        "US-003",
+        "US-004",
+        "US-007",
+        "US-009",
+        "US-010"
+      ]
+    },
+    {
+      "id": "US-012",
+      "parentId": "FEAT-010",
+      "workType": "story",
+      "title": "Import 2026 Workbook (.xlsx/.xlsm) with Preview Diffs, Golden 159-Row Reconciliation & Cut-Over Lock",
+      "outcome": "PMO Admins preview and atomically apply 2026 Delivery Dashboard workbooks via exceljs + yauzl (no VBA execution), matching exact import-spec.md section 8 counts (159 rows, 63 customers, 8 DMs, 45 PMs, 0 changes on re-import), flagging malformed cells cleanly, and disabling import on FR-103 cut-over.",
+      "status": "ready",
+      "workOrigin": "new-development",
+      "governancePath": "standard",
+      "sourceRefs": [
+        "REQ-014",
+        "FLOW-013",
+        "RULE-024"
+      ],
+      "requirementRefs": [
+        "REQ-014"
+      ],
+      "acceptanceRefs": [
+        "AC-052",
+        "AC-053",
+        "AC-054",
+        "AC-055",
+        "AC-056"
+      ],
+      "applicabilityRefs": [
+        "SCP-006"
+      ],
+      "architectureRefs": [
+        "ARCH-ELEM-002",
+        "ARCH-ELEM-003",
+        "ARCH-ELEM-005",
+        "ARCH-ELEM-006",
+        "ARCH-ELEM-EXT04",
+        "TCAP-006",
+        "ADR-004"
+      ],
+      "solutionRefs": [
+        "SOL-DEC-003",
+        "SOL-DEC-015",
+        "SOL-COMP-004",
+        "SOL-COMP-012",
+        "SOL-COMP-021",
+        "SOL-CTRL-007",
+        "SOL-CONTRACT-006",
+        "SOL-INT-006",
+        "SOL-SCEN-006",
+        "DATA-PHYS-034",
+        "DATA-PHYS-035",
+        "DATA-FLOW-001",
+        "DATA-BEH-003"
+      ],
+      "qualityRefs": [
+        "QAR-002",
+        "QAR-003",
+        "QR-004",
+        "QG-001",
+        "QG-002",
+        "QG-003",
+        "QA-TOOL-001",
+        "QA-TOOL-003",
+        "QA-TOOL-004",
+        "QA-TOOL-009"
+      ],
+      "dependencies": [
+        "US-003",
+        "US-004",
+        "US-007",
+        "US-009",
+        "US-010"
+      ]
+    },
+    {
+      "id": "FEAT-011",
+      "parentId": "EPIC-004",
+      "workType": "feature",
+      "title": "Global Audit Trail, Scoped Exports & Worker Sweeps / Weekly Snapshots / Notifications",
+      "outcome": "Users inspect immutable AuditEvents and download scope-verified .xlsx/.csv exports, while the background worker runs daily RAG/expiry/hash-chain sweeps, Monday 00:00 HealthSnapshots, and <=5-minute Email/Teams alerts.",
+      "status": "ready",
+      "workOrigin": "new-development",
+      "governancePath": "standard",
+      "sourceRefs": [
+        "MOD-011",
+        "REQ-015",
+        "REQ-016",
+        "FLOW-014",
+        "FLOW-015",
+        "RULE-025",
+        "RULE-026"
+      ],
+      "requirementRefs": [
+        "REQ-015",
+        "REQ-016"
+      ],
+      "acceptanceRefs": [
+        "AC-031",
+        "AC-032",
+        "AC-057",
+        "AC-058",
+        "AC-059",
+        "AC-060",
+        "AC-061",
+        "AC-062"
+      ],
+      "applicabilityRefs": [
+        "SCP-007"
+      ],
+      "architectureRefs": [
+        "ARCH-ELEM-002",
+        "ARCH-ELEM-003",
+        "ARCH-ELEM-004",
+        "ARCH-ELEM-005",
+        "ARCH-ELEM-EXT03",
+        "TCAP-005",
+        "ADR-004",
+        "ADR-005"
+      ],
+      "solutionRefs": [
+        "SOL-COMP-011",
+        "SOL-COMP-012",
+        "SOL-COMP-013",
+        "SOL-COMP-014",
+        "SOL-COMP-015",
+        "SOL-COMP-016",
+        "SOL-SCEN-007",
+        "SOL-SCEN-008"
+      ],
+      "qualityRefs": [
+        "QAR-001",
+        "QAR-002",
+        "QAR-003",
+        "QR-003",
+        "QG-002",
+        "QG-003"
+      ],
+      "dependencies": [
+        "US-006",
+        "US-007",
+        "US-009",
+        "US-010",
+        "US-011"
+      ]
+    },
+    {
+      "id": "US-013",
+      "parentId": "FEAT-011",
+      "workType": "story",
+      "title": "Deliver Global/Scoped Audit Trail UI, Daily SHA-256 Hash-Chain Verification & Scoped .xlsx/.csv Exports",
+      "outcome": "Executives and PMO Admins search the global Audit Trail (and PMs/DMs/AMs search scoped engagement audit tabs), daily hash-chain verification attests integrity (AC-059), and /api/v1/exports streams filter-matched, scope-verified .xlsx/.csv downloads.",
+      "status": "ready",
+      "workOrigin": "new-development",
+      "governancePath": "standard",
+      "sourceRefs": [
+        "REQ-015",
+        "FLOW-014",
+        "RULE-025"
+      ],
+      "requirementRefs": [
+        "REQ-015"
+      ],
+      "acceptanceRefs": [
+        "AC-057",
+        "AC-058",
+        "AC-059",
+        "AC-060"
+      ],
+      "applicabilityRefs": [
+        "SCP-007"
+      ],
+      "architectureRefs": [
+        "ARCH-ELEM-002",
+        "ARCH-ELEM-003",
+        "ARCH-ELEM-004",
+        "ARCH-ELEM-005",
+        "PAT-004",
+        "QAS-003"
+      ],
+      "solutionRefs": [
+        "SOL-COMP-011",
+        "SOL-COMP-012",
+        "SOL-COMP-014",
+        "SOL-COMP-021",
+        "SOL-CTRL-004",
+        "SOL-CONTRACT-005",
+        "SOL-CONTRACT-007",
+        "DATA-PHYS-032",
+        "DATA-PHYS-033",
+        "DATA-FLOW-002",
+        "DATA-VERIFY-003"
+      ],
+      "qualityRefs": [
+        "QAR-003",
+        "QR-003",
+        "QG-001",
+        "QG-002",
+        "QG-003",
+        "QA-TOOL-003",
+        "QA-TOOL-009"
+      ],
+      "dependencies": [
+        "US-001",
+        "US-011"
+      ]
+    },
+    {
+      "id": "US-014",
+      "parentId": "FEAT-011",
+      "workType": "story",
+      "title": "Run Lease-Locked Worker Sweeps (Daily RAG & Monday HealthSnapshots) and <=5m Email/Teams Notifications",
+      "outcome": "The Scheduler & Worker acquires job_lease locks in America/Chicago time, runs chunked daily overdue/override-expiry sweeps, inserts idempotent Monday HealthSnapshots (BR-7 trend), and dispatches redacted deep-linked Email/Teams notifications within 5 minutes while respecting non-approval mute preferences.",
+      "status": "ready",
+      "workOrigin": "new-development",
+      "governancePath": "standard",
+      "sourceRefs": [
+        "REQ-007",
+        "REQ-008",
+        "REQ-016",
+        "FLOW-015",
+        "RULE-026",
+        "OPEN-REQ-001"
+      ],
+      "requirementRefs": [
+        "REQ-007",
+        "REQ-008",
+        "REQ-016"
+      ],
+      "acceptanceRefs": [
+        "AC-031",
+        "AC-032",
+        "AC-061",
+        "AC-062"
+      ],
+      "applicabilityRefs": [
+        "SCP-004",
+        "SCP-007"
+      ],
+      "architectureRefs": [
+        "ARCH-ELEM-004",
+        "ARCH-ELEM-005",
+        "ARCH-ELEM-006",
+        "ARCH-ELEM-EXT03",
+        "TCAP-005",
+        "ADR-004",
+        "ADR-005",
+        "PAT-005"
+      ],
+      "solutionRefs": [
+        "SOL-COMP-013",
+        "SOL-COMP-014",
+        "SOL-COMP-015",
+        "SOL-COMP-016",
+        "SOL-CTRL-005",
+        "SOL-CTRL-006",
+        "SOL-CONTRACT-005",
+        "SOL-CONTRACT-009",
+        "SOL-INT-003",
+        "SOL-INT-004",
+        "SOL-SCEN-007",
+        "SOL-SCEN-008",
+        "DATA-PHYS-031",
+        "DATA-PHYS-036",
+        "DATA-PHYS-038"
+      ],
+      "qualityRefs": [
+        "QAR-001",
+        "QAR-002",
+        "QG-001",
+        "QG-002",
+        "QA-TOOL-001",
+        "QA-TOOL-008"
+      ],
+      "dependencies": [
+        "US-006",
+        "US-007",
+        "US-009",
+        "US-010"
+      ]
+    },
+    {
+      "id": "FEAT-012",
+      "parentId": "EPIC-004",
+      "workType": "feature",
+      "title": "PMO Configuration & Versioned Governance Administration",
+      "outcome": "PMO Admins configure users/roles/scopes, RAG thresholds (enforcing Red > Amber and triggering portfolio recomputation), versioned control templates, reference vocabularies, summary groups, and classification rules without code changes while Executives view Settings read-only.",
+      "status": "ready",
+      "workOrigin": "new-development",
+      "governancePath": "standard",
+      "sourceRefs": [
+        "MOD-012",
+        "REQ-017",
+        "FLOW-016",
+        "RULE-027"
+      ],
+      "requirementRefs": [
+        "REQ-017"
+      ],
+      "acceptanceRefs": [
+        "AC-063",
+        "AC-064",
+        "AC-065",
+        "AC-066"
+      ],
+      "applicabilityRefs": [
+        "SCP-007"
+      ],
+      "architectureRefs": [
+        "ARCH-ELEM-002",
+        "ARCH-ELEM-003",
+        "ARCH-ELEM-005",
+        "ARCH-ELEM-006"
+      ],
+      "solutionRefs": [
+        "SOL-COMP-004",
+        "SOL-COMP-009",
+        "SOL-COMP-010",
+        "SOL-COMP-021",
+        "DATA-PHYS-001",
+        "DATA-PHYS-002",
+        "DATA-PHYS-009",
+        "DATA-PHYS-016",
+        "DATA-PHYS-017",
+        "DATA-PHYS-018",
+        "DATA-PHYS-020"
+      ],
+      "qualityRefs": [
+        "QAR-001",
+        "QAR-002",
+        "QR-001",
+        "QR-003",
+        "QG-001",
+        "QG-002"
+      ],
+      "dependencies": [
+        "US-003",
+        "US-004",
+        "US-007",
+        "US-011"
+      ]
+    },
+    {
+      "id": "US-015",
+      "parentId": "FEAT-012",
+      "workType": "story",
+      "title": "Manage Users/Roles, Live RAG Thresholds, Versioned Control Templates & Reference Vocabularies in Settings",
+      "outcome": "PMO Admins activate/deactivate users and scopes, update 17 RAG thresholds with cross-field inequality checks and live portfolio recalculation, publish new ControlTemplate versions without mutating active phases (Constitution VIII), and manage reference lists while Executives inspect read-only.",
+      "status": "ready",
+      "workOrigin": "new-development",
+      "governancePath": "standard",
+      "sourceRefs": [
+        "REQ-017",
+        "FLOW-016",
+        "RULE-027",
+        "OPEN-REQ-002",
+        "OPEN-REQ-003",
+        "OPEN-REQ-004"
+      ],
+      "requirementRefs": [
+        "REQ-017"
+      ],
+      "acceptanceRefs": [
+        "AC-063",
+        "AC-064",
+        "AC-065",
+        "AC-066"
+      ],
+      "applicabilityRefs": [
+        "SCP-007"
+      ],
+      "architectureRefs": [
+        "ARCH-ELEM-002",
+        "ARCH-ELEM-003",
+        "ARCH-ELEM-005",
+        "ARCH-ELEM-006"
+      ],
+      "solutionRefs": [
+        "SOL-COMP-004",
+        "SOL-COMP-007",
+        "SOL-COMP-009",
+        "SOL-COMP-010",
+        "SOL-COMP-011",
+        "SOL-COMP-021",
+        "SOL-CONTRACT-002",
+        "DATA-PHYS-001",
+        "DATA-PHYS-002",
+        "DATA-PHYS-003",
+        "DATA-PHYS-009",
+        "DATA-PHYS-016",
+        "DATA-PHYS-017",
+        "DATA-PHYS-018",
+        "DATA-PHYS-020"
+      ],
+      "qualityRefs": [
+        "QAR-001",
+        "QAR-002",
+        "QAR-003",
+        "QR-001",
+        "QR-003",
+        "QG-001",
+        "QG-002",
+        "QA-TOOL-002",
+        "QA-TOOL-003",
+        "QA-TOOL-004"
+      ],
+      "dependencies": [
+        "US-003",
+        "US-004",
+        "US-007",
+        "US-011"
+      ]
+    },
+    {
+      "id": "FEAT-013",
+      "parentId": "EPIC-004",
+      "workType": "feature",
+      "title": "Azure IaC Deployment, Peak Load Verification, WCAG/Security Hardening & Cut-Over Readiness",
+      "outcome": "Release candidates pass automated CI security/accessibility gates, k6 load testing at 1,000 active engagements and 200 concurrent users (<=2s summary, <=500ms checklist save), PostgreSQL EXPLAIN ANALYZE plan verification, and Staging quickstart.md A-L acceptance.",
+      "title": "Azure IaC Deployment, Peak Load Verification, WCAG/Security Hardening & Staging Cut-Over Acceptance",
+      "outcome": "Release candidates pass Azure Bicep deployment, automated CI security/accessibility gates, k6 load testing at 1,000 active engagements and 200 concurrent users (<=2s summary, <=500ms checklist save), PostgreSQL EXPLAIN ANALYZE plan verification, and Staging quickstart.md A-L acceptance.",
+      "status": "ready",
+      "workOrigin": "operational",
+      "governancePath": "standard",
+      "sourceRefs": [
+        "BG-004",
+        "SC-008",
+        "plan-input.md"
+      ],
+      "requirementRefs": [
+        "REQ-018"
+      ],
+      "completionConditions": [
+        "Azure Bicep templates provision Dev, Staging (500+ engagements, 100+ users via DATA-SEED-005), and Production App Service, Worker WebJob, PostgreSQL Flexible Server, and Key Vault (SOL-DEPLOY-001, SOL-DEPLOY-002, SOL-DEPLOY-003)",
+        "QG-003 security scans (ESLint security, npm audit, Semgrep, gitleaks, OWASP ASVS L2 checks) and QG-004 k6 benchmark + EXPLAIN ANALYZE (DATA-VERIFY-005) + Playwright/Axe (1440/768/360px & Teams) pass zero critical defects"
+      ],
+      "sourceRefs": [
+        "BG-004",
+        "SC-008",
+        "plan-input.md",
+        "quickstart.md"
+      ],
+      "requirementRefs": [
+        "REQ-012",
+        "REQ-014",
+        "REQ-015",
+        "REQ-018"
+      ],
+      "acceptanceRefs": [
+        "AC-045",
+        "AC-052",
+        "AC-056",
+        "AC-058",
+        "AC-060"
+      ],
+      "applicabilityRefs": [
+        "SCP-007",
+        "SCP-009"
+      ],
+      "architectureRefs": [
+        "ARCH-ELEM-SYS01",
+        "ADR-007",
+        "QAS-001",
+        "QAS-002",
+        "QAS-003"
+      ],
+      "solutionRefs": [
+        "SOL-OBL-006",
+        "SOL-DEPLOY-001",
+        "SOL-DEPLOY-002",
+        "SOL-DEPLOY-003",
+        "DATA-SEED-005",
+        "DATA-VERIFY-005"
+      ],
+      "qualityRefs": [
+        "QAR-001",
+        "QAR-002",
+        "QAR-003",
+        "QAR-004",
+        "QR-003",
+        "QR-005",
+        "QR-006",
+        "QG-003",
+        "QG-004",
+        "QA-TOOL-004",
+        "QA-TOOL-005",
+        "QA-TOOL-006",
+        "QA-TOOL-007",
+        "QA-TOOL-010"
+      ],
+      "dependencies": [
+        "US-011",
+        "US-012",
+        "US-013",
+        "US-014",
+        "US-015"
+      ]
+    },
+    {
+      "id": "OPS-001",
+      "parentId": "FEAT-013",
+      "workType": "operational-improvement",
+      "title": "Provision Azure Bicep Infrastructure, CI Security/Axe Gates, k6 1,000/200 Benchmark & Staging Cut-Over Walkthrough",
+      "outcome": "Production-ready Azure App Service/PostgreSQL IaC, CI security/visual/a11y pipelines, k6 performance proof, and quickstart.md Sections A-L + cut-over checklist pass Release Gate 4 cleanly.",
+      "title": "Provision Azure Bicep Infrastructure, CI Security/Axe Gates & k6 1,000/200 Load Benchmark",
+      "outcome": "Production-ready Azure App Service/PostgreSQL IaC, CI security/visual/a11y pipelines, and k6 + EXPLAIN ANALYZE performance proof satisfy Release Gate 4 capacity and hardening obligations.",
+      "status": "ready",
+      "workOrigin": "operational",
+      "governancePath": "standard",
+      "sourceRefs": [
+        "BG-004",
+        "SC-008",
+        "plan-input.md",
+        "quickstart.md"
+      ],
+      "sourceRefs": [
+        "BG-004",
+        "SC-008",
+        "plan-input.md"
+      ],
+      "requirementRefs": [
+        "REQ-018"
+      ],
+      "completionConditions": [
+        "infra/bicep/ deploys Azure App Service (web+api), Worker runtime, PostgreSQL Flexible Server 16, Key Vault MSI secrets, and /healthz+/readyz probes for Dev/Staging/Prod (SOL-DEPLOY-001..003)",
+        "Staging seeded with >=500 engagements and >=100 users (DATA-SEED-005) passes quickstart.md Sections A-L end-to-end Playwright journeys, @axe-core/playwright WCAG 2.1 AA across 1440px/768px/360px/Teams, and golden workbook verification",
+        "k6 load test at 1,000 active engagements and 200 concurrent users achieves <=2.0s p95 Executive/Group summary and <=500ms p95 checklist answer save with verified PostgreSQL index scans (DATA-VERIFY-005, QG-004)",
+        "Staging seeded with >=500 engagements and >=100 users (DATA-SEED-005) passes k6 load test at 1,000 active engagements and 200 concurrent users achieving <=2.0s p95 Executive/Group summary and <=500ms p95 checklist answer save with verified PostgreSQL index scans (DATA-VERIFY-005, QG-004)",
+        "QG-003 CI security gates (ESLint security, npm audit, Semgrep, gitleaks, OWASP ASVS L2 checks) and Playwright/@axe-core/playwright responsive scans (1440px/768px/360px/Teams) report zero critical findings"
+      ],
+      "applicabilityRefs": [
+        "SCP-007",
+        "SCP-009"
+      ],
+      "architectureRefs": [
+        "ARCH-ELEM-SYS01",
+        "ADR-007",
+        "QAS-001",
+        "QAS-002",
+        "QAS-003"
+      ],
+      "solutionRefs": [
+        "SOL-OBL-006",
+        "SOL-DEPLOY-001",
+        "SOL-DEPLOY-002",
+        "SOL-DEPLOY-003",
+        "DATA-OPS-001",
+        "DATA-OPS-003",
+        "DATA-SEED-005",
+        "DATA-VERIFY-005"
+      ],
+      "qualityRefs": [
+        "QAR-001",
+        "QAR-003",
+        "QAR-004",
+        "QR-003",
+        "QR-005",
+        "QR-006",
+        "QG-003",
+        "QG-004",
+        "QA-TOOL-004",
+        "QA-TOOL-005",
+        "QA-TOOL-006",
+        "QA-TOOL-007",
+        "QA-TOOL-010"
+      ],
+      "dependencies": [
+        "US-011",
+        "US-012",
+        "US-013",
+        "US-014",
+        "US-015"
+      ]
+    },
+    {
+      "id": "US-016",
+      "parentId": "FEAT-013",
+      "workType": "story",
+      "title": "Validate End-to-End Staging Acceptance Walkthrough (quickstart.md A-L) & Cut-Over Readiness",
+      "outcome": "PMO and Delivery Leadership verify every user journey (quickstart.md Sections A through L), reference 159-row workbook migration + re-import zero-diff reconciliation, post-cutover FR-103 lock, and non-color WCAG 2.1 AA compliance on Staging before Production go-live.",
+      "status": "ready",
+      "workOrigin": "new-development",
+      "governancePath": "standard",
+      "sourceRefs": [
+        "BG-001",
+        "BG-003",
+        "SC-004",
+        "SC-006",
+        "SC-007",
+        "quickstart.md",
+        "plan-input.md"
+      ],
+      "requirementRefs": [
+        "REQ-012",
+        "REQ-014",
+        "REQ-015"
+      ],
+      "acceptanceRefs": [
+        "AC-045",
+        "AC-052",
+        "AC-053",
+        "AC-056",
+        "AC-058",
+        "AC-060"
+      ],
+      "applicabilityRefs": [
+        "SCP-005",
+        "SCP-006",
+        "SCP-007"
+      ],
+      "architectureRefs": [
+        "ARCH-ELEM-002",
+        "ARCH-ELEM-003",
+        "ARCH-ELEM-004",
+        "ARCH-ELEM-005",
+        "ADR-007"
+      ],
+      "solutionRefs": [
+        "SOL-OBL-006",
+        "SOL-SCEN-001",
+        "SOL-SCEN-002",
+        "SOL-SCEN-003",
+        "SOL-SCEN-004",
+        "SOL-SCEN-006",
+        "SOL-DEPLOY-001",
+        "DATA-SEED-005"
+      ],
+      "qualityRefs": [
+        "QAR-001",
+        "QAR-003",
+        "QAR-004",
+        "QR-003",
+        "QR-004",
+        "QR-006",
+        "QG-004",
+        "QA-TOOL-004",
+        "QA-TOOL-006",
+        "QA-TOOL-009"
+      ],
+      "dependencies": [
+        "US-011",
+        "US-012",
+        "US-013",
+        "US-014",
+        "US-015",
+        "OPS-001"
+      ]
+    }
+  ]
+}

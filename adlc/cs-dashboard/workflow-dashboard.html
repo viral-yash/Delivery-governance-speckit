@@ -1,0 +1,1108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Code Studio SAA Dashboard</title>
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --surface-low: #f1f5f9;
+        --border: #cbd5e1;
+        --text: #0f172a;
+        --muted: #64748b;
+        --blue: #2563eb;
+        --green: #15803d;
+        --amber: #b45309;
+        --red: #b91c1c;
+        --violet: #7c3aed;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Inter, ui-sans-serif, system-ui, 'Segoe UI', Arial, sans-serif;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .page {
+        width: min(1440px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 24px 0 48px;
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: flex-start;
+        margin-bottom: 18px;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        margin-top: 4px;
+        font-size: 1.75rem;
+        line-height: 1.2;
+      }
+
+      h2 {
+        font-size: 1rem;
+      }
+
+      h3 {
+        font-size: 0.95rem;
+      }
+
+      .eyebrow {
+        color: var(--muted);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .panel,
+      .metric,
+      .phase,
+      .coverage,
+      .action,
+      .risk {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+      }
+
+      .panel {
+        padding: 18px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+      }
+
+      .decision {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 16px;
+        align-items: center;
+        border-left: 4px solid var(--blue);
+      }
+
+      .decision.ready {
+        border-left-color: var(--green);
+      }
+
+      .decision.not-ready {
+        border-left-color: var(--red);
+      }
+
+      .score {
+        display: grid;
+        place-items: center;
+        width: 76px;
+        height: 76px;
+        border-radius: 50%;
+        background: var(--surface-low);
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--blue);
+      }
+
+      .grid {
+        display: grid;
+        gap: 16px;
+      }
+
+      .metric-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+
+      .metric {
+        padding: 14px;
+      }
+
+      .metric strong {
+        display: block;
+        font-size: 1.55rem;
+      }
+
+      .main-grid {
+        grid-template-columns: minmax(0, 1.5fr) minmax(360px, 0.85fr);
+      }
+
+      .landing-panels {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        align-items: start;
+      }
+
+      .landing-panels > .panel {
+        padding: 14px;
+      }
+
+      .landing-panels > .panel > h2 {
+        margin-top: 4px;
+        font-size: 1.75rem;
+        line-height: 1.2;
+      }
+
+      .workflow-section {
+        margin-top: 16px;
+      }
+
+      .suggested-action {
+        margin-top: 14px;
+        padding: 14px;
+        border: 1px solid #bfdbfe;
+        border-left: 4px solid var(--blue);
+        border-radius: 8px;
+        background: #eff6ff;
+      }
+
+      .suggested-action h2 {
+        margin-top: 4px;
+        font-size: 1rem;
+        line-height: 1.35;
+      }
+
+      .suggested-action .muted {
+        margin-top: 6px;
+        font-size: 0.78rem;
+        line-height: 1.45;
+      }
+
+      .suggested-action-link {
+        display: inline-block;
+        margin-top: 10px;
+        color: var(--blue);
+        font-size: 0.78rem;
+        font-weight: 800;
+      }
+
+      .workflow-section:first-of-type {
+        margin-top: 14px;
+      }
+
+      .workflow-section + .workflow-section {
+        border-top: 1px solid var(--border);
+        padding-top: 16px;
+      }
+
+      .workflow-card-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 8px;
+      }
+
+      .workflow-card-grid > .muted:only-child {
+        grid-column: 1 / -1;
+      }
+
+      .workflow-card {
+        display: block;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface-low);
+        padding: 10px;
+        color: var(--text);
+      }
+
+      .workflow-card h3 {
+        margin-top: 4px;
+        font-size: 0.86rem;
+        line-height: 1.25;
+      }
+
+      .workflow-card p {
+        font-size: 0.74rem;
+        line-height: 1.35;
+      }
+
+      .workflow-card p:not(.eyebrow) {
+        margin-top: 6px;
+      }
+
+      .workflow-card .eyebrow {
+        font-size: 0.62rem;
+      }
+
+      .workflow-card-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 6px;
+        align-items: flex-start;
+      }
+
+      .workflow-state {
+        flex: 0 0 auto;
+        border-radius: 999px;
+        padding: 2px 6px;
+        font-size: 0.58rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .workflow-state.in-progress {
+        background: #fef3c7;
+        color: var(--amber);
+      }
+
+      .workflow-state.blocked {
+        background: #fee2e2;
+        color: var(--red);
+      }
+
+      .workflow-state.complete {
+        background: #dcfce7;
+        color: var(--green);
+      }
+
+      .workflow-card.in-progress {
+        border-left: 4px solid var(--amber);
+        background: #fffbeb;
+      }
+
+      .workflow-card.blocked {
+        border-left: 4px solid var(--red);
+        background: #fef2f2;
+        color: var(--text);
+      }
+
+      .workflow-card.complete {
+        border-left: 4px solid var(--green);
+        background: #f0fdf4;
+        color: var(--text);
+      }
+
+      .workflow-scope-summary {
+        color: var(--green);
+        font-weight: 700;
+      }
+
+      .workflow-cycle {
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+
+      .workflow-card:hover {
+        border-color: var(--blue);
+        background: #eff6ff;
+      }
+
+      .workflow-card.insight-disabled {
+        border-color: #d1d5db;
+        background: #f3f4f6;
+        color: #9ca3af;
+        cursor: default;
+      }
+
+      .workflow-card.insight-disabled .muted,
+      .workflow-card.insight-disabled .eyebrow {
+        color: #9ca3af;
+      }
+
+      .phase-rail {
+        display: grid;
+        grid-template-columns: repeat(9, minmax(108px, 1fr));
+        gap: 10px;
+        overflow-x: auto;
+        padding-bottom: 2px;
+      }
+
+      .phase {
+        display: block;
+        min-height: 132px;
+        padding: 12px;
+      }
+
+      .phase[href] {
+        cursor: pointer;
+        transition:
+          border-color 140ms ease,
+          box-shadow 140ms ease,
+          transform 140ms ease;
+      }
+
+      .phase[href]:hover,
+      .phase[href]:focus-visible {
+        border-color: var(--blue);
+        box-shadow: 0 8px 18px rgba(37, 99, 235, 0.12);
+        transform: translateY(-1px);
+        outline: none;
+      }
+
+      .phase-number {
+        color: var(--muted);
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 0.75rem;
+      }
+
+      .phase p,
+      .coverage p,
+      .action p,
+      .risk p {
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 0.86rem;
+        line-height: 1.45;
+      }
+
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 10px;
+        border-radius: 999px;
+        background: var(--surface-low);
+        padding: 4px 8px;
+        font-size: 0.72rem;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      .status::before {
+        content: '';
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+
+      .approved,
+      .pass,
+      .ready,
+      .user-confirmed,
+      .complete {
+        color: var(--green);
+      }
+
+      .active,
+      .pending,
+      .warning,
+      .checkpoint-required,
+      .awaiting-decision,
+      .deferred {
+        color: var(--amber);
+      }
+
+      .blocked,
+      .not-ready,
+      .externally-blocked {
+        color: var(--red);
+      }
+
+      .matrix {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+      }
+
+      th,
+      td {
+        border-top: 1px solid var(--border);
+        padding: 10px 8px;
+        text-align: left;
+        vertical-align: top;
+        font-size: 0.84rem;
+      }
+
+      th {
+        border-top: 0;
+        color: var(--muted);
+        font-size: 0.7rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: end;
+        margin-bottom: 12px;
+      }
+
+      .coverage-list,
+      .action-list,
+      .risk-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .coverage,
+      .action,
+      .risk {
+        padding: 12px;
+      }
+
+      .slice-table {
+        width: 100%;
+        overflow-x: auto;
+      }
+
+      .source-note {
+        margin-top: 16px;
+        font-size: 0.78rem;
+        line-height: 1.45;
+      }
+
+      @media (max-width: 1180px) {
+        .metric-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .main-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .workflow-card-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 720px) {
+        .page {
+          width: min(100% - 20px, 1440px);
+        }
+
+        .topbar,
+        .decision,
+        .section-head {
+          grid-template-columns: 1fr;
+          display: grid;
+        }
+
+        .metric-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .workflow-card-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .landing-panels {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">code-studio-adlc-workbench</p>
+          <h1 id="project-title">Project</h1>
+        </div>
+        <p class="muted" id="generated-at"></p>
+      </header>
+
+      <section class="grid">
+        <section class="grid landing-panels" aria-label="Dashboard landing page">
+          <article class="panel" aria-labelledby="title">
+            <h1 id="title">What do you want to do?</h1>
+            <p class="muted" id="description">Loading generated snapshot...</p>
+
+            <section
+              class="suggested-action"
+              id="suggested-action-card"
+              aria-labelledby="guided-execution-label"
+            >
+              <p class="eyebrow" id="guided-execution-label">Next Suggested Action</p>
+              <h2 id="guided-execution-instruction"></h2>
+              <p class="muted" id="guided-execution-reason"></p>
+              <a class="suggested-action-link" id="guided-execution-link" href="#"
+                >Open suggested action →</a
+              >
+            </section>
+
+            <section class="workflow-section" aria-labelledby="inflight-workflows-title">
+              <h2 id="inflight-workflows-title">Inflight workflows</h2>
+              <p class="muted">Resume workflows with evidence, progress, or blockers.</p>
+              <div class="workflow-card-grid" id="workflow-continue"></div>
+            </section>
+
+            <section class="workflow-section" aria-labelledby="completed-workflows-title">
+              <h2 id="completed-workflows-title">Completed Workflows</h2>
+              <p class="muted">Review workflows whose required activities are complete.</p>
+              <div class="workflow-card-grid" id="workflow-completed"></div>
+            </section>
+
+            <section class="workflow-section" aria-labelledby="workflows-title">
+              <h2 id="workflows-title">Workflows</h2>
+              <p class="muted">Select a new outcome to achieve.</p>
+              <div class="workflow-card-grid" id="workflow-start"></div>
+            </section>
+          </article>
+
+          <article class="panel" id="insight-catalog" aria-labelledby="insight-catalog-title">
+            <h2 id="insight-catalog-title">What do you want to know?</h2>
+            <p class="muted">
+              Open a read-only projection of authoritative lifecycle evidence. Source artifacts
+              remain owned by their originating activities.
+            </p>
+            <div class="workflow-card-grid" id="insight-list"></div>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script src="./workflow-dashboard.generated.js"></script>
+    <script>
+      const fallbackDashboard = {
+        summary: {
+          title: 'Code Studio SAA Dashboard',
+          description: 'No generated dashboard snapshot was found.',
+          snapshotGeneratedAt: '--',
+          decision: {
+            status: 'Not Ready',
+            reason:
+              'Run node code-studio-adlc-workbench/cs-dashboard/scripts/update-saa-dashboard.js.',
+            score: 0,
+          },
+          activePhase: 'Project Intake',
+          activeTranche: 'No active tranche',
+          sourceOfTruth: 'code-studio-adlc-workbench local artifacts',
+        },
+        metrics: [],
+        phases: [],
+        overlays: [],
+        nextActions: [],
+        slices: [],
+        coverage: [],
+        risks: [],
+        stackVisibility: {
+          summary: {},
+          stackDecisions: [],
+          qaTooling: [],
+          capabilityObligations: [],
+        },
+      };
+
+      const dashboard = window.CS_SAA_DASHBOARD_DATA || fallbackDashboard;
+      const detachedRenderTarget = document.createElement('div');
+      const byId = (id) => document.getElementById(id) || detachedRenderTarget;
+      const cssKey = (value) =>
+        String(value || '')
+          .toLowerCase()
+          .replace(/\s+/g, '-');
+      const escapeHtml = (value) =>
+        String(value ?? '').replace(/[&<>"']/g, (character) => {
+          const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+          return entities[character];
+        });
+
+      function render() {
+        byId('project-title').textContent = dashboard.workflowExecution?.project?.name || dashboard.summary.target || 'Project';
+        byId('title').textContent = 'What do you want to do?';
+        byId('description').textContent =
+          'Choose a new outcome or continue a workflow already supported by project evidence.';
+        byId('generated-at').textContent = `Generated ${dashboard.summary.snapshotGeneratedAt}`;
+        byId('decision-status').textContent = dashboard.summary.decision.status;
+        byId('decision-reason').textContent = dashboard.summary.decision.reason;
+        byId('decision-score').textContent = `${dashboard.summary.decision.score}%`;
+        byId('active-phase').textContent =
+          `Active: ${dashboard.summary.activePhase} | Tranche: ${dashboard.summary.activeTranche}`;
+        byId('source-note').textContent = dashboard.summary.sourceOfTruth;
+        byId('decision-card').classList.add(cssKey(dashboard.summary.decision.status));
+        const guidance = dashboard.guidedExecution;
+        byId('guided-execution-label').textContent = 'Next Suggested Action';
+        byId('guided-execution-instruction').textContent =
+          guidance?.instruction ?? 'Guidance is unavailable. Regenerate the dashboard.';
+        byId('guided-execution-reason').textContent = guidance?.reason ?? '';
+        const guidanceLink = byId('guided-execution-link');
+        if (guidance?.workspaceHref) guidanceLink.href = guidance.workspaceHref;
+        else guidanceLink.hidden = true;
+
+        const workflowExecution = dashboard.workflowExecution || {
+          prompt: 'What do you want to do?',
+          instances: [],
+        };
+        const fulfillmentLabel = (workflow) =>
+          workflow.fulfillmentMode === 'promoted'
+            ? 'Promoted'
+            : workflow.fulfillmentMode === 'mixed'
+              ? 'Mixed'
+              : 'Executed';
+        const workflowStateLabel = (workflow) =>
+          workflow.status === 'complete'
+            ? ''
+            : workflow.status === 'blocked'
+              ? 'Blocked'
+              : workflow.status === 'in-progress'
+                ? 'In flight'
+                : '';
+        const workflowScopeSummary = (workflow) => {
+          if (workflow.status !== 'complete') return '';
+          const scopeKind = workflow.scope?.kind || 'work';
+          const scopeId = workflow.scope?.id || '';
+          const backlogItem = (dashboard.productBacklog?.items || []).find(
+            (item) => item.id === scopeId,
+          );
+          const scopeName =
+            scopeKind === 'project'
+              ? workflowExecution.project?.name || workflowExecution.project?.key || scopeId
+              : backlogItem?.title || scopeId;
+          const identifier = scopeId && scopeName !== scopeId ? ' (' + scopeId + ')' : '';
+          return 'Completed ' + scopeKind + ': ' + (scopeName || 'Recorded scope') + identifier;
+        };
+        const workflowCycleSummary = (workflow) =>
+          workflow.status === 'available'
+            ? ''
+            : 'Cycle: ' + (workflow.cycleId || 'Project baseline');
+        const renderWorkflow = (workflow) =>
+          '<a class="workflow-card ' +
+          cssKey(workflow.status) +
+          '" href="./workflow-workspace.html?workflow=' +
+          encodeURIComponent(workflow.workflowId) +
+          '&instance=' +
+          encodeURIComponent(workflow.instanceId) +
+          '">' +
+          '<div class="workflow-card-head"><p class="eyebrow">' +
+          escapeHtml(workflow.category) +
+          '</p>' +
+          (workflowStateLabel(workflow)
+            ? '<span class="workflow-state ' +
+              cssKey(workflow.status) +
+              '">' +
+              escapeHtml(workflowStateLabel(workflow)) +
+              '</span>'
+            : '') +
+          '</div>' +
+          '<h3>' +
+          escapeHtml(workflow.title) +
+          '</h3>' +
+          '<p class="muted">' +
+          escapeHtml(workflow.description) +
+          '</p>' +
+          (workflowScopeSummary(workflow)
+            ? '<p class="workflow-scope-summary">' +
+              escapeHtml(workflowScopeSummary(workflow)) +
+              '</p>'
+            : '') +
+          (workflowCycleSummary(workflow)
+            ? '<p class="workflow-cycle">' + escapeHtml(workflowCycleSummary(workflow)) + '</p>'
+            : '') +
+          '<p><strong>' +
+          escapeHtml(
+            workflow.status === 'available'
+              ? 'Start ' + workflow.title
+              : workflow.nextAction?.instruction || 'Workflow complete — ' + fulfillmentLabel(workflow),
+          ) +
+          '</strong></p>' +
+          '</a>';
+        const renderDisabledWorkflow = (workflow) =>
+          '<article class="workflow-card insight-disabled" aria-disabled="true">' +
+          '<p class="eyebrow">' + escapeHtml(workflow.category) + '</p>' +
+          '<h3>' + escapeHtml(workflow.title) + '</h3>' +
+          '<p class="muted">' + escapeHtml(workflow.description) + '</p>' +
+          '<p class="muted">Currently disabled</p>' +
+          '</article>';
+        const startable = workflowExecution.instances.filter(
+          (workflow) => workflow.status === 'available',
+        );
+        const inflight = workflowExecution.instances.filter((workflow) =>
+          ['in-progress', 'blocked'].includes(workflow.status),
+        );
+        const completed = workflowExecution.instances.filter(
+          (workflow) => workflow.status === 'complete',
+        );
+        byId('workflow-start').innerHTML =
+          startable.map((workflow) => workflow.disabled ? renderDisabledWorkflow(workflow) : renderWorkflow(workflow)).join('') ||
+          '<p class="muted">No additional workflows are available to start.</p>';
+        byId('workflow-continue').innerHTML =
+          inflight.map(renderWorkflow).join('') ||
+          '<p class="muted">No workflows are currently in flight.</p>';
+        byId('workflow-completed').innerHTML =
+          completed.map(renderWorkflow).join('') ||
+          '<p class="muted">No workflows have been completed.</p>';
+
+        const insightCatalog = dashboard.insightCatalog || {
+          prompt: 'What do you want to know?',
+          insights: [],
+        };
+        byId('insight-catalog-title').textContent = insightCatalog.prompt;
+        const renderInsightCard = (insight) => {
+          const body =
+            '<p class="eyebrow">' + escapeHtml(insight.category) + '</p>' +
+            '<h3>' + escapeHtml(insight.title) + '</h3>' +
+            '<p><strong>' + escapeHtml(insight.question) + '</strong></p>' +
+            '<p class="muted">' + escapeHtml(insight.description) + '</p>' +
+            '<p class="muted">' + escapeHtml(insight.statusLabel) + '</p>';
+          if (insight.disabled || !insight.href) {
+            return '<article class="workflow-card insight-disabled" aria-disabled="true">' + body + '</article>';
+          }
+          return '<a class="workflow-card" href="' + escapeHtml(insight.href) + '">' + body + '</a>';
+        };
+        byId('insight-list').innerHTML =
+          insightCatalog.insights.map(renderInsightCard).join('') ||
+          '<p class="muted">This methodology does not define project insights.</p>';
+
+        const posture = dashboard.testDefectPosture || {
+          summary: {},
+          validations: [],
+          defects: [],
+        };
+        const postureSummary = posture.summary || {};
+        byId('test-defect-summary').innerHTML = [
+          ['Validations observed', postureSummary.validationCount || 0],
+          ['Passing', postureSummary.passedValidationCount || 0],
+          [
+            'Failed / blocked observations',
+            (postureSummary.failedValidationCount || 0) +
+              (postureSummary.blockedValidationCount || 0),
+          ],
+          ['Open defects', postureSummary.openDefectCount || 0],
+        ]
+          .map(
+            ([label, value]) =>
+              '<article class="metric"><strong>' +
+              escapeHtml(value) +
+              '</strong><span>' +
+              escapeHtml(label) +
+              '</span></article>',
+          )
+          .join('');
+        byId('test-validation-table').innerHTML =
+          posture.validations.length === 0
+            ? '<tr><td colspan="4">No executed validation evidence has been recorded yet.</td></tr>'
+            : posture.validations
+                .map(
+                  (item) =>
+                    '<tr><td><strong>' +
+                    escapeHtml(item.title) +
+                    '</strong></td>' +
+                    '<td><span class="status ' +
+                    cssKey(item.status) +
+                    '">' +
+                    escapeHtml(item.status) +
+                    '</span></td>' +
+                    '<td>' +
+                    escapeHtml(item.scope) +
+                    '</td><td><a class="back" href="' +
+                    escapeHtml(item.href) +
+                    '">' +
+                    escapeHtml(item.detail) +
+                    '</a><p class="muted">' +
+                    escapeHtml(item.source + ':' + item.line) +
+                    '</p></td></tr>',
+                )
+                .join('');
+        byId('test-defect-table').innerHTML =
+          posture.defects.length === 0
+            ? '<tr><td colspan="6">No defect register entries have been recorded yet.</td></tr>'
+            : posture.defects
+                .map(
+                  (item) =>
+                    '<tr><td><strong>' +
+                    escapeHtml(item.id) +
+                    '</strong><p class="muted">' +
+                    escapeHtml(item.scope) +
+                    '</p></td>' +
+                    '<td>' +
+                    escapeHtml(item.classification) +
+                    '<p class="muted">' +
+                    escapeHtml(item.category) +
+                    '</p></td>' +
+                    '<td><span class="status ' +
+                    cssKey(item.status) +
+                    '">' +
+                    escapeHtml(item.status) +
+                    '</span></td>' +
+                    '<td>' +
+                    escapeHtml(item.description) +
+                    '</td><td>' +
+                    escapeHtml(item.resolution) +
+                    '<p class="muted">' +
+                    escapeHtml(item.impact) +
+                    '</p></td>' +
+                    '<td><a class="back" href="' +
+                    escapeHtml(item.href) +
+                    '">' +
+                    escapeHtml(item.evidence) +
+                    '</a></td></tr>',
+                )
+                .join('');
+
+        const backlog = dashboard.productBacklog || { product: {}, summary: {}, items: [] };
+        byId('product-backlog-title').textContent = backlog.product.name || 'Product Backlog';
+        byId('product-backlog-summary').textContent =
+          String(backlog.summary.total || 0) +
+          ' items | ' +
+          String(backlog.summary.actionable || 0) +
+          ' actionable | ' +
+          String(backlog.summary.ready || 0) +
+          ' ready | ' +
+          String(backlog.summary.implementationVerified || 0) +
+          ' implementation-verified | ' +
+          String(backlog.summary.blocked || 0) +
+          ' dependency-blocked | ' +
+          String(backlog.summary.itemsWithLifecycleEvidence || 0) +
+          ' with lifecycle evidence | ' +
+          String(backlog.summary.linkedMocks || 0) +
+          ' linked design mocks';
+        byId('product-backlog-table').innerHTML =
+          backlog.items.length === 0
+            ? '<tr><td colspan="8">No Product Backlog artifact found. Run 03.01 Product Backlog Management.</td></tr>'
+            : backlog.items
+                .map(
+                  (item) =>
+                    '<tr>' +
+                    '<td>' +
+                    escapeHtml(item.order) +
+                    '</td>' +
+                    '<td style="padding-left: ' +
+                    String(12 + item.level * 24) +
+                    'px"><strong>' +
+                    escapeHtml(item.id) +
+                    '</strong><p class="muted">' +
+                    escapeHtml(item.title) +
+                    '</p></td>' +
+                    '<td>' +
+                    escapeHtml(item.workType) +
+                    '</td>' +
+                    '<td><span class="status ' +
+                    cssKey(item.status) +
+                    '">' +
+                    escapeHtml(item.status) +
+                    '</span></td>' +
+                    '<td>' +
+                    escapeHtml((item.requirementRefs || []).join(', ') || 'not-linked') +
+                    '<p class="muted">' +
+                    escapeHtml(item.acceptanceReferenceCount || 0) +
+                    ' acceptance references</p></td>' +
+                    '<td>' +
+                    escapeHtml((item.linkedMockIds || []).join(', ') || 'not-linked') +
+                    '</td>' +
+                    '<td>' +
+                    escapeHtml(
+                      (item.lifecycle?.summary?.approved || 0) +
+                        ' approved / ' +
+                        item.lifecycle.summary.evidenced +
+                        ' evidenced',
+                    ) +
+                    '<p class="muted">' +
+                    escapeHtml(
+                      item.lifecycle.activities.map((activity) => activity.activityId).join(', ') ||
+                        'no lifecycle evidence',
+                    ) +
+                    '</p></td>' +
+                    '<td>' +
+                    (item.nextAction?.href
+                      ? '<a class="back" href="' +
+                        escapeHtml(item.nextAction.href) +
+                        '">' +
+                        escapeHtml(item.nextAction.instruction) +
+                        '</a>'
+                      : escapeHtml(item.nextAction?.instruction || '')) +
+                    '</td>' +
+                    '</tr>',
+                )
+                .join('');
+
+        byId('metrics').innerHTML = dashboard.metrics
+          .map(
+            (metric) => `
+              <article class="metric">
+                <strong>${escapeHtml(metric.value)}</strong>
+                <span class="eyebrow">${escapeHtml(metric.label)}</span>
+              </article>
+            `,
+          )
+          .join('');
+
+        byId('phase-rail').innerHTML = dashboard.phases
+          .map((phase) => {
+            const tag = phase.workspaceHref ? 'a' : 'article';
+            const href = phase.workspaceHref ? ` href="${escapeHtml(phase.workspaceHref)}"` : '';
+            return `
+              <${tag} class="phase"${href}>
+                <span class="phase-number">${escapeHtml(phase.number)}</span>
+                <h3>${escapeHtml(phase.name)}</h3>
+                <span class="status ${cssKey(phase.status)}">${escapeHtml(phase.readiness)}</span>
+                <p>${escapeHtml(phase.nextAction)}</p>
+              </${tag}>
+            `;
+          })
+          .join('');
+
+        byId('actions').innerHTML = renderEmptyAware(
+          dashboard.nextActions,
+          'No next actions detected.',
+          (action) => `
+            <article class="action">
+              <span class="status ${cssKey(action.status)}">${escapeHtml(action.priority)}</span>
+              <h3>${escapeHtml(action.area)}</h3>
+              <p>${escapeHtml(action.item)}</p>
+              <p>${escapeHtml(action.route)}</p>
+            </article>
+          `,
+        );
+
+        byId('coverage').innerHTML = renderEmptyAware(
+          dashboard.coverage,
+          'No coverage signals detected.',
+          (item) => `
+            <article class="coverage">
+              <span class="status ${cssKey(item.status)}">${escapeHtml(item.value)}</span>
+              <h3>${escapeHtml(item.name)}</h3>
+              <p>${escapeHtml(item.detail)}</p>
+            </article>
+          `,
+        );
+        renderStackVisibility();
+
+        byId('overlay-matrix').innerHTML = dashboard.overlays
+          .map(
+            (row) => `
+              <tr>
+                <td><strong>${escapeHtml(row.stageName)}</strong></td>
+                ${row.cells
+                  .map(
+                    (cell) => `
+                      <td>
+                        <span class="status ${cssKey(cell.status)}">${escapeHtml(cell.status)}</span>
+                        <p class="muted">${escapeHtml(cell.detail)}</p>
+                      </td>
+                    `,
+                  )
+                  .join('')}
+              </tr>
+            `,
+          )
+          .join('');
+
+        byId('slice-title').textContent =
+          dashboard.slices.length === 0
+            ? 'No Registered Slices'
+            : `${dashboard.slices.length} Registered Slices`;
+        byId('slice-table').innerHTML =
+          dashboard.slices.length === 0
+            ? '<tr><td colspan="7">No slices found under code-studio-adlc-workbench/slices.</td></tr>'
+            : dashboard.slices
+                .map(
+                  (slice) => `
+                    <tr>
+                      <td><strong>${escapeHtml(slice.sliceId)}</strong><p class="muted">${escapeHtml(slice.name)}</p></td>
+                      <td><span class="status ${cssKey(slice.status)}">${escapeHtml(slice.status)}</span></td>
+                      <td><span class="status ${cssKey(slice.readiness)}">${escapeHtml(slice.readiness)}</span></td>
+                      <td>${escapeHtml(slice.surface)}</td>
+                      <td>${escapeHtml(slice.stackToolFamilyStatus || 'not-recorded')}</td>
+                      <td>${escapeHtml(slice.owner)}</td>
+                      <td>${escapeHtml(slice.nextAction)}</td>
+                    </tr>
+                  `,
+                )
+                .join('');
+
+        byId('risks').innerHTML = renderEmptyAware(
+          dashboard.risks,
+          'No risks or gaps detected in this snapshot.',
+          (risk) => `
+            <article class="risk">
+              <span class="status warning">Risk</span>
+              <p>${escapeHtml(risk)}</p>
+            </article>
+          `,
+        );
+      }
+
+      function renderStackVisibility() {
+        const visibility = dashboard.stackVisibility || {};
+        const decisions = visibility.stackDecisions || [];
+        const summary = visibility.summary || {};
+        if (decisions.length === 0 && (visibility.qaTooling || []).length === 0) {
+          return;
+        }
+        byId('stack-visibility-panel').hidden = false;
+        byId('stack-summary').innerHTML = [
+          {
+            name: 'Selected decisions',
+            value: String(summary.selectedDecisions ?? 0),
+            status: 'pass',
+            detail: 'Confirmed stack decisions from HLD.',
+          },
+          {
+            name: 'Pending decisions',
+            value: String(summary.pendingDecisions ?? 0),
+            status: (summary.pendingDecisions ?? 0) > 0 ? 'pending' : 'pass',
+            detail: 'Selection-pending stack decisions.',
+          },
+          {
+            name: 'Blocked decisions',
+            value: String(summary.blockedDecisions ?? 0),
+            status: (summary.blockedDecisions ?? 0) > 0 ? 'blocked' : 'pass',
+            detail: 'Externally blocked stack decisions.',
+          },
+          {
+            name: 'Specialist coverage',
+            value: String(summary.specialistCoverage ?? 0),
+            status: (summary.specialistCoverage ?? 0) > 0 ? 'pass' : 'pending',
+            detail: 'Components with specialist contributor coverage.',
+          },
+          {
+            name: 'Slice obligations',
+            value: String(summary.sliceObligations ?? 0),
+            status: (summary.sliceObligations ?? 0) > 0 ? 'pass' : 'pending',
+            detail: 'Stack-aware Develop/Test capability rows.',
+          },
+        ]
+          .map(
+            (item) => `
+              <article class="coverage">
+                <span class="status ${cssKey(item.status)}">${escapeHtml(item.value)}</span>
+                <h3>${escapeHtml(item.name)}</h3>
+                <p>${escapeHtml(item.detail)}</p>
+              </article>
+            `,
+          )
+          .join('');
+        byId('stack-decision-table').innerHTML =
+          decisions.length === 0
+            ? '<tr><td colspan="6">No stack decisions found in HLD.</td></tr>'
+            : decisions
+                .map(
+                  (item) => `
+                    <tr>
+                      <td><strong>${escapeHtml(item.component)}</strong><p class="muted">${escapeHtml(item.decisionClass)}</p></td>
+                      <td>${escapeHtml(item.recommendedOption || 'TBD')}</td>
+                      <td>${escapeHtml(item.toolNames || item.optionsConsidered || 'TBD')}</td>
+                      <td><span class="status ${cssKey(item.selectionStatus)}">${escapeHtml(item.selectionStatus)}</span></td>
+                      <td>${escapeHtml(item.specialistContributors || 'not-recorded')}</td>
+                      <td>${escapeHtml(item.downstreamImpact || 'not-recorded')}</td>
+                    </tr>
+                  `,
+                )
+                .join('');
+      }
+
+      function renderEmptyAware(items, emptyText, renderItem) {
+        return items.length === 0
+          ? `<article class="coverage"><p>${escapeHtml(emptyText)}</p></article>`
+          : items.map(renderItem).join('');
+      }
+
+      render();
+    </script>
+  </body>
+</html>

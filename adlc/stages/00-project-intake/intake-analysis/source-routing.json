@@ -1,0 +1,632 @@
+{
+  "schemaVersion": 1,
+  "revision": "1",
+  "catalog": {
+    "path": ".codestudio/source-cache/source-catalog.json",
+    "sourceSetHash": {
+      "algorithm": "sha256",
+      "value": "d8cfb8891da5124251d50146ca46fcb75dc6cb09e19c29b90ab8b7aa3ac64cb9"
+    }
+  },
+  "accountableClassifier": "role.businessAnalyst",
+  "classifiedAt": "2026-11-26T12:05:30.000Z",
+  "sources": [
+    {
+      "sourceKey": "INGEST-E405E1D276E7",
+      "originalPath": "stages/00-project-intake/sources/uploads/documents/api.md",
+      "classificationStatus": "active",
+      "freshness": "current",
+      "routes": [
+        {
+          "activityId": "01.01",
+          "disposition": "include",
+          "evidenceLocators": [
+            "Conventions",
+            "Me",
+            "Executive views",
+            "Engagements",
+            "Lifecycle and checklist",
+            "Register, baseline, changes",
+            "Status and metrics",
+            "My work, notifications, audit, export",
+            "Administration (PMO)",
+            "Health object (shared shape)"
+          ],
+          "authority": "binding",
+          "confidence": "high",
+          "rationale": "Defines REST API operations, role permissions, concurrency rules, and shared Health object required for behavioral requirements."
+        },
+        {
+          "activityId": "02.02",
+          "disposition": "include",
+          "evidenceLocators": [
+            "Conventions",
+            "Endpoints (/api/v1)",
+            "Health object (shared shape)"
+          ],
+          "authority": "binding",
+          "confidence": "high",
+          "rationale": "Specifies API boundary, SSO bearer auth, ETag concurrency, error contract, and response schemas for architecture design."
+        },
+        {
+          "activityId": "02.03",
+          "disposition": "include",
+          "evidenceLocators": [
+            "Conventions",
+            "Error codes",
+            "Health object (shared shape)"
+          ],
+          "authority": "supporting",
+          "confidence": "high",
+          "rationale": "Provides contract-testing targets for HTTP status codes, validation errors, and 404 out-of-scope masking."
+        },
+        {
+          "activityId": "02.04",
+          "disposition": "exclude",
+          "evidenceLocators": [],
+          "authority": "reference",
+          "confidence": "high",
+          "rationale": "Defines backend REST API contract rather than user interface or interaction design."
+        }
+      ]
+    },
+    {
+      "sourceKey": "INGEST-A0A480F2B715",
+      "originalPath": "stages/00-project-intake/sources/uploads/documents/business-rules.md",
+      "classificationStatus": "active",
+      "freshness": "current",
+      "routes": [
+        {
+          "activityId": "01.01",
+          "disposition": "include",
+          "evidenceLocators": [
+            "1. Engagement type classification",
+            "2. Lifecycle",
+            "3. Deviations and exceptions",
+            "4. Health rules (RAG)",
+            "5. Credible mitigation (BR-5)",
+            "6. Configurable thresholds (defaults)",
+            "7. Trend (BR-7)",
+            "8. Overrides (BR-8)"
+          ],
+          "authority": "binding",
+          "confidence": "high",
+          "rationale": "Normative business rules governing classification, phase state machine, gating, deviations, and RAG health computation."
+        },
+        {
+          "activityId": "02.02",
+          "disposition": "include",
+          "evidenceLocators": [
+            "2. Lifecycle",
+            "4. Health rules (RAG)",
+            "7. Trend (BR-7)",
+            "8. Overrides (BR-8)"
+          ],
+          "authority": "binding",
+          "confidence": "high",
+          "rationale": "Drives pure rules-engine isolation, materialized EngagementHealth updates, and daily/weekly scheduled jobs."
+        },
+        {
+          "activityId": "02.03",
+          "disposition": "include",
+          "evidenceLocators": [
+            "6. Configurable thresholds (defaults)",
+            "9. Worked examples (use as unit tests)"
+          ],
+          "authority": "binding",
+          "confidence": "high",
+          "rationale": "Contains 24 normative worked examples (T1-T24) and threshold boundary constraints for test-first verification."
+        },
+        {
+          "activityId": "02.04",
+          "disposition": "include",
+          "evidenceLocators": [
+            "2.5 Phase status state machine (BR-2.5)",
+            "2.8 Phase result label (BR-2.8)",
+            "4.10 Dimension indicators"
+          ],
+          "authority": "supporting",
+          "confidence": "high",
+          "rationale": "Defines derived phase status labels, indicator display texts, and group sorting rules surfaced in the UI."
+        }
+      ]
+    },
+    {
+      "sourceKey": "INGEST-63992AD738A9",
+      "originalPath": "stages/00-project-intake/sources/uploads/documents/constitution.md",
+      "classificationStatus": "active",
+      "freshness": "current",
+      "routes": [
+        {
+          "activityId": "01.01",
+          "disposition": "include",
+          "evidenceLocators": [
+            "Core Principles I-VIII",
+            "Quality Gates"
+          ],
+          "authority": "binding",
+          "confidence": "high",
+          "rationale": "Establishes governing product principles, auditability, SSO, configuration-over-code, and quality gate rules."
+        },
+        {
+          "activityId": "02.02",
+          "disposition": "include",
+          "evidenceLocators": [
+            "III. Auditability and immutability",
+            "IV. Security and least privilege",
+            "VIII. Configuration over code",
+            "IX. Simplicity"
+          ],
+          "authority": "binding",
+          "confidence": "high",
+          "rationale": "Mandates storage/API-level immutability, single deployable app/API/DB simplicity, corporate SSO, and link-only evidence."
+        },
+        {
+          "activityId": "02.03",
+          "disposition": "include",
+          "evidenceLocators": [
+            "VI. Test-first for rules and workflows (NON-NEGOTIABLE)",
+            "Quality Gates"
+          ],
+          "authority": "binding",
+          "confidence": "high",
+          "rationale": "Mandates test-first rules/workflows, >=90% rules-engine line coverage, E2E per user story, and staging scale validation."
+        },
+        {
+          "activityId": "02.04",
+          "disposition": "include",
+          "evidenceLocators": [
+            "II. Lightweight for the people doing the work",
+            "VII. Accessible, consistent, executive-first UI"
+          ],
+          "authority": "binding",
+          "confidence": "high",
+          "rationale": "Mandates WCAG 2.1 AA, shape+text RAG indicators, one-click checklists, summary-before-detail, and responsive breakpoints."
+        }
+      ]
+    },
+    {
+      "sourceKey": "INGEST-738ADB560B3D",
+      "originalPath": "stages/00-project-intake/sources/uploads/documents/control-catalog.md",
+      "classificationStatus": "active",
+      "freshness": "current",
+      "routes": [
+        {
+          "activityId": "01.01",
+          "disposition": "include",
+          "evidenceLocators": [
+            "Summary",
+            "Project (adm-standard-v1)",
+            "Managed Capacity (capacity-v1)",
+            "Managed Service (service-v1)",
+            "Managed Staffing (staffing-v1)"
+          ],
+          "authority": "binding",
+          "confidence": "high",
+          "rationale": "Defines the seed v1.0 control templates, critical flags, N/A eligibility, evidence recommendations, and methodology flags."
+        },
+        {
+          "activityId": "02.02",
+          "disposition": "include",
+          "evidenceLocators": [
+            "Summary",
+            "Control IDs and stable key rules"
+          ],
+          "authority": "supporting",
+          "confidence": "high",
+          "rationale": "Establishes seed template structures and stable control ID keys for database seeding and template versioning."
+        },
+        {
+          "activityId": "02.03",
+          "disposition": "include",
+          "evidenceLocators": [
+            "Summary (template counts and critical control counts)"
+          ],
+          "authority": "supporting",
+          "confidence": "high",
+          "rationale": "Provides exact control and critical-control counts across the four engagement types for seed data verification."
+        },
+        {
+          "activityId": "02.04",
+          "disposition": "include",
+          "evidenceLocators": [
+            "Summary",
+            "Legend and phase/stage exit criteria"
+          ],
+          "authority": "supporting",
+          "confidence": "high",
+          "rationale": "Supplies control metadata tags (Critical, N/A, Evidence type, Method) and exit criteria displayed on checklist screens."
+        }
+      ]
+    },
+    {
+      "sourceKey": "INGEST-870C6B80CDD6",
+      "originalPath": "stages/00-project-intake/sources/uploads/documents/data-model.md",
+      "classificationStatus": "active",
+      "freshness": "current",
+      "routes": [
+        {
+          "activityId": "01.01",
+          "disposition": "include",
+          "evidenceLocators": [
+            "1. People and access",
+            "2. Reference data (managed by PMO Admin)",
+            "3. Customers and engagements",
+            "4. Templates (versioned configuration)"
+          ],
+          "authority": "binding",
+          "confidence": "high",
+          "rationale": "Defines entity attributes, enums, validation rules, and immutability boundaries required by functional requirements."
+        },
+        {
+          "activityId": "02.02",
+          "disposition": "include",
+          "evidenceLocators": [
+            "Append-only entities",
+            "1. People and access",
+            "2. Reference data",
+            "3. Customers and engagements",
+            "4. Templates"
+          ],
+          "authority": "binding",
+          "confidence": "high",
+          "rationale": "Authoritative logical schema, optimistic concurrency (rowVersion), and append-only storage constraints."
+        },
+        {
+          "activityId": "02.03",
+          "disposition": "include",
+          "evidenceLocators": [
+            "Append-only entities",
+            "Validation and concurrency (rowVersion)"
+          ],
+          "authority": "supporting",
+          "confidence": "high",
+          "rationale": "Identifies append-only invariants and concurrency/integrity constraints for persistence and integration tests."
+        },
+        {
+          "activityId": "02.04",
+          "disposition": "exclude",
+          "evidenceLocators": [],
+          "authority": "reference",
+          "confidence": "high",
+          "rationale": "Logical persistence schema; UI layout and interaction design are specified in ux-spec.md."
+        }
+      ]
+    },
+    {
+      "sourceKey": "INGEST-55738A42BD2B",
+      "originalPath": "stages/00-project-intake/sources/uploads/documents/import-spec.md",
+      "classificationStatus": "active",
+      "freshness": "current",
+      "routes": [
+        {
+          "activityId": "01.01",
+          "disposition": "include",
+          "evidenceLocators": [
+            "1. Input",
+            "2. Tab selection",
+            "3. Column mapping",
+            "4. Reference value lists",
+            "5. Normalization",
+            "6. Value parsing",
+            "7. Mapping to the data model"
+          ],
+          "authority": "binding",
+          "confidence": "high",
+          "rationale": "Defines Excel workbook migration requirements, idempotency, normalization aliases, and data-quality flagging rules."
+        },
+        {
+          "activityId": "02.02",
+          "disposition": "include",
+          "evidenceLocators": [
+            "1. Input",
+            "2. Tab selection",
+            "6. Value parsing",
+            "7. Mapping to the data model"
+          ],
+          "authority": "binding",
+          "confidence": "high",
+          "rationale": "Drives non-macro Excel parsing (raw cell values, cached formula values, 1900 date serials) and idempotent merge architecture."
+        },
+        {
+          "activityId": "02.03",
+          "disposition": "include",
+          "evidenceLocators": [
+            "6. Value parsing",
+            "8. Expected results for the reference workbook (acceptance test data)"
+          ],
+          "authority": "binding",
+          "confidence": "high",
+          "rationale": "Provides golden-file expected counts (159 rows, 63 customers, 8 DMs, 45 PMs) and malformed-cell test cases."
+        },
+        {
+          "activityId": "02.04",
+          "disposition": "exclude",
+          "evidenceLocators": [],
+          "authority": "reference",
+          "confidence": "high",
+          "rationale": "Workbook parsing and migration rules; import UI preview flows are covered in spec.md and ux-spec.md."
+        }
+      ]
+    },
+    {
+      "sourceKey": "INGEST-CC4196BB6C09",
+      "originalPath": "stages/00-project-intake/sources/uploads/documents/plan-input.md",
+      "classificationStatus": "active",
+      "freshness": "current",
+      "routes": [
+        {
+          "activityId": "01.01",
+          "disposition": "include",
+          "evidenceLocators": [
+            "1. Fixed constraints",
+            "4. Permission matrix",
+            "6. Delivery slices"
+          ],
+          "authority": "binding",
+          "confidence": "high",
+          "rationale": "Captures operating constraints, 3-year scale targets, authoritative role-action permission matrix, and delivery slice order."
+        },
+        {
+          "activityId": "02.02",
+          "disposition": "include",
+          "evidenceLocators": [
+            "1. Fixed constraints",
+            "2. Decisions the plan must make (with criteria)",
+            "3. Architecture expectations",
+            "4. Permission matrix",
+            "7. Cut-over plan",
+            "8. Environments"
+          ],
+          "authority": "binding",
+          "confidence": "high",
+          "rationale": "Defines stack evaluation criteria, modular boundaries, EngagementHealth read model, policy layer, and hosting/SSO constraints."
+        },
+        {
+          "activityId": "02.03",
+          "disposition": "include",
+          "evidenceLocators": [
+            "5. Testing strategy",
+            "8. Environments"
+          ],
+          "authority": "binding",
+          "confidence": "high",
+          "rationale": "Mandates unit, contract, integration, golden-file import, E2E, accessibility, performance, and CI security scanning."
+        },
+        {
+          "activityId": "02.04",
+          "disposition": "include",
+          "evidenceLocators": [
+            "1. Fixed constraints (Teams tab / SharePoint embedding)",
+            "2. Decisions (Front end WCAG 2.1 AA, tables/virtualization, Fluent UI alignment)"
+          ],
+          "authority": "supporting",
+          "confidence": "high",
+          "rationale": "Establishes M365/Teams embedding context and frontend accessibility and component-library evaluation criteria."
+        }
+      ]
+    },
+    {
+      "sourceKey": "INGEST-DEFC7261F92C",
+      "originalPath": "stages/00-project-intake/sources/uploads/documents/quickstart.md",
+      "classificationStatus": "active",
+      "freshness": "current",
+      "routes": [
+        {
+          "activityId": "01.01",
+          "disposition": "include",
+          "evidenceLocators": [
+            "Test users and roles",
+            "Sections A-K"
+          ],
+          "authority": "supporting",
+          "confidence": "high",
+          "rationale": "Illustrates concrete end-to-end user journeys and expected behavioral outcomes across all roles."
+        },
+        {
+          "activityId": "02.02",
+          "disposition": "exclude",
+          "evidenceLocators": [],
+          "authority": "reference",
+          "confidence": "high",
+          "rationale": "Staging acceptance walkthrough; architectural constraints are defined in plan-input.md, data-model.md, and api.md."
+        },
+        {
+          "activityId": "02.03",
+          "disposition": "include",
+          "evidenceLocators": [
+            "Sections A-L (end-to-end acceptance walkthrough and accessibility spot check)"
+          ],
+          "authority": "binding",
+          "confidence": "high",
+          "rationale": "Normative staging release-gate acceptance walkthrough covering drill-down, approvals, register, CRs, import, authZ, and keyboard accessibility."
+        },
+        {
+          "activityId": "02.04",
+          "disposition": "include",
+          "evidenceLocators": [
+            "Section A (Executive drill-down)",
+            "Section L (Accessibility spot check)"
+          ],
+          "authority": "supporting",
+          "confidence": "high",
+          "rationale": "Validates keyboard navigation flows, non-color status readability, and executive drill-down UX."
+        }
+      ]
+    },
+    {
+      "sourceKey": "INGEST-D554D714EF43",
+      "originalPath": "stages/00-project-intake/sources/uploads/documents/requirements.md",
+      "classificationStatus": "active",
+      "freshness": "current",
+      "routes": [
+        {
+          "activityId": "01.01",
+          "disposition": "include",
+          "evidenceLocators": [
+            "Content quality",
+            "Requirement completeness",
+            "Feature readiness"
+          ],
+          "authority": "supporting",
+          "confidence": "high",
+          "rationale": "Tracks specification readiness and flags the 5 open questions in spec.md for resolution."
+        },
+        {
+          "activityId": "02.02",
+          "disposition": "exclude",
+          "evidenceLocators": [],
+          "authority": "reference",
+          "confidence": "high",
+          "rationale": "Spec quality checklist containing no architectural requirements or constraints."
+        },
+        {
+          "activityId": "02.03",
+          "disposition": "exclude",
+          "evidenceLocators": [],
+          "authority": "reference",
+          "confidence": "high",
+          "rationale": "Spec quality checklist containing no QA strategy or test case definitions."
+        },
+        {
+          "activityId": "02.04",
+          "disposition": "exclude",
+          "evidenceLocators": [],
+          "authority": "reference",
+          "confidence": "high",
+          "rationale": "Spec quality checklist containing no UX or interface requirements."
+        }
+      ]
+    },
+    {
+      "sourceKey": "INGEST-74F39EC27259",
+      "originalPath": "stages/00-project-intake/sources/uploads/documents/spec.md",
+      "classificationStatus": "active",
+      "freshness": "current",
+      "routes": [
+        {
+          "activityId": "01.01",
+          "disposition": "include",
+          "evidenceLocators": [
+            "Context",
+            "Glossary",
+            "Roles",
+            "User Scenarios & Testing (US1-US12)",
+            "Edge Cases",
+            "Functional Requirements (FR-001 to FR-123)",
+            "Non-Functional Requirements (NFR-001 to NFR-010)",
+            "Success Criteria (SC-001 to SC-008)",
+            "Assumptions & Out of Scope",
+            "Open Questions"
+          ],
+          "authority": "binding",
+          "confidence": "high",
+          "rationale": "Primary feature specification defining all 12 user stories, FRs, NFRs, scope boundaries, and open questions."
+        },
+        {
+          "activityId": "02.02",
+          "disposition": "include",
+          "evidenceLocators": [
+            "FR-001 to FR-005 (Identity, roles and scope)",
+            "FR-090 to FR-123",
+            "NFR-001 to NFR-010",
+            "Key Entities",
+            "Dependencies"
+          ],
+          "authority": "binding",
+          "confidence": "high",
+          "rationale": "Defines security, retention, performance, availability, observability, and functional scope for solution architecture."
+        },
+        {
+          "activityId": "02.03",
+          "disposition": "include",
+          "evidenceLocators": [
+            "User Scenarios & Testing (Independent Tests & Acceptance Scenarios)",
+            "Edge Cases",
+            "NFR-001, NFR-003, NFR-005",
+            "Success Criteria (SC-001 to SC-008)"
+          ],
+          "authority": "binding",
+          "confidence": "high",
+          "rationale": "Establishes independent test targets per user story, edge cases, NFR benchmarks, and measurable success criteria."
+        },
+        {
+          "activityId": "02.04",
+          "disposition": "include",
+          "evidenceLocators": [
+            "Roles",
+            "User Scenarios & Testing (US1-US12)",
+            "NFR-005 Accessibility",
+            "NFR-006 Browser support",
+            "NFR-010 Localization"
+          ],
+          "authority": "binding",
+          "confidence": "high",
+          "rationale": "Defines role-based home screens, interactive user flows, accessibility mandate, and localization/browser targets."
+        }
+      ]
+    },
+    {
+      "sourceKey": "INGEST-8DEFFDB6C7D3",
+      "originalPath": "stages/00-project-intake/sources/uploads/documents/ux-spec.md",
+      "classificationStatus": "active",
+      "freshness": "current",
+      "routes": [
+        {
+          "activityId": "01.01",
+          "disposition": "include",
+          "evidenceLocators": [
+            "2. Global layout and navigation",
+            "3. Executive summary (home)",
+            "4. Group page",
+            "5. Engagement page",
+            "6. Checklist"
+          ],
+          "authority": "supporting",
+          "confidence": "high",
+          "rationale": "Details screen capabilities, KPI filters, deep links, and inline checklist interaction requirements."
+        },
+        {
+          "activityId": "02.02",
+          "disposition": "include",
+          "evidenceLocators": [
+            "2. Deep links & navigation",
+            "3.2 Portfolio summary panel",
+            "3.3 Grouped table"
+          ],
+          "authority": "supporting",
+          "confidence": "high",
+          "rationale": "Identifies deep-link URL structure and interactive filter/grouping query requirements."
+        },
+        {
+          "activityId": "02.03",
+          "disposition": "include",
+          "evidenceLocators": [
+            "1. Design principles",
+            "3.4 Columns (keyboard navigation)",
+            "6. Checklist (states and blocked submit)"
+          ],
+          "authority": "supporting",
+          "confidence": "high",
+          "rationale": "Specifies visual accessibility invariants (shape+word+color), keyboard interaction, and UI error/state assertions."
+        },
+        {
+          "activityId": "02.04",
+          "disposition": "include",
+          "evidenceLocators": [
+            "1. Design principles",
+            "2. Global layout and navigation",
+            "3. Executive summary (home)",
+            "4. Group page",
+            "5. Engagement page",
+            "6. Checklist"
+          ],
+          "authority": "binding",
+          "confidence": "high",
+          "rationale": "Normative UX specification covering visual design tokens, typography, navigation, screens, components, and states."
+        }
+      ]
+    }
+  ],
+  "conflicts": []
+}

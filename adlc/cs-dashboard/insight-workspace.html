@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Code Studio Project Insight</title>
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --surface-low: #f1f5f9;
+        --border: #cbd5e1;
+        --text: #0f172a;
+        --muted: #64748b;
+        --blue: #2563eb;
+        --green: #15803d;
+        --amber: #b45309;
+        --red: #b91c1c;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Inter, ui-sans-serif, system-ui, 'Segoe UI', Arial, sans-serif;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      .page {
+        width: min(1440px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 24px 0 48px;
+      }
+
+      .topbar,
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: flex-start;
+      }
+
+      .topbar {
+        margin-bottom: 18px;
+      }
+
+      .back {
+        color: var(--blue);
+        font-size: 0.82rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .eyebrow {
+        color: var(--muted);
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin-top: 4px;
+        font-size: 1.8rem;
+      }
+
+      h2 {
+        font-size: 1.05rem;
+      }
+
+      h3 {
+        font-size: 0.92rem;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .panel,
+      .metric,
+      .phase,
+      .risk {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+      }
+
+      .panel {
+        padding: 18px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+      }
+
+      .grid {
+        display: grid;
+        gap: 16px;
+      }
+
+      .metric-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .metric {
+        padding: 14px;
+      }
+
+      .metric strong {
+        display: block;
+        font-size: 1.45rem;
+      }
+
+      .phase-rail {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .phase {
+        display: block;
+        min-height: 120px;
+        padding: 12px;
+        text-decoration: none;
+      }
+
+      .phase-number {
+        color: var(--muted);
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 0.72rem;
+      }
+
+      .phase p,
+      .risk p {
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 0.82rem;
+        line-height: 1.4;
+      }
+
+      .status {
+        display: inline-flex;
+        margin-top: 8px;
+        border-radius: 999px;
+        background: var(--surface-low);
+        padding: 3px 7px;
+        font-size: 0.68rem;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      .approved,
+      .pass,
+      .ready,
+      .complete {
+        color: var(--green);
+      }
+
+      .active,
+      .pending,
+      .warning,
+      .checkpoint-required,
+      .awaiting-decision,
+      .deferred {
+        color: var(--amber);
+      }
+
+      .blocked,
+      .not-ready,
+      .externally-blocked,
+      .failed {
+        color: var(--red);
+      }
+
+      .slice-table {
+        width: 100%;
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        border-top: 1px solid var(--border);
+        padding: 10px 8px;
+        text-align: left;
+        vertical-align: top;
+        font-size: 0.82rem;
+      }
+
+      th {
+        border-top: 0;
+        color: var(--muted);
+        font-size: 0.68rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .decision {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 16px;
+        align-items: center;
+        border-left: 4px solid var(--blue);
+      }
+
+      .decision.ready {
+        border-left-color: var(--green);
+      }
+
+      .decision.not-ready {
+        border-left-color: var(--red);
+      }
+
+      .score {
+        display: grid;
+        place-items: center;
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background: var(--surface-low);
+        color: var(--blue);
+        font-size: 1.4rem;
+        font-weight: 800;
+      }
+
+      .risk-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .risk {
+        padding: 12px;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      @media (max-width: 900px) {
+        .metric-grid,
+        .phase-rail {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 640px) {
+        .page {
+          width: min(100% - 20px, 1440px);
+        }
+
+        .topbar,
+        .section-head,
+        .decision {
+          display: grid;
+          grid-template-columns: 1fr;
+        }
+
+        .metric-grid,
+        .phase-rail {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <div>
+          <a class="back" href="./workflow-dashboard.html">← Back to dashboard</a>
+          <p class="eyebrow" id="category" style="margin-top: 14px">Project insight</p>
+          <h1 id="title">Loading insight...</h1>
+          <p class="muted" id="description"></p>
+        </div>
+        <p class="muted" id="generated-at"></p>
+      </header>
+
+      <section class="grid" id="product-backlog-view" hidden>
+        <article class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Product-work authority</p>
+              <h2 id="product-backlog-title">Product Backlog</h2>
+              <p class="muted" id="product-backlog-summary"></p>
+            </div>
+          </div>
+          <div class="slice-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Priority</th>
+                  <th>Backlog Item</th>
+                  <th>Type</th>
+                  <th>Backlog State</th>
+                  <th>Implementation</th>
+                  <th>Requirements / Acceptance</th>
+                  <th>Design Mocks</th>
+                  <th>Lifecycle Evidence</th>
+                  <th>Next Action</th>
+                </tr>
+              </thead>
+              <tbody id="product-backlog-table"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="grid" id="screen-mock-generation-view" hidden>
+        <article class="panel">
+          <div class="section-head"><div><p class="eyebrow">03.02 and 03.03 governed workload</p><h2>Screen Mock Generation</h2><p class="muted" id="screen-mock-summary"></p></div></div>
+          <div class="slice-table"><table><thead><tr><th>Mock</th><th>Screen / State</th><th>Epic</th><th>Feature</th><th>Backlog Items</th><th>Role</th><th>Status</th><th>Evidence</th><th>Next Action</th></tr></thead><tbody id="screen-mock-table"></tbody></table></div>
+        </article>
+      </section>
+
+      <section class="grid" id="develop-execution-workload-view" hidden>
+        <article class="panel">
+          <div class="section-head"><div><p class="eyebrow">03.06 and Test closure by backlog item</p><h2>Backlog Item Implementation</h2><p class="muted" id="develop-execution-summary"></p></div></div>
+          <div class="slice-table"><table><thead><tr><th>Backlog Item</th><th>Outcome</th><th>Type</th><th>Parent</th><th>Depends On</th><th>Status</th><th>Requirements</th><th>Acceptance</th><th>Mocks</th><th>Evidence</th><th>Next Action</th></tr></thead><tbody id="develop-execution-table"></tbody></table></div>
+        </article>
+      </section>
+
+      <section class="grid" id="phase-rail-view" hidden>
+        <section class="grid metric-grid" id="metrics"></section>
+        <article class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">SAA phase rail</p>
+              <h2>Lifecycle Readiness</h2>
+            </div>
+            <p class="muted" id="active-phase"></p>
+          </div>
+          <div class="phase-rail" id="phase-rail" style="margin-top: 14px"></div>
+        </article>
+      </section>
+
+      <section class="grid" id="architecture-decisions-view" hidden>
+        <article class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">High-level design authority</p>
+              <h2>Architecture Decision Checkpoints</h2>
+              <p class="muted">Decisions extracted from the governed High-Level Design document.</p>
+            </div>
+            <a class="back" href="../stages/design/architecture-hld/high-level-design.md"
+              >Open HLD source</a
+            >
+          </div>
+          <div class="slice-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Capability / Component</th>
+                  <th>Decision</th>
+                  <th>Tools / Technology</th>
+                  <th>Status</th>
+                  <th>Downstream Impact</th>
+                  <th>Contributors</th>
+                </tr>
+              </thead>
+              <tbody id="architecture-decisions-table"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="grid" id="qa-decisions-view" hidden>
+        <article class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">QA strategy authority</p>
+              <h2>QA Decision Checkpoints</h2>
+              <p class="muted">
+                Quality capabilities and tooling decisions extracted from the governed QA Strategy.
+              </p>
+            </div>
+            <a class="back" href="../stages/design/qa-strategy/qa-strategy.md"
+              >Open QA Strategy source</a
+            >
+          </div>
+          <div class="slice-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Stack / Surface</th>
+                  <th>Source Decision</th>
+                  <th>QA Capabilities</th>
+                  <th>Selected Tool Family</th>
+                  <th>Status</th>
+                  <th>Downstream Impact</th>
+                </tr>
+              </thead>
+              <tbody id="qa-decisions-table"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="grid" id="test-defect-posture-view" hidden>
+        <article class="panel">
+          <section class="grid metric-grid" id="test-defect-summary"></section>
+          <h3 style="margin-top: 24px">Validation evidence</h3>
+          <div class="slice-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Capability</th>
+                  <th>Outcome</th>
+                  <th>Scope</th>
+                  <th>Evidence</th>
+                </tr>
+              </thead>
+              <tbody id="test-validation-table"></tbody>
+            </table>
+          </div>
+          <h3 style="margin-top: 24px">Defects and observations</h3>
+          <div class="slice-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Classification</th>
+                  <th>Status</th>
+                  <th>Description</th>
+                  <th>Resolution / Impact</th>
+                  <th>Evidence</th>
+                </tr>
+              </thead>
+              <tbody id="test-defect-table"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="grid" id="open-items-register-view" hidden>
+        <article class="panel">
+          <p class="eyebrow">Derived cross-lifecycle visibility</p>
+          <h2>Open Items Register</h2>
+          <p class="muted" id="open-items-register-meta"></p>
+          <div class="metrics" id="open-items-register-summary"></div>
+        </article>
+        <article class="panel">
+          <div class="slice-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID / Type</th>
+                  <th>Status</th>
+                  <th>Unresolved matter</th>
+                  <th>Owner / Origin</th>
+                  <th>Resolution path</th>
+                  <th>Blocking effect</th>
+                </tr>
+              </thead>
+              <tbody id="open-items-register-table"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script src="./workflow-dashboard.generated.js"></script>
+    <script>
+      const dashboard = window.CS_SAA_DASHBOARD_DATA || {};
+      const byId = (id) => document.getElementById(id);
+      const cssKey = (value) =>
+        String(value || '')
+          .toLowerCase()
+          .replace(/\s+/g, '-');
+      const escapeHtml = (value) =>
+        String(value ?? '').replace(
+          /[&<>"']/g,
+          (character) =>
+            ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character],
+        );
+      const insightId = new URLSearchParams(window.location.search).get('insight') || 'phase-rail';
+      const insight = dashboard.insightCatalog?.insights?.find((item) => item.id === insightId);
+
+      byId('category').textContent = insight?.category || 'Project insight';
+      byId('title').textContent = insight?.title || 'Project insight';
+      byId('description').textContent =
+        insight?.description || 'Evidence-backed project information.';
+      byId('generated-at').textContent = dashboard.summary?.snapshotGeneratedAt
+        ? `Generated ${dashboard.summary.snapshotGeneratedAt}`
+        : '';
+
+      const show = (id) => {
+        byId(id).hidden = false;
+      };
+      if (insightId === 'product-backlog') renderProductBacklog();
+      else if (insightId === 'screen-mock-generation') renderScreenMockGeneration();
+      else if (insightId === 'develop-execution-workload') renderDevelopExecutionWorkload();
+      else if (insightId === 'test-defect-posture') renderTestDefectPosture();
+      else if (insightId === 'open-items-register') renderOpenItemsRegister();
+      else if (insightId === 'architecture-decisions') renderArchitectureDecisions();
+      else if (insightId === 'qa-decisions') renderQaDecisions();
+      else renderPhaseRail();
+
+      function renderProductBacklog() {
+        show('product-backlog-view');
+        const backlog = dashboard.productBacklog || { product: {}, summary: {}, items: [] };
+        byId('product-backlog-title').textContent = backlog.product.name || 'Product Backlog';
+        byId('product-backlog-summary').textContent =
+          `${backlog.summary.total || 0} items | ${backlog.summary.actionable || 0} actionable | ${backlog.summary.ready || 0} ready | ${backlog.summary.implementationVerified || 0} implementation-verified | ${backlog.summary.blocked || 0} dependency-blocked | ${backlog.summary.itemsWithLifecycleEvidence || 0} with lifecycle evidence | ${backlog.summary.linkedMocks || 0} linked design mocks`;
+        byId('product-backlog-table').innerHTML =
+          backlog.items.length === 0
+            ? '<tr><td colspan="9">No Product Backlog artifact found. Run 03.01 Product Backlog Management.</td></tr>'
+            : backlog.items
+                .map(
+                  (item) =>
+                    `<tr><td>${escapeHtml(item.order)}</td><td style="padding-left: ${12 + item.level * 24}px"><strong>${escapeHtml(item.id)}</strong><p class="muted">${escapeHtml(item.title)}</p></td><td>${escapeHtml(item.workType)}</td><td><span class="status ${cssKey(item.status)}">${escapeHtml(item.status)}</span></td><td><span class="status ${cssKey(item.implementationStatus)}">${escapeHtml(item.implementationStatus)}</span></td><td>${escapeHtml((item.requirementRefs || []).join(', ') || 'not-linked')}<p class="muted">${escapeHtml(item.acceptanceReferenceCount || 0)} acceptance references</p></td><td>${escapeHtml((item.linkedMockIds || []).join(', ') || 'not-linked')}</td><td>${escapeHtml(`${item.lifecycle?.summary?.approved || 0} approved / ${item.lifecycle?.summary?.evidenced || 0} evidenced`)}<p class="muted">${escapeHtml((item.lifecycle?.activities || []).map((activity) => `${activity.activityId} ${activity.status}`).join(', ') || 'no lifecycle evidence')}</p></td><td>${item.nextAction?.href ? `<a class="back" href="${escapeHtml(item.nextAction.href)}">${escapeHtml(item.nextAction.instruction)}</a>` : escapeHtml(item.nextAction?.instruction || '')}</td></tr>`,
+                )
+                .join('');
+      }
+
+      function renderScreenMockGeneration() {
+        show('screen-mock-generation-view');
+        const develop = dashboard.workspaces?.['03-develop'] || {};
+        const items = (develop.generatedWorkItems || []).filter((item) => item.workloadKind === 'screen-mock' || (!item.workloadKind && item.mockId));
+        byId('screen-mock-summary').textContent = items.length + ' governed screen mock work item(s)';
+        byId('screen-mock-table').innerHTML = items.length === 0
+          ? '<tr><td colspan="9">No screen mock workload found. Run 03.02 Screen Mock Planning.</td></tr>'
+          : items.map((item) => '<tr><td><strong>' + escapeHtml(item.displayId || item.mockId) + '</strong></td><td>' + escapeHtml(item.screenOrState || item.name) + '</td><td>' + escapeHtml((item.epicRefs || []).join(', ') || 'not-linked') + '</td><td>' + escapeHtml((item.featureRefs || []).join(', ') || 'not-linked') + '</td><td>' + escapeHtml((item.backlogItemRefs || []).join(', ') || 'not-linked') + '</td><td>' + escapeHtml(item.role || 'not-recorded') + '</td><td><span class="status ' + cssKey(item.readiness) + '">' + escapeHtml(item.readiness) + '</span></td><td class="path">' + escapeHtml(item.path || '') + '</td><td>' + escapeHtml(item.nextAction || '') + '</td></tr>').join('');
+      }
+
+      function renderDevelopExecutionWorkload() {
+        show('develop-execution-workload-view');
+        const items = (dashboard.productBacklog?.items || []).filter((item) => !['epic', 'feature'].includes(item.workType));
+        byId('develop-execution-summary').textContent = items.length + ' actionable backlog item(s) | ' + items.filter((item) => item.status === 'ready').length + ' ready | ' + items.filter((item) => item.status === 'in-progress').length + ' in progress';
+        byId('develop-execution-table').innerHTML = items.length === 0
+          ? '<tr><td colspan="11">No actionable backlog items found. Run 03.01 Product Backlog Management.</td></tr>'
+          : items.map((item) => '<tr><td><strong>' + escapeHtml(item.id) + '</strong></td><td>' + escapeHtml(item.outcome || item.title) + '</td><td>' + escapeHtml(item.workType) + '</td><td>' + escapeHtml(item.parentId || '') + '</td><td>' + escapeHtml((item.dependencies || []).join(', ') || 'none') + '</td><td><span class="status ' + cssKey(item.status) + '">' + escapeHtml(item.status) + '</span></td><td>' + escapeHtml((item.requirementRefs || []).join(', ')) + '</td><td>' + escapeHtml(String(item.acceptanceReferenceCount || 0)) + '</td><td>' + escapeHtml((item.linkedMockIds || []).join(', ') || 'not-linked') + '</td><td><span class="status ' + cssKey(item.implementationStatus) + '">' + escapeHtml(item.implementationStatus) + '</span><p class="muted">' + escapeHtml(String(item.lifecycle?.summary?.evidenced || 0)) + ' activity record(s)</p></td><td>' + escapeHtml(item.nextAction?.instruction || '') + '</td></tr>').join('');
+      }
+
+      function renderPhaseRail() {
+        show('phase-rail-view');
+        byId('active-phase').textContent =
+          `Active: ${dashboard.summary?.activePhase || 'Not recorded'} | Tranche: ${dashboard.summary?.activeTranche || 'Not recorded'}`;
+        byId('metrics').innerHTML = (dashboard.metrics || [])
+          .map(
+            (metric) =>
+              `<article class="metric"><strong>${escapeHtml(metric.value)}</strong><span class="eyebrow">${escapeHtml(metric.label)}</span></article>`,
+          )
+          .join('');
+        byId('phase-rail').innerHTML = (dashboard.phases || [])
+          .map((phase) => {
+            const tag = phase.workspaceHref ? 'a' : 'article';
+            const href = phase.workspaceHref ? ` href="${escapeHtml(phase.workspaceHref)}"` : '';
+            return `<${tag} class="phase"${href}><span class="phase-number">${escapeHtml(phase.number)}</span><h3>${escapeHtml(phase.name)}</h3><span class="status ${cssKey(phase.status)}">${escapeHtml(phase.readiness)}</span><p>${escapeHtml(phase.nextAction)}</p></${tag}>`;
+          })
+          .join('');
+      }
+
+      function renderArchitectureDecisions() {
+        show('architecture-decisions-view');
+        const decisions = dashboard.stackVisibility?.stackDecisions || [];
+        byId('architecture-decisions-table').innerHTML =
+          decisions.length === 0
+            ? '<tr><td colspan="6">No architecture decision checkpoints were found in the High-Level Design document.</td></tr>'
+            : decisions
+                .map(
+                  (item) =>
+                    `<tr><td><strong>${escapeHtml(item.component)}</strong><p class="muted">${escapeHtml(item.decisionClass)}</p></td><td>${escapeHtml(item.recommendedOption)}<p class="muted">Considered: ${escapeHtml(item.optionsConsidered)}</p></td><td>${escapeHtml(item.toolNames)}</td><td><span class="status ${cssKey(item.selectionStatus)}">${escapeHtml(item.selectionStatus)}</span></td><td>${escapeHtml(item.downstreamImpact)}</td><td>${escapeHtml(item.specialistContributors)}</td></tr>`,
+                )
+                .join('');
+      }
+
+      function renderQaDecisions() {
+        show('qa-decisions-view');
+        const decisions = dashboard.stackVisibility?.qaTooling || [];
+        byId('qa-decisions-table').innerHTML =
+          decisions.length === 0
+            ? '<tr><td colspan="6">No QA decision checkpoints were found in the QA Strategy document.</td></tr>'
+            : decisions
+                .map(
+                  (item) =>
+                    `<tr><td><strong>${escapeHtml(item.selectedStackOrSurface)}</strong></td><td>${escapeHtml(item.sourceDecision)}</td><td>${escapeHtml(item.capabilities)}</td><td>${escapeHtml(item.recommendedToolFamily)}</td><td><span class="status ${cssKey(item.selectionStatus)}">${escapeHtml(item.selectionStatus)}</span></td><td>${escapeHtml(item.downstreamImpact)}</td></tr>`,
+                )
+                .join('');
+      }
+
+      function renderTestDefectPosture() {
+        show('test-defect-posture-view');
+        const posture = dashboard.testDefectPosture || {
+          summary: {},
+          validations: [],
+          defects: [],
+        };
+        const summary = posture.summary || {};
+        byId('test-defect-summary').innerHTML = [
+          ['Validations observed', summary.validationCount || 0],
+          ['Passing', summary.passedValidationCount || 0],
+          [
+            'Failed / blocked observations',
+            (summary.failedValidationCount || 0) + (summary.blockedValidationCount || 0),
+          ],
+          ['Open defects', summary.openDefectCount || 0],
+        ]
+          .map(
+            ([label, value]) =>
+              `<article class="metric"><strong>${escapeHtml(value)}</strong><span>${escapeHtml(label)}</span></article>`,
+          )
+          .join('');
+        byId('test-validation-table').innerHTML =
+          posture.validations.length === 0
+            ? '<tr><td colspan="4">No executed validation evidence has been recorded yet.</td></tr>'
+            : posture.validations
+                .map(
+                  (item) =>
+                    `<tr><td><strong>${escapeHtml(item.title)}</strong></td><td><span class="status ${cssKey(item.status)}">${escapeHtml(item.status)}</span></td><td>${escapeHtml(item.scope)}</td><td><a class="back" href="${escapeHtml(item.href)}">${escapeHtml(item.detail)}</a><p class="muted">${escapeHtml(`${item.source}:${item.line}`)}</p></td></tr>`,
+                )
+                .join('');
+        byId('test-defect-table').innerHTML =
+          posture.defects.length === 0
+            ? '<tr><td colspan="6">No defect register entries have been recorded yet.</td></tr>'
+            : posture.defects
+                .map(
+                  (item) =>
+                    `<tr><td><strong>${escapeHtml(item.id)}</strong><p class="muted">${escapeHtml(item.scope)}</p></td><td>${escapeHtml(item.classification)}<p class="muted">${escapeHtml(item.category)}</p></td><td><span class="status ${cssKey(item.status)}">${escapeHtml(item.status)}</span></td><td>${escapeHtml(item.description)}</td><td>${escapeHtml(item.resolution)}<p class="muted">${escapeHtml(item.impact)}</p></td><td><a class="back" href="${escapeHtml(item.href)}">${escapeHtml(item.evidence)}</a></td></tr>`,
+                )
+                .join('');
+      }
+
+      function renderOpenItemsRegister() {
+        show('open-items-register-view');
+        const register = dashboard.openItemsRegister || { register: {}, summary: {}, items: [] };
+        const summary = register.summary || {};
+        byId('open-items-register-meta').textContent = register.register?.present
+          ? `Read-only projection from ${register.register.sourceDocumentCount || 0} artifact-local Open Items table(s)`
+          : 'No artifact-local open items are recorded. This view is derived and is not lifecycle authority.';
+        byId('open-items-register-summary').innerHTML = [
+          ['Open', summary.open || 0],
+          ['Blocked', summary.blocked || 0],
+          ['Resolved', summary.resolved || 0],
+          ['Accepted / deferred', (summary.accepted || 0) + (summary.deferred || 0)],
+        ]
+          .map(
+            ([label, value]) =>
+              `<article class="metric"><strong>${escapeHtml(value)}</strong><span>${escapeHtml(label)}</span></article>`,
+          )
+          .join('');
+        byId('open-items-register-table').innerHTML = register.items.length === 0
+          ? '<tr><td colspan="6">No artifact-local open items are recorded.</td></tr>'
+          : register.items
+              .map((item) => {
+                const route = (item.resolutionPath || [])
+                  .map((milestone) => `<div><strong>${escapeHtml(milestone.activityId)} ${escapeHtml(milestone.activityName)}</strong> — ${escapeHtml(milestone.resolutionRole)}: ${escapeHtml(milestone.requiredOutcome)}</div>`)
+                  .join('<div class="muted">then</div>');
+                const reconciliation = `<div class="muted">then</div><div><strong>${escapeHtml(item.closure.reconciliationActivityId)} ${escapeHtml(item.closure.activityName)}</strong> — records closure: ${escapeHtml(item.closure.criteria)}</div>`;
+                return `<tr><td><strong>${escapeHtml(item.id)}</strong><p class="muted">${escapeHtml(item.type)}</p></td><td><span class="status ${cssKey(item.status)}">${escapeHtml(item.status)}</span></td><td>${escapeHtml(item.statement)}<p class="muted">${escapeHtml(item.impact)}</p></td><td>${escapeHtml(item.owner)}<p class="muted">${escapeHtml(item.originActivity)}</p></td><td>${route || '<div>No resolution milestone recorded</div>'}${reconciliation}</td><td>${escapeHtml(item.blockingEffects.join(', ') || 'non-blocking')}</td></tr>`;
+              })
+              .join('');
+      }
+    </script>
+  </body>
+</html>

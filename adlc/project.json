@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "contractKind": "code-studio-project",
+  "project": {
+    "key": "delivery-governance-platform",
+    "name": "Delivery Governance Platform"
+  },
+  "methodology": {
+    "key": "code-studio-adlc",
+    "version": "4.1.0"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "key": "delivery-governance-platform",
+    "name": "Delivery Governance Platform"
+  },
+  "methodology": {
+    "key": "code-studio-adlc",
+    "version": "4.1.0"
+  },
+  "activations": [
+    {
+      "activationId": "delivery-governance-platform:plan-project:project:delivery-governance-platform:cycle:PLAN-PROJECT-001",
+      "workflowId": "plan-project",
+      "scope": {
+        "kind": "project",
+        "id": "delivery-governance-platform"
+      },
+      "cycleId": "PLAN-PROJECT-001",
+      "status": "active",
+      "activatedAt": "2026-11-26T12:02:01.562Z"
+    },
+    {
+      "activationId": "delivery-governance-platform:design-solution:project:delivery-governance-platform:cycle:DESIGN-SOLUTION-001",
+      "workflowId": "design-solution",
+      "scope": {
+        "kind": "project",
+        "id": "delivery-governance-platform"
+      },
+      "cycleId": "DESIGN-SOLUTION-001",
+      "status": "active",
+      "activatedAt": "2026-11-26T12:16:20.233Z"
+    },
+    {
+      "activationId": "delivery-governance-platform:create-product-backlog:project:delivery-governance-platform:cycle:CREATE-PRODUCT-BACKLOG-001",
+      "workflowId": "create-product-backlog",
+      "scope": {
+        "kind": "project",
+        "id": "delivery-governance-platform"
+      },
+      "cycleId": "CREATE-PRODUCT-BACKLOG-001",
+      "status": "active",
+      "activatedAt": "2026-11-26T13:10:37.240Z"
+    }
+  ]
+}

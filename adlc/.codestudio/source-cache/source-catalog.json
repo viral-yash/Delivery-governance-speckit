@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "contractKind": "derived-source-catalog",
+  "generatedAt": "2026-11-26T12:04:50.263Z",
+  "tool": {
+    "name": "code-studio-source-ingestion",
+    "version": "1.0.0"
+  },
+  "sourceRoot": "stages/00-project-intake",
+  "authority": "derived-cache-only",
+  "repositories": [],
+  "sourceSetHash": {
+    "algorithm": "sha256",
+    "value": "d8cfb8891da5124251d50146ca46fcb75dc6cb09e19c29b90ab8b7aa3ac64cb9"
+  },
+  "sources": [
+    {
+      "sourceKey": "INGEST-E405E1D276E7",
+      "originalPath": "stages/00-project-intake/sources/uploads/documents/api.md",
+      "contentHash": {
+        "algorithm": "sha256",
+        "value": "a9759ea1e3ea01b702d34bbaeba72fcae942739161034a36785f7a9acd32cdbd"
+      },
+      "sizeBytes": 7650,
+      "extension": ".md",
+      "status": "normalized",
+      "normalizedPath": ".codestudio/source-cache/normalized/sources/uploads/documents/api.a9759ea1e3ea.md",
+      "normalizedHash": {
+        "algorithm": "sha256",
+        "value": "415e7aae5b6066b7863d29b35805895e5aad50c02f1f5e4bd441163e50cc47d4"
+      },
+      "extractionWarnings": []
+    },
+    {
+      "sourceKey": "INGEST-A0A480F2B715",
+      "originalPath": "stages/00-project-intake/sources/uploads/documents/business-rules.md",
+      "contentHash": {
+        "algorithm": "sha256",
+        "value": "2f28fb1e996c9a8d213c60fbec27c6c19b924c965a46726ca2662a1b90fdcceb"
+      },
+      "sizeBytes": 18139,
+      "extension": ".md",
+      "status": "normalized",
+      "normalizedPath": ".codestudio/source-cache/normalized/sources/uploads/documents/business-rules.2f28fb1e996c.md",
+      "normalizedHash": {
+        "algorithm": "sha256",
+        "value": "ce615817bd1cc28477ea197573bb684bb4a7a852738af2dc1a444c32bd433ff2"
+      },
+      "extractionWarnings": []
+    },
+    {
+      "sourceKey": "INGEST-63992AD738A9",
+      "originalPath": "stages/00-project-intake/sources/uploads/documents/constitution.md",
+      "contentHash": {
+        "algorithm": "sha256",
+        "value": "ca82c00bee31de66411cc321c56dd3e9c1ae04c3c638cdad8009e9d407585c6c"
+      },
+      "sizeBytes": 5742,
+      "extension": ".md",
+      "status": "normalized",
+      "normalizedPath": ".codestudio/source-cache/normalized/sources/uploads/documents/constitution.ca82c00bee31.md",
+      "normalizedHash": {
+        "algorithm": "sha256",
+        "value": "9779600b8b84ec04c0882d9930143dc44d374c75b5acac34881fbcf48a422226"
+      },
+      "extractionWarnings": []
+    },
+    {
+      "sourceKey": "INGEST-738ADB560B3D",
+      "originalPath": "stages/00-project-intake/sources/uploads/documents/control-catalog.md",
+      "contentHash": {
+        "algorithm": "sha256",
+        "value": "4b1505735bccbdc176962d0472b008d6223219308326fdcade7dfe7079039d3c"
+      },
+      "sizeBytes": 23163,
+      "extension": ".md",
+      "status": "normalized",
+      "normalizedPath": ".codestudio/source-cache/normalized/sources/uploads/documents/control-catalog.4b1505735bcc.md",
+      "normalizedHash": {
+        "algorithm": "sha256",
+        "value": "83eabfa6f0a3f0bf55933c69ee6205ee08d5adfbe1c5885bc8344121f27e5a3f"
+      },
+      "extractionWarnings": []
+    },
+    {
+      "sourceKey": "INGEST-870C6B80CDD6",
+      "originalPath": "stages/00-project-intake/sources/uploads/documents/data-model.md",
+      "contentHash": {
+        "algorithm": "sha256",
+        "value": "644060113e5791475d6ae3fddbaa3b25a1042367d024c38433424031f1f11cdc"
+      },
+      "sizeBytes": 13384,
+      "extension": ".md",
+      "status": "normalized",
+      "normalizedPath": ".codestudio/source-cache/normalized/sources/uploads/documents/data-model.644060113e57.md",
+      "normalizedHash": {
+        "algorithm": "sha256",
+        "value": "898c060b6d77769c28022b8b3036dfd71273b71ae09b8e2b997399a940b9dc7b"
+      },
+      "extractionWarnings": []
+    },
+    {
+      "sourceKey": "INGEST-55738A42BD2B",
+      "originalPath": "stages/00-project-intake/sources/uploads/documents/import-spec.md",
+      "contentHash": {
+        "algorithm": "sha256",
+        "value": "b6317cff76d2aec70d4391af4873354079f9ba046b227cfd364e293b10485679"
+      },
+      "sizeBytes": 9696,
+      "extension": ".md",
+      "status": "normalized",
+      "normalizedPath": ".codestudio/source-cache/normalized/sources/uploads/documents/import-spec.b6317cff76d2.md",
+      "normalizedHash": {
+        "algorithm": "sha256",
+        "value": "1ff5943bfabe597a87ebf12503c7bfbc7412568206240fd801a43a86bb3cd66e"
+      },
+      "extractionWarnings": []
+    },
+    {
+      "sourceKey": "INGEST-CC4196BB6C09",
+      "originalPath": "stages/00-project-intake/sources/uploads/documents/plan-input.md",
+      "contentHash": {
+        "algorithm": "sha256",
+        "value": "8ab28804bcaee6883d2d9ebf12098f4157d734abdef72c1edfef87a994d0edc4"
+      },
+      "sizeBytes": 6883,
+      "extension": ".md",
+      "status": "normalized",
+      "normalizedPath": ".codestudio/source-cache/normalized/sources/uploads/documents/plan-input.8ab28804bcae.md",
+      "normalizedHash": {
+        "algorithm": "sha256",
+        "value": "2a063c29e141dd2c7a6478f11e7562924782fcdd5d86b8af85425cff2ead579b"
+      },
+      "extractionWarnings": []
+    },
+    {
+      "sourceKey": "INGEST-DEFC7261F92C",
+      "originalPath": "stages/00-project-intake/sources/uploads/documents/quickstart.md",
+      "contentHash": {
+        "algorithm": "sha256",
+        "value": "464ce332f69b52f40742b861734ab3bea31e47d011025df9d8d48585eaadb0ac"
+      },
+      "sizeBytes": 5382,
+      "extension": ".md",
+      "status": "normalized",
+      "normalizedPath": ".codestudio/source-cache/normalized/sources/uploads/documents/quickstart.464ce332f69b.md",
+      "normalizedHash": {
+        "algorithm": "sha256",
+        "value": "1a791b62b8ce91fd945477bb5696d7f21805a8ecc8655243ab120bfef6f6fccf"
+      },
+      "extractionWarnings": []
+    },
+    {
+      "sourceKey": "INGEST-D554D714EF43",
+      "originalPath": "stages/00-project-intake/sources/uploads/documents/requirements.md",
+      "contentHash": {
+        "algorithm": "sha256",
+        "value": "3eb93f972d55573a4fd4a97be670086a45437067ecaf367cb9d4cf02b888290e"
+      },
+      "sizeBytes": 1603,
+      "extension": ".md",
+      "status": "normalized",
+      "normalizedPath": ".codestudio/source-cache/normalized/sources/uploads/documents/requirements.3eb93f972d55.md",
+      "normalizedHash": {
+        "algorithm": "sha256",
+        "value": "17a0677d89d51415a997f0a28d542936c9a8b7ecea0abca773f6773b8d81bfb8"
+      },
+      "extractionWarnings": []
+    },
+    {
+      "sourceKey": "INGEST-74F39EC27259",
+      "originalPath": "stages/00-project-intake/sources/uploads/documents/spec.md",
+      "contentHash": {
+        "algorithm": "sha256",
+        "value": "dbb5d2468a60f0dcca4031075a114006bfc7bc1f3873b2fbc0ee005a3c9ac0d3"
+      },
+      "sizeBytes": 41983,
+      "extension": ".md",
+      "status": "normalized",
+      "normalizedPath": ".codestudio/source-cache/normalized/sources/uploads/documents/spec.dbb5d2468a60.md",
+      "normalizedHash": {
+        "algorithm": "sha256",
+        "value": "6ea6349d47e389e066802b3401d173d0a0827b0d2ce7253f830da57971615077"
+      },
+      "extractionWarnings": []
+    },
+    {
+      "sourceKey": "INGEST-8DEFFDB6C7D3",
+      "originalPath": "stages/00-project-intake/sources/uploads/documents/ux-spec.md",
+      "contentHash": {
+        "algorithm": "sha256",
+        "value": "6bd78bf0615cc590d41660ea0e09aeefdaf0f5ac3a49e10337e78c2dd6a16d4a"
+      },
+      "sizeBytes": 11246,
+      "extension": ".md",
+      "status": "normalized",
+      "normalizedPath": ".codestudio/source-cache/normalized/sources/uploads/documents/ux-spec.6bd78bf0615c.md",
+      "normalizedHash": {
+        "algorithm": "sha256",
+        "value": "27dd0f8ce22d286e88cc4e79de87a9e0d253d87728a2013802a205c5d03037a3"
+      },
+      "extractionWarnings": []
+    }
+  ]
+}

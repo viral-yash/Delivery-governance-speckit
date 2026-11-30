@@ -1,0 +1,329 @@
+{
+  "schemaVersion": "1.0.0",
+  "authority": "derived-lifecycle-evidence",
+  "sourceBacklogPath": "stages/develop/product-backlog/product-backlog.json",
+  "items": [
+    {
+      "id": "EPIC-001",
+      "activities": [],
+      "summary": {
+        "evidenced": 0,
+        "approved": 0,
+        "attention": 0
+      }
+    },
+    {
+      "id": "FEAT-001",
+      "activities": [],
+      "summary": {
+        "evidenced": 0,
+        "approved": 0,
+        "attention": 0
+      }
+    },
+    {
+      "id": "EN-001",
+      "activities": [],
+      "summary": {
+        "evidenced": 0,
+        "approved": 0,
+        "attention": 0
+      }
+    },
+    {
+      "id": "EN-002",
+      "activities": [],
+      "summary": {
+        "evidenced": 0,
+        "approved": 0,
+        "attention": 0
+      }
+    },
+    {
+      "id": "US-001",
+      "activities": [],
+      "summary": {
+        "evidenced": 0,
+        "approved": 0,
+        "attention": 0
+      }
+    },
+    {
+      "id": "US-002",
+      "activities": [],
+      "summary": {
+        "evidenced": 0,
+        "approved": 0,
+        "attention": 0
+      }
+    },
+    {
+      "id": "FEAT-003",
+      "activities": [],
+      "summary": {
+        "evidenced": 0,
+        "approved": 0,
+        "attention": 0
+      }
+    },
+    {
+      "id": "US-003",
+      "activities": [],
+      "summary": {
+        "evidenced": 0,
+        "approved": 0,
+        "attention": 0
+      }
+    },
+    {
+      "id": "EPIC-002",
+      "activities": [],
+      "summary": {
+        "evidenced": 0,
+        "approved": 0,
+        "attention": 0
+      }
+    },
+    {
+      "id": "FEAT-004",
+      "activities": [],
+      "summary": {
+        "evidenced": 0,
+        "approved": 0,
+        "attention": 0
+      }
+    },
+    {
+      "id": "US-004",
+      "activities": [],
+      "summary": {
+        "evidenced": 0,
+        "approved": 0,
+        "attention": 0
+      }
+    },
+    {
+      "id": "US-005",
+      "activities": [],
+      "summary": {
+        "evidenced": 0,
+        "approved": 0,
+        "attention": 0
+      }
+    },
+    {
+      "id": "FEAT-005",
+      "activities": [],
+      "summary": {
+        "evidenced": 0,
+        "approved": 0,
+        "attention": 0
+      }
+    },
+    {
+      "id": "US-006",
+      "activities": [],
+      "summary": {
+        "evidenced": 0,
+        "approved": 0,
+        "attention": 0
+      }
+    },
+    {
+      "id": "EPIC-003",
+      "activities": [],
+      "summary": {
+        "evidenced": 0,
+        "approved": 0,
+        "attention": 0
+      }
+    },
+    {
+      "id": "FEAT-006",
+      "activities": [],
+      "summary": {
+        "evidenced": 0,
+        "approved": 0,
+        "attention": 0
+      }
+    },
+    {
+      "id": "US-007",
+      "activities": [],
+      "summary": {
+        "evidenced": 0,
+        "approved": 0,
+        "attention": 0
+      }
+    },
+    {
+      "id": "FEAT-007",
+      "activities": [],
+      "summary": {
+        "evidenced": 0,
+        "approved": 0,
+        "attention": 0
+      }
+    },
+    {
+      "id": "US-008",
+      "activities": [],
+      "summary": {
+        "evidenced": 0,
+        "approved": 0,
+        "attention": 0
+      }
+    },
+    {
+      "id": "US-009",
+      "activities": [],
+      "summary": {
+        "evidenced": 0,
+        "approved": 0,
+        "attention": 0
+      }
+    },
+    {
+      "id": "FEAT-008",
+      "activities": [],
+      "summary": {
+        "evidenced": 0,
+        "approved": 0,
+        "attention": 0
+      }
+    },
+    {
+      "id": "US-010",
+      "activities": [],
+      "summary": {
+        "evidenced": 0,
+        "approved": 0,
+        "attention": 0
+      }
+    },
+    {
+      "id": "FEAT-009",
+      "activities": [],
+      "summary": {
+        "evidenced": 0,
+        "approved": 0,
+        "attention": 0
+      }
+    },
+    {
+      "id": "US-011",
+      "activities": [],
+      "summary": {
+        "evidenced": 0,
+        "approved": 0,
+        "attention": 0
+      }
+    },
+    {
+      "id": "EPIC-004",
+      "activities": [],
+      "summary": {
+        "evidenced": 0,
+        "approved": 0,
+        "attention": 0
+      }
+    },
+    {
+      "id": "FEAT-010",
+      "activities": [],
+      "summary": {
+        "evidenced": 0,
+        "approved": 0,
+        "attention": 0
+      }
+    },
+    {
+      "id": "US-012",
+      "activities": [],
+      "summary": {
+        "evidenced": 0,
+        "approved": 0,
+        "attention": 0
+      }
+    },
+    {
+      "id": "FEAT-011",
+      "activities": [],
+      "summary": {
+        "evidenced": 0,
+        "approved": 0,
+        "attention": 0
+      }
+    },
+    {
+      "id": "US-013",
+      "activities": [],
+      "summary": {
+        "evidenced": 0,
+        "approved": 0,
+        "attention": 0
+      }
+    },
+    {
+      "id": "US-014",
+      "activities": [],
+      "summary": {
+        "evidenced": 0,
+        "approved": 0,
+        "attention": 0
+      }
+    },
+    {
+      "id": "FEAT-012",
+      "activities": [],
+      "summary": {
+        "evidenced": 0,
+        "approved": 0,
+        "attention": 0
+      }
+    },
+    {
+      "id": "US-015",
+      "activities": [],
+      "summary": {
+        "evidenced": 0,
+        "approved": 0,
+        "attention": 0
+      }
+    },
+    {
+      "id": "FEAT-013",
+      "activities": [],
+      "summary": {
+        "evidenced": 0,
+        "approved": 0,
+        "attention": 0
+      }
+    },
+    {
+      "id": "OPS-001",
+      "activities": [],
+      "summary": {
+        "evidenced": 0,
+        "approved": 0,
+        "attention": 0
+      }
+    },
+    {
+      "id": "US-016",
+      "activities": [],
+      "summary": {
+        "evidenced": 0,
+        "approved": 0,
+        "attention": 0
+      }
+    }
+  ],
+  "summary": {
+    "backlogItems": 35,
+    "itemsWithEvidence": 0,
+    "activityEvidenceLinks": 0,
+    "approvedActivityLinks": 0,
+    "implementationVerifiedItems": 0
+  }
+}

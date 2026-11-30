@@ -1,0 +1,1027 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stage Workspace</title>
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --surface-low: #f1f5f9;
+        --border: #cbd5e1;
+        --text: #0f172a;
+        --muted: #64748b;
+        --blue: #2563eb;
+        --green: #15803d;
+        --amber: #b45309;
+        --red: #b91c1c;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Inter, ui-sans-serif, system-ui, "Segoe UI", Arial, sans-serif;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .page {
+        width: min(1440px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 24px 0 48px;
+      }
+
+      .topbar,
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: flex-start;
+      }
+
+      .back {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+        padding: 9px 12px;
+        color: var(--muted);
+        font-size: 0.9rem;
+        font-weight: 700;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        margin-top: 4px;
+        font-size: 1.75rem;
+      }
+
+      h2 {
+        font-size: 1rem;
+      }
+
+      h3 {
+        font-size: 0.95rem;
+      }
+
+      .eyebrow {
+        color: var(--muted);
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .grid {
+        display: grid;
+        gap: 16px;
+      }
+
+      .summary-grid {
+        grid-template-columns: minmax(0, 1fr) repeat(5, minmax(128px, 0.22fr));
+      }
+
+      .panel,
+      .metric,
+      .activity,
+      .artifact,
+      .gate {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+      }
+
+      .panel {
+        padding: 18px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+      }
+
+      .metric,
+      .activity,
+      .artifact,
+      .gate {
+        padding: 12px;
+      }
+
+      .metric strong {
+        display: block;
+        margin-top: 6px;
+        font-size: 1.45rem;
+      }
+
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 10px;
+        border-radius: 999px;
+        background: var(--surface-low);
+        padding: 4px 8px;
+        font-size: 0.72rem;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      .status::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+
+      .approved,
+      .pass,
+      .passed,
+      .automation-ready,
+      .present,
+      .ready,
+      .implemented,
+      .verified,
+      .user-confirmed,
+      .review-focus,
+      .complete {
+        color: var(--green);
+      }
+
+      .pending,
+      .warning,
+      .not-started,
+      .checkpoint-required,
+      .awaiting-decision,
+      .overridden,
+      .deferred,
+      .not-applicable {
+        color: var(--amber);
+      }
+
+      .blocked,
+      .failed,
+      .missing,
+      .not-ready,
+      .externally-blocked {
+        color: var(--red);
+      }
+
+      .activity {
+        display: grid;
+        gap: 12px;
+        min-width: 0;
+      }
+
+      .decision-checkpoint {
+        border: 1px solid #f59e0b;
+        border-radius: 8px;
+        background: #fffbeb;
+        padding: 12px;
+      }
+
+      .decision-checkpoint .checkpoint-body {
+        display: grid;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .decision-checkpoint table {
+        background: var(--surface);
+      }
+
+      .decision-checkpoint ul {
+        margin: 0;
+        padding-left: 20px;
+      }
+
+      .decision-checkpoint p {
+        line-height: 1.45;
+      }
+
+      .activity-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .activity-head {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: 12px;
+        align-items: start;
+      }
+
+      .ordinal {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 36px;
+        border-radius: 8px;
+        background: var(--surface-low);
+        color: var(--blue);
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 0.78rem;
+        font-weight: 800;
+      }
+
+      .gate-list {
+        display: grid;
+        gap: 10px;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      }
+
+      .slice-summary {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(120px, 1fr));
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .slice-table {
+        margin-top: 12px;
+        overflow-x: auto;
+      }
+
+      .slice-table table {
+        min-width: 980px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+      }
+
+      th,
+      td {
+        border-top: 1px solid var(--border);
+        padding: 10px 8px;
+        text-align: left;
+        vertical-align: top;
+        font-size: 0.86rem;
+      }
+
+      th {
+        border-top: 0;
+        color: var(--muted);
+        font-size: 0.7rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .path {
+        color: var(--muted);
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 0.78rem;
+        overflow-wrap: anywhere;
+      }
+
+      @media (max-width: 1180px) {
+        .summary-grid,
+        .slice-summary {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .page {
+          width: min(100% - 20px, 1440px);
+        }
+
+        .topbar,
+        .section-head,
+        .activity-head {
+          grid-template-columns: 1fr;
+          display: grid;
+        }
+
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">code-studio-adlc-workbench</p>
+          <h1 id="title">Stage Workspace</h1>
+          <p class="muted" id="purpose">Loading generated snapshot...</p>
+        </div>
+        <a class="back" href="./workflow-dashboard.html">Back to Dashboard</a>
+      </header>
+
+      <section class="grid" style="margin-top: 18px">
+        <article class="panel" id="guided-execution-card" hidden>
+          <p class="eyebrow">Next Recommended Action</p>
+          <h2 id="guided-execution-instruction"></h2>
+          <p class="muted" id="guided-execution-reason"></p>
+        </article>
+
+        <section class="grid summary-grid" id="summary"></section>
+
+        <article class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Activities</p>
+              <h2 id="activity-heading">Activity Status</h2>
+            </div>
+          </div>
+          <div class="activity-row" id="activities" style="margin-top: 12px"></div>
+        </article>
+
+        <article class="panel" id="product-backlog-activity-panel" hidden>
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">03.01 governed output</p>
+              <h2>Product Backlog</h2>
+            </div>
+            <a class="back" href="./workflow-dashboard.html#product-backlog-panel">Open full Product Backlog</a>
+          </div>
+          <div class="slice-summary" id="product-backlog-activity-summary"></div>
+          <p class="path" id="product-backlog-activity-source"></p>
+        </article>
+
+        <article class="panel" id="generated-work-panel" hidden>
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Generated Work Items</p>
+              <h2 id="generated-work-heading">Screen Mock Generation</h2>
+            </div>
+            <p class="path" id="generated-work-source"></p>
+          </div>
+          <div class="slice-summary" id="generated-work-summary"></div>
+          <div class="slice-table">
+            <table>
+              <thead>
+                <tr id="generated-work-header">
+                  <th>Mock</th>
+                  <th>Screen / State</th>
+                  <th>Feature</th>
+                  <th>Role</th>
+                  <th>Readiness</th>
+                  <th>Path</th>
+                  <th>Next Action</th>
+                </tr>
+              </thead>
+              <tbody id="generated-work-items"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel" id="change-control-work-panel" hidden>
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Approved Change Delivery</p>
+              <h2>Change Control Workload</h2>
+            </div>
+            <p class="path">source: stages/develop/change-slice-planning/change-slice-index.md</p>
+          </div>
+          <div class="slice-summary" id="change-control-summary"></div>
+          <div class="slice-table">
+            <table>
+              <thead><tr>
+                <th>Change Slice</th><th>Name</th><th>CR</th><th>Replay Depth</th>
+                <th>Stack / Tool Family</th><th>Status</th><th>Package Path</th><th>Next Action</th>
+              </tr></thead>
+              <tbody id="change-control-work-items"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel" id="implementation-plan-panel" hidden>
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Implementation Plan + Slices</p>
+              <h2>Backlog Item Implementation</h2>
+            </div>
+            <p class="path" id="implementation-plan-path"></p>
+          </div>
+          <div class="slice-summary" id="slice-summary"></div>
+          <div class="slice-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Slice</th>
+                  <th>Name</th>
+                  <th>Tranche</th>
+                  <th>Surface</th>
+                  <th>Status</th>
+                  <th>Readiness</th>
+                  <th>QA / Capability</th>
+                  <th>Stack / Tool Family</th>
+                  <th>Screen Mocks</th>
+                  <th>Owner</th>
+                  <th>Next Action</th>
+                </tr>
+              </thead>
+              <tbody id="slices"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel" id="remediation-plan-panel" hidden>
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Defect Remediation</p>
+              <h2>Defect Remediation Workload</h2>
+            </div>
+            <p class="path" id="remediation-index-path"></p>
+          </div>
+          <div class="slice-summary" id="remediation-summary"></div>
+          <div class="slice-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Remediation</th>
+                  <th>Defects</th>
+                  <th>Affected Slice</th>
+                  <th>Failed Tests</th>
+                  <th>Capabilities</th>
+                  <th>Stack / Tool Family</th>
+                  <th>Decision</th>
+                  <th>Status</th>
+                  <th>Retest</th>
+                  <th>Next Action</th>
+                </tr>
+              </thead>
+              <tbody id="remediations"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel" id="develop-view-links" hidden>
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Develop detail views</p>
+              <h2>Open a focused workspace</h2>
+              <p class="muted">Keep stage status concise; open the authoritative work view you need.</p>
+            </div>
+          </div>
+          <div class="activity-row" style="margin-top: 12px">
+            <a class="activity" href="./insight-workspace.html?insight=product-backlog">
+              <h3>Product Backlog</h3><p class="muted">Ordered product work, readiness and lifecycle evidence.</p>
+            </a>
+            <a class="activity" href="./insight-workspace.html?insight=screen-mock-generation">
+              <h3>Screen Mock Generation</h3><p class="muted">Per-screen generation status and governed mock evidence.</p>
+            </a>
+            <a class="activity" href="./insight-workspace.html?insight=develop-execution-workload">
+              <h3>Develop Execution Workload</h3><p class="muted">Backlog items, readiness, implementation evidence and next actions.</p>
+            </a>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Gates</p>
+              <h2>Readiness Checks</h2>
+            </div>
+          </div>
+          <div class="gate-list" id="gates" style="margin-top: 12px"></div>
+        </article>
+      </section>
+    </main>
+
+    <script src="./workflow-dashboard.generated.js"></script>
+    <script>
+      const dashboard = window.CS_SAA_DASHBOARD_DATA || { workspaces: {}, phases: [] };
+      const stageId = new URLSearchParams(window.location.search).get('stage') || '01-plan';
+      const workspace = dashboard.workspaces?.[stageId];
+      const phase = dashboard.phases?.find((item) => item.id === stageId);
+      const byId = (id) => document.getElementById(id);
+      const cssKey = (value) => String(value || '').toLowerCase().replace(/\s+/g, '-');
+      const escapeHtml = (value) =>
+        String(value ?? '').replace(/[&<>"']/g, (character) => {
+          const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+          return entities[character];
+        });
+
+      function render() {
+        if (!workspace) {
+          byId('title').textContent = 'Stage Workspace Unavailable';
+          byId('purpose').textContent =
+            `No workspace data was found for ${stageId}. Regenerate the dashboard snapshot.`;
+          return;
+        }
+
+        const stageTitle = `${workspace.displayId} ${workspace.name}`.trim();
+        document.title = `${stageTitle} Workspace`;
+        byId('title').textContent = `${stageTitle} Workspace`;
+        byId('activity-heading').textContent = `${workspace.name} Activity Status`;
+        byId('purpose').textContent = workspace.purpose;
+        const guidance = dashboard.guidedExecution;
+        if (guidance?.stageId === stageId) {
+          byId('guided-execution-card').hidden = false;
+          byId('guided-execution-instruction').textContent = guidance.instruction;
+          byId('guided-execution-reason').textContent = guidance.reason;
+        }
+        byId('summary').innerHTML = [
+          {
+            label: 'stage status',
+            value: phase?.readiness ?? workspace.status,
+            status: phase?.status ?? workspace.status,
+          },
+          ...workspace.metrics,
+        ]
+          .map(
+            (metric) => `
+              <article class="metric">
+                <span class="eyebrow">${escapeHtml(metric.label)}</span>
+                <strong>${escapeHtml(metric.value)}</strong>
+                ${metric.status ? `<span class="status ${cssKey(metric.status)}">${escapeHtml(metric.status)}</span>` : ''}
+              </article>
+            `,
+          )
+          .join('');
+
+        byId('activities').innerHTML = renderEmptyAware(
+          workspace.activities,
+          `No ${workspace.name} activities are declared in the methodology snapshot.`,
+          renderActivity,
+        );
+        renderProductBacklogSummary();
+        renderGeneratedWorkItems();
+        renderChangeControlWorkItems();
+        renderImplementationPlan();
+        renderRemediationPlan();
+        if (stageId === '03-develop') byId('develop-view-links').hidden = false;
+        byId('gates').innerHTML = renderEmptyAware(
+          workspace.gates,
+          `No ${workspace.name} gates declared.`,
+          renderGate,
+        );
+      }
+
+      function renderProductBacklogSummary() {
+        if (stageId !== '01-plan' || !dashboard.productBacklog) return;
+        const backlog = dashboard.productBacklog;
+        byId('product-backlog-activity-panel').hidden = false;
+        byId('product-backlog-activity-source').textContent =
+          'source: stages/develop/product-backlog/product-backlog.json';
+        byId('product-backlog-activity-summary').innerHTML = [
+          { label: 'items', value: String(backlog.summary.total || 0) },
+          { label: 'ready', value: String(backlog.summary.ready || 0), status: backlog.summary.ready > 0 ? 'ready' : 'pending' },
+          { label: 'dependency-blocked', value: String(backlog.summary.blocked || 0), status: backlog.summary.blocked > 0 ? 'blocked' : 'ready' },
+          { label: 'implementation-verified', value: String(backlog.summary.implementationVerified || 0), status: backlog.summary.implementationVerified > 0 ? 'verified' : 'pending' },
+        ].map((metric) =>
+          '<article class="metric"><span class="eyebrow">' + escapeHtml(metric.label) +
+          '</span><strong>' + escapeHtml(metric.value) + '</strong>' +
+          (metric.status ? '<span class="status ' + cssKey(metric.status) + '">' + escapeHtml(metric.status) + '</span>' : '') +
+          '</article>',
+        ).join('');
+      }
+
+      function renderGeneratedWorkItems() {
+        if (stageId === '03-develop') return;
+        const allItems = workspace.generatedWorkItems ?? [];
+        const items = stageId === '03-develop'
+          ? allItems.filter((item) => item.workloadKind === 'screen-mock' || (!item.workloadKind && item.mockId))
+          : allItems;
+        if (items.length === 0) {
+          return;
+        }
+
+        const panel = byId('generated-work-panel');
+        const counts = {
+          total: items.length,
+          approved: items.filter((item) => ['approved', 'ready'].includes(item.readiness)).length,
+          reviewReady: items.filter((item) => item.readiness === 'review-ready').length,
+          generated: items.filter((item) => item.readiness === 'generated').length,
+          planned: items.filter((item) => item.readiness === 'planned').length,
+          blocked: items.filter((item) => item.readiness === 'blocked').length,
+        };
+
+        panel.hidden = false;
+        byId('generated-work-heading').textContent =
+          stageId === '05-test'
+            ? 'Test Execution Workload'
+            : stageId === '03-develop'
+              ? 'Screen Mock Generation'
+              : 'Generated Work Items';
+        byId('generated-work-source').textContent =
+          stageId === '05-test'
+            ? 'source: stages/test/test-slices/test-slice-index.md'
+            : stageId === '03-develop'
+              ? 'source: stages/develop/screen-mock-planning/screen-mock-inventory.md'
+              : 'source: repeatable activity template';
+        byId('generated-work-header').innerHTML = generatedWorkHeaders().join('');
+        const summaryMetrics = stageId === '05-test'
+          ? [
+              { label: 'test slices', value: String(counts.total) },
+              { label: 'passed', value: String(items.filter((item) => ['passed', 'complete'].includes(item.readiness)).length), status: 'passed' },
+              { label: 'automation-ready', value: String(items.filter((item) => item.readiness === 'automation-ready').length), status: 'ready' },
+              { label: 'in progress', value: String(items.filter((item) => item.readiness === 'in-progress').length), status: 'pending' },
+              { label: 'failed', value: String(items.filter((item) => item.readiness === 'failed').length), status: 'failed' },
+              { label: 'blocked', value: String(counts.blocked), status: counts.blocked > 0 ? 'blocked' : 'ready' },
+            ]
+          : [
+              { label: 'work items', value: String(counts.total) },
+              { label: 'approved', value: String(counts.approved), status: counts.approved > 0 ? 'ready' : 'pending' },
+              { label: 'review-ready', value: String(counts.reviewReady), status: counts.reviewReady > 0 ? 'pending' : 'not-applicable' },
+              { label: 'generated', value: String(counts.generated), status: counts.generated > 0 ? 'pending' : 'not-applicable' },
+              { label: 'planned', value: String(counts.planned), status: counts.planned > 0 ? 'pending' : 'not-applicable' },
+              { label: 'blocked', value: String(counts.blocked), status: counts.blocked > 0 ? 'blocked' : 'ready' },
+            ];
+        byId('generated-work-summary').innerHTML = summaryMetrics
+          .map(
+            (metric) => `
+              <article class="metric">
+                <span class="eyebrow">${escapeHtml(metric.label)}</span>
+                <strong>${escapeHtml(metric.value)}</strong>
+                ${metric.status ? `<span class="status ${cssKey(metric.status)}">${escapeHtml(metric.status)}</span>` : ''}
+              </article>
+            `,
+          )
+          .join('');
+        byId('generated-work-items').innerHTML = items.map(renderGeneratedWorkItemRow).join('');
+      }
+
+      function renderGeneratedWorkItemRow(item) {
+        if (stageId === '05-test') {
+          return `
+            <tr>
+              <td><strong>${escapeHtml(item.displayId || item.testExecutionKey)}</strong><p class="path">${escapeHtml(item.id)}</p></td>
+              <td>${escapeHtml(item.name)}</td>
+              <td>${escapeHtml(item.feature || 'TBD')}</td>
+              <td>${escapeHtml(item.role || 'TBD')}</td>
+              <td>${escapeHtml(item.selectedStackOrToolFamily || 'not-recorded')}</td>
+              <td><span class="status ${cssKey(item.readiness)}">${escapeHtml(item.readiness)}</span></td>
+              <td class="path">${escapeHtml(item.path || '')}</td>
+              <td>${escapeHtml(item.nextAction || '')}</td>
+            </tr>
+          `;
+        }
+        if (item.workloadKind === 'change-control' || (!item.workloadKind && item.changeSliceKey)) {
+          return `
+            <tr>
+              <td><strong>${escapeHtml(item.displayId || item.changeSliceKey)}</strong><p class="path">${escapeHtml(item.id)}</p></td>
+              <td>${escapeHtml(item.name)}</td>
+              <td>${escapeHtml(item.changeRequestKey || 'TBD')}</td>
+              <td>${escapeHtml(item.replayDepth || 'TBD')}</td>
+              <td>${escapeHtml(item.selectedStackOrToolFamily || 'not-recorded')}</td>
+              <td><span class="status ${cssKey(item.readiness)}">${escapeHtml(item.readiness)}</span></td>
+              <td class="path">${escapeHtml(item.path || '')}</td>
+              <td>${escapeHtml(item.nextAction || '')}</td>
+            </tr>
+          `;
+        }
+
+        return `
+          <tr>
+            <td><strong>${escapeHtml(item.displayId || item.mockId)}</strong><p class="path">${escapeHtml(item.id)}</p></td>
+            <td>${escapeHtml(item.screenOrState || item.name)}</td>
+            <td>${escapeHtml((item.epicRefs || []).join(', ') || 'TBD')}</td>
+            <td>${escapeHtml((item.featureRefs || []).join(', ') || 'TBD')}</td>
+            <td>${escapeHtml((item.backlogItemRefs || []).join(', ') || 'TBD')}</td>
+            <td>${escapeHtml(item.role || 'TBD')}</td>
+            <td><span class="status ${cssKey(item.readiness)}">${escapeHtml(item.readiness)}</span></td>
+            <td class="path">${escapeHtml(item.path || '')}</td>
+            <td>${escapeHtml(item.nextAction || '')}</td>
+          </tr>
+        `;
+      }
+
+      function generatedWorkHeaders() {
+        if (stageId === '05-test') {
+          return ['Execution Set', 'Name', 'Trace / Scope', 'Capability', 'Stack / Tool Family', 'Status', 'Record Path', 'Next Action']
+            .map((label) => `<th>${escapeHtml(label)}</th>`);
+        }
+        return ['Mock', 'Screen / State', 'Epic', 'Feature', 'Backlog Items', 'Role', 'Readiness', 'Path', 'Next Action']
+          .map((label) => `<th>${escapeHtml(label)}</th>`);
+      }
+
+      function renderChangeControlWorkItems() {
+        if (stageId !== '03-develop') return;
+        const items = (workspace.generatedWorkItems ?? []).filter(
+          (item) => item.workloadKind === 'change-control' || (!item.workloadKind && item.changeSliceKey),
+        );
+        if (items.length === 0) return;
+
+        const panel = byId('change-control-work-panel');
+        const blocked = items.filter((item) => item.readiness === 'blocked').length;
+        panel.hidden = false;
+        byId('change-control-summary').innerHTML = [
+          { label: 'change slices', value: String(items.length) },
+          { label: 'ready', value: String(items.filter((item) => ['approved', 'ready'].includes(item.readiness)).length), status: 'ready' },
+          { label: 'planned', value: String(items.filter((item) => item.readiness === 'planned').length), status: 'pending' },
+          { label: 'blocked', value: String(blocked), status: blocked > 0 ? 'blocked' : 'ready' },
+        ].map((metric) =>
+          '<article class="metric"><span class="eyebrow">' + escapeHtml(metric.label) +
+          '</span><strong>' + escapeHtml(metric.value) + '</strong>' +
+          (metric.status ? '<span class="status ' + cssKey(metric.status) + '">' + escapeHtml(metric.status) + '</span>' : '') +
+          '</article>',
+        ).join('');
+        byId('change-control-work-items').innerHTML = items.map(renderGeneratedWorkItemRow).join('');
+      }
+
+      function renderImplementationPlan() {
+        if (stageId === '03-develop') return;
+        if (stageId !== '03-develop') {
+          return;
+        }
+
+        const panel = byId('implementation-plan-panel');
+        const implementationPlan = workspace.artifacts.find(
+          (artifact) => artifact.artifactKey === 'implementation-plan',
+        );
+        const slices = [...(dashboard.slices ?? [])].sort(compareSlices);
+        const counts = {
+          total: slices.length,
+          ready: slices.filter((slice) => slice.readiness === 'ready').length,
+          blocked: slices.filter((slice) => slice.readiness === 'blocked').length,
+          implemented: slices.filter((slice) => slice.status === 'implemented').length,
+          verified: slices.filter((slice) => slice.status === 'verified').length,
+        };
+
+        panel.hidden = false;
+        byId('implementation-plan-path').textContent =
+          implementationPlan?.path ?? 'stages/develop/implementation-plan/implementation-plan.md';
+        byId('slice-summary').innerHTML = [
+          { label: 'active tranche', value: dashboard.summary?.activeTranche ?? 'No active tranche' },
+          { label: 'slices', value: String(counts.total) },
+          { label: 'ready', value: String(counts.ready), status: counts.ready > 0 ? 'ready' : 'pending' },
+          { label: 'blocked', value: String(counts.blocked), status: counts.blocked > 0 ? 'blocked' : 'ready' },
+          { label: 'implemented', value: String(counts.implemented + counts.verified) },
+        ]
+          .map(
+            (metric) => `
+              <article class="metric">
+                <span class="eyebrow">${escapeHtml(metric.label)}</span>
+                <strong>${escapeHtml(metric.value)}</strong>
+                ${metric.status ? `<span class="status ${cssKey(metric.status)}">${escapeHtml(metric.status)}</span>` : ''}
+              </article>
+            `,
+          )
+          .join('');
+        byId('slices').innerHTML =
+          slices.length === 0
+            ? '<tr><td colspan="11">No slices are registered under code-studio-adlc-workbench/slices.</td></tr>'
+            : slices.map(renderSliceRow).join('');
+      }
+
+      function renderRemediationPlan() {
+        if (stageId !== '03-develop') {
+          return;
+        }
+
+        const remediations = [...(workspace.remediationWorkItems ?? [])].sort(compareRemediations);
+        if (remediations.length === 0) {
+          return;
+        }
+
+        const panel = byId('remediation-plan-panel');
+        const remediationIndex = workspace.artifacts.find(
+          (artifact) => artifact.artifactKey === 'remediation-index',
+        );
+        const counts = {
+          total: remediations.length,
+          ready: remediations.filter((item) => item.status === 'ready').length,
+          inProgress: remediations.filter((item) => item.status === 'in-progress').length,
+          fixedPendingRetest: remediations.filter((item) =>
+            ['remediated', 'fixed-pending-retest'].includes(item.status),
+          ).length,
+          blocked: remediations.filter((item) => item.status === 'blocked').length,
+        };
+
+        panel.hidden = false;
+        byId('remediation-index-path').textContent =
+          remediationIndex?.path ?? 'stages/test/defect-register.md';
+        byId('remediation-summary').innerHTML = [
+          { label: 'remediations', value: String(counts.total) },
+          { label: 'ready', value: String(counts.ready), status: counts.ready > 0 ? 'ready' : 'pending' },
+          { label: 'in progress', value: String(counts.inProgress), status: counts.inProgress > 0 ? 'pending' : 'not-applicable' },
+          { label: 'fixed pending retest', value: String(counts.fixedPendingRetest), status: counts.fixedPendingRetest > 0 ? 'ready' : 'pending' },
+          { label: 'blocked', value: String(counts.blocked), status: counts.blocked > 0 ? 'blocked' : 'ready' },
+        ]
+          .map(
+            (metric) => `
+              <article class="metric">
+                <span class="eyebrow">${escapeHtml(metric.label)}</span>
+                <strong>${escapeHtml(metric.value)}</strong>
+                ${metric.status ? `<span class="status ${cssKey(metric.status)}">${escapeHtml(metric.status)}</span>` : ''}
+              </article>
+            `,
+          )
+          .join('');
+        byId('remediations').innerHTML = remediations.map(renderRemediationRow).join('');
+      }
+
+      function renderRemediationRow(item) {
+        return `
+          <tr>
+            <td><strong>${escapeHtml(item.displayId || item.remediationId)}</strong><p class="path">${escapeHtml(item.path || '')}</p></td>
+            <td>${escapeHtml(item.defectIds || 'TBD')}</td>
+            <td>${escapeHtml(item.affectedSlice || 'TBD')}</td>
+            <td>${escapeHtml(item.failedTestSlices || 'TBD')}</td>
+            <td>${escapeHtml(item.capabilities || 'TBD')}</td>
+            <td>${escapeHtml(item.selectedStackOrToolFamily || 'not-recorded')}</td>
+            <td>${escapeHtml(item.decision || 'TBD')}</td>
+            <td><span class="status ${cssKey(item.status)}">${escapeHtml(item.status)}</span></td>
+            <td>${escapeHtml(item.retestTestSlices || 'TBD')}<p class="path">${escapeHtml(item.evidencePath || '')}</p></td>
+            <td>${escapeHtml(item.nextAction || '')}</td>
+          </tr>
+        `;
+      }
+
+      function compareRemediations(left, right) {
+        return String(left.remediationId || '').localeCompare(String(right.remediationId || ''), undefined, {
+          numeric: true,
+          sensitivity: 'base',
+        });
+      }
+
+      function renderSliceRow(slice) {
+        return `
+          <tr>
+            <td><strong>${escapeHtml(slice.sliceId)}</strong><p class="path">${escapeHtml(slice.path)}</p></td>
+            <td>${escapeHtml(slice.name)}</td>
+            <td>${escapeHtml(slice.tranche || 'Unassigned')}</td>
+            <td>${escapeHtml(slice.surface)}</td>
+            <td><span class="status ${cssKey(slice.status)}">${escapeHtml(slice.status)}</span></td>
+            <td><span class="status ${cssKey(slice.readiness)}">${escapeHtml(slice.readiness)}</span></td>
+            <td><span class="status ${cssKey(slice.qaCapabilityStatus || 'not-recorded')}">${escapeHtml(slice.qaCapabilityStatus || 'not-recorded')}</span></td>
+            <td>${escapeHtml(slice.stackToolFamilyStatus || 'not-recorded')}</td>
+            <td><span class="path">${escapeHtml(slice.mockIds || 'n/a')}</span><p class="path">${escapeHtml(slice.mockAuthority || '')}</p></td>
+            <td>${escapeHtml(slice.owner)}</td>
+            <td>${escapeHtml(slice.nextAction)}</td>
+          </tr>
+        `;
+      }
+
+      function compareSlices(left, right) {
+        return (
+          String(left.tranche || '').localeCompare(String(right.tranche || '')) ||
+          String(left.sliceId || '').localeCompare(String(right.sliceId || ''))
+        );
+      }
+
+      function renderActivity(activity) {
+        const artifactRows =
+          activity.artifacts.length === 0
+            ? '<tr><td colspan="3">No activity artifacts declared.</td></tr>'
+            : activity.artifacts
+                .map(
+                  (artifact) => `
+                    <tr>
+                      <td><strong>${escapeHtml(artifact.artifactKey)}</strong></td>
+                      <td><span class="status ${cssKey(artifact.status)}">${escapeHtml(artifact.status)}</span></td>
+                      <td class="path">${escapeHtml(artifact.path)}</td>
+                    </tr>
+                  `,
+                )
+                .join('');
+
+        return `
+          <article class="activity">
+            <div class="activity-head">
+              <span class="ordinal">${escapeHtml(activity.displayId)}</span>
+              <div>
+                <h3>${escapeHtml(activity.name)}</h3>
+                <p class="muted" style="margin-top: 6px">${escapeHtml(activity.purpose)}</p>
+                <p class="muted" style="margin-top: 8px">${escapeHtml(activity.nextAction)}</p>
+              </div>
+              <span class="status ${cssKey(activity.status)}">${escapeHtml(activity.status)}</span>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Artifact</th>
+                  <th>Status</th>
+                  <th>Path</th>
+                </tr>
+              </thead>
+              <tbody>${artifactRows}</tbody>
+            </table>
+            <p class="muted">
+              Primary artifacts present: ${escapeHtml(activity.artifacts.filter((artifact) => artifact.status === 'present').length)} / ${escapeHtml(activity.artifacts.length)}
+            </p>
+            ${renderDecisionCheckpoint(activity.decisionCheckpoint)}
+          </article>
+        `;
+      }
+
+      function renderDecisionCheckpoint(checkpoint) {
+        if (
+          !checkpoint ||
+          !['awaiting-decision', 'checkpoint-required'].includes(checkpoint.status)
+        ) {
+          return '';
+        }
+        return `
+          <section class="decision-checkpoint">
+            <div class="section-head">
+              <div>
+                <span class="eyebrow">Decision Checkpoint</span>
+                <h3>${escapeHtml(checkpoint.checkpointId || 'Decision required')}</h3>
+              </div>
+              <span class="status ${cssKey(checkpoint.status)}">${escapeHtml(checkpoint.status)}</span>
+            </div>
+            <div class="checkpoint-body">${renderCheckpointMarkdown(checkpoint.markdown || '')}</div>
+            <p class="path" style="margin-top: 10px">${escapeHtml(checkpoint.path || '')}</p>
+          </section>
+        `;
+      }
+
+      function renderCheckpointMarkdown(markdown) {
+        const lines = String(markdown || '').split('\n');
+        const chunks = [];
+        let index = 0;
+        while (index < lines.length) {
+          const line = lines[index];
+          if (line.trim() === '') {
+            index += 1;
+            continue;
+          }
+          if (line.trim().startsWith('|')) {
+            const tableLines = [];
+            while (index < lines.length && lines[index].trim().startsWith('|')) {
+              tableLines.push(lines[index]);
+              index += 1;
+            }
+            chunks.push(renderMarkdownTable(tableLines));
+            continue;
+          }
+          if (/^#{1,3}\s+/u.test(line)) {
+            chunks.push(`<h3>${escapeHtml(line.replace(/^#{1,3}\s+/u, ''))}</h3>`);
+            index += 1;
+            continue;
+          }
+          if (/^\s*-\s+/u.test(line)) {
+            const items = [];
+            while (index < lines.length && /^\s*-\s+/u.test(lines[index])) {
+              items.push(lines[index].replace(/^\s*-\s+/u, ''));
+              index += 1;
+            }
+            chunks.push(`<ul>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`);
+            continue;
+          }
+          chunks.push(`<p>${escapeHtml(line)}</p>`);
+          index += 1;
+        }
+        return chunks.join('');
+      }
+
+      function renderMarkdownTable(tableLines) {
+        const rows = tableLines
+          .filter((line) => !/^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/u.test(line))
+          .map((line) =>
+            line
+              .trim()
+              .replace(/^\|/u, '')
+              .replace(/\|$/u, '')
+              .split('|')
+              .map((cell) => cell.trim()),
+          );
+        if (rows.length === 0) {
+          return '';
+        }
+        const [headers, ...bodyRows] = rows;
+        return `
+          <table>
+            <thead><tr>${headers.map((header) => `<th>${escapeHtml(header)}</th>`).join('')}</tr></thead>
+            <tbody>
+              ${bodyRows
+                .map(
+                  (row) =>
+                    `<tr>${headers.map((_, index) => `<td>${escapeHtml(row[index] || '')}</td>`).join('')}</tr>`,
+                )
+                .join('')}
+            </tbody>
+          </table>
+        `;
+      }
+
+      function renderGate(gate) {
+        return `
+          <article class="gate">
+            <span class="status ${cssKey(gate.status)}">${escapeHtml(gate.status)}</span>
+            <h3 style="margin-top: 8px">${escapeHtml(gate.label)}</h3>
+            <p class="muted" style="margin-top: 6px">${escapeHtml(gate.evidence)}</p>
+          </article>
+        `;
+      }
+
+      function renderEmptyAware(items, emptyText, renderer) {
+        return items.length === 0
+          ? `<article class="artifact"><p class="muted">${escapeHtml(emptyText)}</p></article>`
+          : items.map(renderer).join('');
+      }
+
+      render();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delivery Governance Platform — Global Shell</title>
+  <style>
+    :root {
+      --dgp-bg-canvas: #F4F6F9;
+      --dgp-bg-surface: #FFFFFF;
+      --dgp-bg-surface-alt: #EDF1F6;
+      --dgp-text-primary: #0F172A;
+      --dgp-text-secondary: #475569;
+      --dgp-border-subtle: #CBD5E1;
+      --dgp-accent-primary: #2B6CB0;
+      --dgp-accent-hover: #21538A;
+      --dgp-status-green-fg: #157347;
+      --dgp-status-green-bg: #E6F4EC;
+      --dgp-status-amber-fg: #9A5B00;
+      --dgp-status-amber-bg: #FEF3C7;
+      --dgp-status-red-fg: #B42318;
+      --dgp-status-red-bg: #FEE4E2;
+      --dgp-font-display: 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --dgp-font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --dgp-font-mono: 'JetBrains Mono', 'Cascadia Mono', ui-monospace, monospace;
+      --dgp-space-1: 4px;
+      --dgp-space-2: 8px;
+      --dgp-space-3: 12px;
+      --dgp-space-4: 16px;
+      --dgp-space-6: 24px;
+      --dgp-radius-sm: 4px;
+      --dgp-radius-md: 6px;
+      --dgp-radius-lg: 8px;
+      --dgp-radius-pill: 9999px;
+      --dgp-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --dgp-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.14);
+    }
+
+    html[data-theme="dark"] {
+      --dgp-bg-canvas: #0F141B;
+      --dgp-bg-surface: #161D27;
+      --dgp-bg-surface-alt: #1E2734;
+      --dgp-text-primary: #F1F5F9;
+      --dgp-text-secondary: #94A3B8;
+      --dgp-border-subtle: #2B3647;
+      --dgp-accent-primary: #5B9BD5;
+      --dgp-accent-hover: #7BB1E0;
+      --dgp-status-green-fg: #6EE7B7;
+      --dgp-status-green-bg: #103224;
+      --dgp-status-amber-fg: #FCD34D;
+      --dgp-status-amber-bg: #3B2806;
+      --dgp-status-red-fg: #FCA5A5;
+      --dgp-status-red-bg: #3E1315;
+      --dgp-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --dgp-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--dgp-font-sans);
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--dgp-text-primary);
+      background-color: var(--dgp-bg-canvas);
+      overflow-x: hidden;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--dgp-accent-primary);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 1000;
+      padding: var(--dgp-space-2) var(--dgp-space-4);
+      background: var(--dgp-accent-primary);
+      color: #FFFFFF;
+      border-radius: var(--dgp-radius-sm);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 12px;
+    }
+
+    .shell-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--dgp-bg-surface);
+      border-bottom: 1px solid var(--dgp-border-subtle);
+      box-shadow: var(--dgp-shadow-sm);
+    }
+
+    .shell-bar {
+      max-width: 1440px;
+      margin: 0 auto;
+      min-height: 56px;
+      padding: 0 var(--dgp-space-6);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--dgp-space-4);
+    }
+
+    .shell-brand-group {
+      display: flex;
+      align-items: center;
+      gap: var(--dgp-space-3);
+      min-width: 0;
+    }
+
+    .shell-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--dgp-space-2);
+      color: var(--dgp-text-primary);
+      text-decoration: none;
+      font-family: var(--dgp-font-display);
+      font-size: 16px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .shell-brand-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--dgp-radius-sm);
+      background: var(--dgp-accent-primary);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .shell-nav {
+      display: flex;
+      align-items: center;
+      gap: var(--dgp-space-1);
+      flex-wrap: wrap;
+    }
+
+    .shell-nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 32px;
+      padding: 6px 10px;
+      border-radius: var(--dgp-radius-sm);
+      color: var(--dgp-text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+
+    .shell-nav-link:hover {
+      background-color: var(--dgp-bg-surface-alt);
+      color: var(--dgp-text-primary);
+    }
+
+    .shell-nav-link[aria-current="page"] {
+      color: var(--dgp-accent-primary);
+      font-weight: 600;
+      border-bottom-color: var(--dgp-accent-primary);
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    .nav-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 18px;
+      padding: 0 6px;
+      border-radius: var(--dgp-radius-pill);
+      background-color: var(--dgp-status-amber-bg);
+      color: var(--dgp-status-amber-fg);
+      font-size: 11px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .shell-utilities {
+      display: flex;
+      align-items: center;
+      gap: var(--dgp-space-2);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .freshness-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 28px;
+      padding: 4px 10px;
+      border-radius: var(--dgp-radius-pill);
+      background-color: var(--dgp-bg-surface-alt);
+      color: var(--dgp-text-secondary);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 32px;
+      min-height: 32px;
+      padding: 4px 10px;
+      border: 1px solid var(--dgp-border-subtle);
+      border-radius: var(--dgp-radius-sm);
+      background-color: var(--dgp-bg-surface);
+      color: var(--dgp-text-primary);
+      font-family: var(--dgp-font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .icon-btn:hover {
+      background-color: var(--dgp-bg-surface-alt);
+    }
+
+    .mobile-menu-toggle {
+      display: none;
+    }
+
+    .popover-panel {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      width: 280px;
+      padding: var(--dgp-space-3);
+      border: 1px solid var(--dgp-border-subtle);
+      border-radius: var(--dgp-radius-md);
+      background-color: var(--dgp-bg-surface);
+      box-shadow: var(--dgp-shadow-md);
+      z-index: 200;
+    }
+
+    .popover-panel[hidden] {
+      display: none;
+    }
+
+    .popover-title {
+      margin: 0 0 var(--dgp-space-2) 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--dgp-text-primary);
+    }
+
+    .popover-note {
+      margin: 0;
+      font-size: 12px;
+      color: var(--dgp-text-secondary);
+    }
+
+    .shell-breadcrumb-bar {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: var(--dgp-space-3) var(--dgp-space-6) 0;
+    }
+
+    .breadcrumb-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: var(--dgp-space-2);
+      font-size: 12px;
+      color: var(--dgp-text-secondary);
+    }
+
+    .breadcrumb-list a {
+      color: var(--dgp-accent-primary);
+      text-decoration: none;
+    }
+
+    .breadcrumb-list a:hover {
+      text-decoration: underline;
+    }
+
+    .shell-main {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: var(--dgp-space-6);
+    }
+
+    .neutral-canvas {
+      min-height: 420px;
+      padding: var(--dgp-space-6);
+      border: 1px dashed var(--dgp-border-subtle);
+      border-radius: var(--dgp-radius-md);
+      background-color: var(--dgp-bg-surface);
+      display: flex;
+      flex-direction: column;
+      gap: var(--dgp-space-3);
+    }
+
+    .canvas-eyebrow {
+      font-family: var(--dgp-font-mono);
+      font-size: 12px;
+      color: var(--dgp-text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .canvas-title {
+      margin: 0;
+      font-family: var(--dgp-font-display);
+      font-size: 20px;
+      line-height: 28px;
+      font-weight: 600;
+    }
+
+    .canvas-copy {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--dgp-text-secondary);
+    }
+
+    .token-preview-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--dgp-space-2);
+      margin-top: var(--dgp-space-2);
+    }
+
+    .rag-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 26px;
+      padding: 2px 10px;
+      border-radius: var(--dgp-radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .rag-green {
+      color: var(--dgp-status-green-fg);
+      background-color: var(--dgp-status-green-bg);
+    }
+
+    .rag-amber {
+      color: var(--dgp-status-amber-fg);
+      background-color: var(--dgp-status-amber-bg);
+    }
+
+    .rag-red {
+      color: var(--dgp-status-red-fg);
+      background-color: var(--dgp-status-red-bg);
+    }
+
+    @media (max-width: 1120px) {
+      .freshness-pill {
+        display: none;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .shell-bar {
+        padding: 0 var(--dgp-space-4);
+        flex-wrap: wrap;
+      }
+
+      .mobile-menu-toggle {
+        display: inline-flex;
+      }
+
+      .shell-nav {
+        display: none;
+        width: 100%;
+        padding: var(--dgp-space-2) 0 var(--dgp-space-3);
+        border-top: 1px solid var(--dgp-border-subtle);
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .shell-nav.is-open {
+        display: flex;
+      }
+
+      .shell-nav-link {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .shell-breadcrumb-bar {
+        padding: var(--dgp-space-3) var(--dgp-space-4) 0;
+      }
+
+      .shell-main {
+        padding: var(--dgp-space-4);
+      }
+
+      .neutral-canvas {
+        padding: var(--dgp-space-4);
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="shell-header" role="banner">
+    <div class="shell-bar">
+      <div class="shell-brand-group">
+        <button
+          type="button"
+          class="icon-btn mobile-menu-toggle"
+          id="nav-toggle-btn"
+          aria-expanded="false"
+          aria-controls="primary-navigation"
+          aria-label="Toggle primary navigation"
+        >
+          Menu
+        </button>
+        <a class="shell-brand" href="#main-content">
+          <span class="shell-brand-mark" aria-hidden="true">DG</span>
+          <span>Delivery Governance</span>
+        </a>
+      </div>
+
+      <nav class="shell-nav" id="primary-navigation" aria-label="Primary">
+        <a class="shell-nav-link" href="#executive-summary" aria-current="page">Executive summary</a>
+        <a class="shell-nav-link" href="#my-work">My work</a>
+        <a class="shell-nav-link" href="#approvals">Approvals <span class="nav-badge" aria-label="Pending approvals">3</span></a>
+        <a class="shell-nav-link" href="#engagements">Engagements</a>
+        <a class="shell-nav-link" href="#audit-trail">Audit trail</a>
+        <a class="shell-nav-link" href="#data-import">Data import</a>
+        <a class="shell-nav-link" href="#settings">Settings</a>
+      </nav>
+
+      <div class="shell-utilities">
+        <span class="freshness-pill" aria-label="Data freshness">Updated 10:42</span>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="notif-btn"
+          aria-expanded="false"
+          aria-controls="notif-popover"
+          aria-label="Notifications"
+        >
+          Alerts <span class="nav-badge">2</span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle-btn"
+          aria-pressed="false"
+          aria-label="Toggle color theme"
+        >
+          Dark
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="user-menu-btn"
+          aria-expanded="false"
+          aria-controls="user-popover"
+          aria-label="User profile and roles"
+        >
+          User
+        </button>
+
+        <div class="popover-panel" id="notif-popover" role="region" aria-label="Notification center" hidden>
+          <p class="popover-title">Notifications</p>
+          <p class="popover-note">Shared shell popover region for unread governance alerts and approval links.</p>
+        </div>
+
+        <div class="popover-panel" id="user-popover" role="region" aria-label="Account menu" hidden>
+          <p class="popover-title">Signed-in session</p>
+          <p class="popover-note">Displays corporate SSO identity, assigned roles, notification preferences, and sign out.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="shell-breadcrumb-bar" aria-label="Breadcrumb">
+    <ol class="breadcrumb-list">
+      <li><a href="#executive-summary">Executive summary</a></li>
+      <li aria-hidden="true">/</li>
+      <li><span>Shared shell region</span></li>
+    </ol>
+  </nav>
+
+  <main class="shell-main" id="main-content" tabindex="-1">
+    <section class="neutral-canvas" aria-label="Neutral application content slot">
+      <span class="canvas-eyebrow">UX-SHELL-004 · Neutral Content Canvas</span>
+      <h1 class="canvas-title">Shared Application Shell &amp; Semantic Token Frame</h1>
+      <p class="canvas-copy">
+        This neutral canvas establishes the shared layout container, typography scale, light and dark theme tokens, responsive navigation drawer, and accessible status primitives. Route-specific views render inside this slot in downstream screens.
+      </p>
+      <div class="token-preview-row" aria-label="Shared status badge primitives">
+        <span class="rag-badge rag-green"><span aria-hidden="true">●</span> Green</span>
+        <span class="rag-badge rag-amber"><span aria-hidden="true">▲</span> Amber</span>
+        <span class="rag-badge rag-red"><span aria-hidden="true">◆</span> Red</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const navToggleBtn = document.getElementById('nav-toggle-btn');
+      const primaryNav = document.getElementById('primary-navigation');
+      const themeBtn = document.getElementById('theme-toggle-btn');
+      const notifBtn = document.getElementById('notif-btn');
+      const notifPopover = document.getElementById('notif-popover');
+      const userBtn = document.getElementById('user-menu-btn');
+      const userPopover = document.getElementById('user-popover');
+
+      function closePopovers() {
+        notifPopover.hidden = true;
+        notifBtn.setAttribute('aria-expanded', 'false');
+        userPopover.hidden = true;
+        userBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      navToggleBtn.addEventListener('click', function () {
+        const expanded = navToggleBtn.getAttribute('aria-expanded') === 'true';
+        navToggleBtn.setAttribute('aria-expanded', String(!expanded));
+        primaryNav.classList.toggle('is-open', !expanded);
+      });
+
+      themeBtn.addEventListener('click', function () {
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        const nextTheme = isDark ? 'light' : 'dark';
+        root.setAttribute('data-theme', nextTheme);
+        themeBtn.setAttribute('aria-pressed', String(!isDark));
+        themeBtn.textContent = isDark ? 'Dark' : 'Light';
+      });
+
+      notifBtn.addEventListener('click', function () {
+        const willOpen = notifPopover.hidden;
+        closePopovers();
+        notifPopover.hidden = !willOpen;
+        notifBtn.setAttribute('aria-expanded', String(willOpen));
+      });
+
+      userBtn.addEventListener('click', function () {
+        const willOpen = userPopover.hidden;
+        closePopovers();
+        userPopover.hidden = !willOpen;
+        userBtn.setAttribute('aria-expanded', String(willOpen));
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+          closePopovers();
+          if (primaryNav.classList.contains('is-open')) {
+            primaryNav.classList.remove('is-open');
+            navToggleBtn.setAttribute('aria-expanded', 'false');
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "summary": {
+    "title": "Code Studio SAA Dashboard",
+    "description": "Portable blank dashboard snapshot. Generate workflow-dashboard.generated.json for code-studio-adlc-workbench-specific data.",
+    "snapshotDate": "--",
+    "snapshotGeneratedAt": "--",
+    "target": "code-studio-adlc-workbench",
+    "decision": {
+      "status": "Not Ready",
+      "reason": "No generated dashboard snapshot has been loaded.",
+      "score": 0
+    },
+    "activePhase": "Project Intake",
+    "activeTranche": "No active tranche",
+    "sourceOfTruth": "code-studio-adlc-workbench/adlc-config.json, code-studio-adlc-workbench/shared/adlc-backbone.js, local stage artifacts, slices, handoffs, worklogs, and evidence records."
+  },
+  "metrics": [],
+  "phases": [],
+  "overlays": [],
+  "nextActions": [],
+  "slices": [],
+  "coverage": [],
+  "risks": []
+}
