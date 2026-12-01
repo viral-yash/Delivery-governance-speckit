@@ -39,4 +39,4 @@ Tip: if your agent struggles with the size, implement by slice (plan-input.md §
 - Stack left open; constraints and evaluation criteria in `plan-input.md`.
 
 
-<!-- Webhook sync verification -->
+<!-- Webhook sync verification 2 -->
