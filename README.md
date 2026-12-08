@@ -38,5 +38,6 @@ Tip: if your agent struggles with the size, implement by slice (plan-input.md §
 - App becomes source of record after a one-time import; import can be disabled after cut-over.
 - Stack left open; constraints and evaluation criteria in `plan-input.md`.
 
+hello
 
 <!-- Webhook sync verification 5 -->
