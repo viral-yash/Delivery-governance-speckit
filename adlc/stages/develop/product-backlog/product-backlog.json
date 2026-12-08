@@ -2638,6 +2638,48 @@
         "US-015",
         "OPS-001"
       ]
+    },
+    {
+      "id": "US-017",
+      "parentId": "FEAT-013",
+      "workType": "story",
+      "title": "Export Governed Release & Phase-Gate Summary Report to PDF/CSV",
+      "outcome": "Delivery Managers and PMO reviewers can export an engagement's phase-gate checklist, RAG status breakdown, and immutable audit trail to PDF or CSV for executive steering committee review.",
+      "status": "ready",
+      "workOrigin": "new-development",
+      "governancePath": "standard",
+      "sourceRefs": [
+        "BG-001",
+        "BG-003",
+        "SC-004"
+      ],
+      "requirementRefs": [
+        "REQ-012",
+        "REQ-015"
+      ],
+      "acceptanceRefs": [
+        "AC-058",
+        "AC-060"
+      ],
+      "applicabilityRefs": [
+        "SCP-005",
+        "SCP-007"
+      ],
+      "architectureRefs": [
+        "ARCH-ELEM-002",
+        "ARCH-ELEM-003"
+      ],
+      "solutionRefs": [
+        "SOL-OBL-006",
+        "SOL-SCEN-001"
+      ],
+      "qualityRefs": [
+        "QAR-001",
+        "QAR-004"
+      ],
+      "dependencies": [
+        "US-016"
+      ]
     }
   ]
 }
