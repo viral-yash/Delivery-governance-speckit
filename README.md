@@ -37,5 +37,5 @@ Tip: if your agent struggles with the size, implement by slice (plan-input.md §
 - Contract/SOW end dates never drive RAG or leadership highlights (information on the project page only).
 - App becomes source of record after a one-time import; import can be disabled after cut-over.
 - Stack left open; constraints and evaluation criteria in `plan-input.md`.
-HELLO
+
 <!-- Webhook sync verification 7 -->
