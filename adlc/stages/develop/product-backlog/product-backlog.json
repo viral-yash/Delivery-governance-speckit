@@ -114,64 +114,11 @@
       "id": "FEAT-001",
       "parentId": "EPIC-001",
       "workType": "feature",
-      "title": "Monorepo Workspace, Shared Contracts & PostgreSQL 16 Baseline",
-      "outcome": "All developed containers share locked TypeScript 5.7/Node 22.12 LTS packages, normalized error/correlation/clock/redaction helpers, OpenAPI 3.1 contracts, and a verified PostgreSQL 16 schema with append-only immutability and operational seeds.",
       "title": "Monorepo Core, PostgreSQL 16 Immutable Baseline, Entra ID SSO Scope Policy & Accessible Shell",
       "outcome": "Users authenticate via Entra ID in browsers or Teams tabs into the WCAG 2.1 AA Fluent UI shell backed by TypeScript 5.7/Node 22.12 workspaces, PostgreSQL 16 schema dgp, hash-chained AuditEvents, and server-side 404/403 scope isolation.",
       "status": "ready",
       "workOrigin": "new-development",
       "governancePath": "standard",
-      "sourceRefs": [
-        "SCP-007",
-        "SCP-009",
-        "MOD-011",
-        "MOD-012"
-      ],
-      "requirementRefs": [
-        "REQ-015",
-        "REQ-018"
-      ],
-      "completionConditions": [
-        "SOL-OBL-001 through SOL-OBL-005 workspace topology and startup env checks pass tsc -b --noEmit and ESLint security rules (QG-001)",
-        "DATA-VERIFY-001 through DATA-VERIFY-004 pass against ephemeral PostgreSQL 16 confirming 38 tables, 28 indexes, 11 append-only triggers/grants, and v1.0 seed templates"
-      ],
-      "applicabilityRefs": [
-        "SCP-007",
-        "SCP-009"
-      ],
-      "architectureRefs": [
-        "ARCH-ELEM-003",
-        "ARCH-ELEM-004",
-        "ARCH-ELEM-005",
-        "ARCH-ELEM-006",
-        "ADR-001",
-        "ADR-002",
-        "ADR-005"
-      ],
-      "solutionRefs": [
-        "SOL-OBL-001",
-        "SOL-OBL-003",
-        "SOL-OBL-004",
-        "SOL-DEC-001",
-        "SOL-DEC-002",
-        "SOL-DEC-003",
-        "SOL-DEC-008",
-        "SOL-DEC-010",
-        "DATA-MIG-000",
-        "DATA-MIG-001",
-        "DATA-MIG-002",
-        "DATA-MIG-003",
-        "DATA-MIG-004"
-      ],
-      "qualityRefs": [
-        "QAR-002",
-        "QAR-003",
-        "QAR-005",
-        "QG-001",
-        "QG-002",
-        "QG-003",
-        "QA-TOOL-008"
-      ],
       "sourceRefs": [
         "MOD-001",
         "MOD-011",
@@ -186,14 +133,9 @@
         "REQ-017",
         "REQ-018"
       ],
-      "acceptanceRefs": [
-        "AC-001",
-        "AC-002",
-        "AC-003",
-        "AC-004",
-        "AC-005",
-        "AC-057",
-        "AC-058"
+      "completionConditions": [
+        "SOL-OBL-001 through SOL-OBL-005 workspace topology and startup env checks pass tsc -b --noEmit and ESLint security rules (QG-001)",
+        "DATA-VERIFY-001 through DATA-VERIFY-004 pass against ephemeral PostgreSQL 16 confirming 38 tables, 28 indexes, 11 append-only triggers/grants, and v1.0 seed templates"
       ],
       "applicabilityRefs": [
         "SCP-001",
@@ -244,6 +186,15 @@
         "QG-002",
         "QG-003",
         "QA-TOOL-008"
+      ],
+      "acceptanceRefs": [
+        "AC-001",
+        "AC-002",
+        "AC-003",
+        "AC-004",
+        "AC-005",
+        "AC-057",
+        "AC-058"
       ],
       "dependencies": []
     },
@@ -456,7 +407,6 @@
     },
     {
       "id": "US-001",
-      "parentId": "FEAT-002",
       "parentId": "FEAT-001",
       "workType": "story",
       "title": "Enforce Entra ID JWT Verification, Multi-Role can() 404/403 Scope Masking & Audited View-As Mode",
@@ -533,7 +483,6 @@
     },
     {
       "id": "US-002",
-      "parentId": "FEAT-002",
       "parentId": "FEAT-001",
       "workType": "story",
       "title": "Build Fluent UI AppShell, MSAL/Teams Tab Authentication, Role Navigation & No-Role Empty State",
@@ -2408,25 +2357,11 @@
       "id": "FEAT-013",
       "parentId": "EPIC-004",
       "workType": "feature",
-      "title": "Azure IaC Deployment, Peak Load Verification, WCAG/Security Hardening & Cut-Over Readiness",
-      "outcome": "Release candidates pass automated CI security/accessibility gates, k6 load testing at 1,000 active engagements and 200 concurrent users (<=2s summary, <=500ms checklist save), PostgreSQL EXPLAIN ANALYZE plan verification, and Staging quickstart.md A-L acceptance.",
       "title": "Azure IaC Deployment, Peak Load Verification, WCAG/Security Hardening & Staging Cut-Over Acceptance",
       "outcome": "Release candidates pass Azure Bicep deployment, automated CI security/accessibility gates, k6 load testing at 1,000 active engagements and 200 concurrent users (<=2s summary, <=500ms checklist save), PostgreSQL EXPLAIN ANALYZE plan verification, and Staging quickstart.md A-L acceptance.",
       "status": "ready",
       "workOrigin": "operational",
       "governancePath": "standard",
-      "sourceRefs": [
-        "BG-004",
-        "SC-008",
-        "plan-input.md"
-      ],
-      "requirementRefs": [
-        "REQ-018"
-      ],
-      "completionConditions": [
-        "Azure Bicep templates provision Dev, Staging (500+ engagements, 100+ users via DATA-SEED-005), and Production App Service, Worker WebJob, PostgreSQL Flexible Server, and Key Vault (SOL-DEPLOY-001, SOL-DEPLOY-002, SOL-DEPLOY-003)",
-        "QG-003 security scans (ESLint security, npm audit, Semgrep, gitleaks, OWASP ASVS L2 checks) and QG-004 k6 benchmark + EXPLAIN ANALYZE (DATA-VERIFY-005) + Playwright/Axe (1440/768/360px & Teams) pass zero critical defects"
-      ],
       "sourceRefs": [
         "BG-004",
         "SC-008",
@@ -2438,6 +2373,10 @@
         "REQ-014",
         "REQ-015",
         "REQ-018"
+      ],
+      "completionConditions": [
+        "Azure Bicep templates provision Dev, Staging (500+ engagements, 100+ users via DATA-SEED-005), and Production App Service, Worker WebJob, PostgreSQL Flexible Server, and Key Vault (SOL-DEPLOY-001, SOL-DEPLOY-002, SOL-DEPLOY-003)",
+        "QG-003 security scans (ESLint security, npm audit, Semgrep, gitleaks, OWASP ASVS L2 checks) and QG-004 k6 benchmark + EXPLAIN ANALYZE (DATA-VERIFY-005) + Playwright/Axe (1440/768/360px & Teams) pass zero critical defects"
       ],
       "acceptanceRefs": [
         "AC-045",
@@ -2493,19 +2432,11 @@
       "id": "OPS-001",
       "parentId": "FEAT-013",
       "workType": "operational-improvement",
-      "title": "Provision Azure Bicep Infrastructure, CI Security/Axe Gates, k6 1,000/200 Benchmark & Staging Cut-Over Walkthrough",
-      "outcome": "Production-ready Azure App Service/PostgreSQL IaC, CI security/visual/a11y pipelines, k6 performance proof, and quickstart.md Sections A-L + cut-over checklist pass Release Gate 4 cleanly.",
       "title": "Provision Azure Bicep Infrastructure, CI Security/Axe Gates & k6 1,000/200 Load Benchmark",
       "outcome": "Production-ready Azure App Service/PostgreSQL IaC, CI security/visual/a11y pipelines, and k6 + EXPLAIN ANALYZE performance proof satisfy Release Gate 4 capacity and hardening obligations.",
       "status": "ready",
       "workOrigin": "operational",
       "governancePath": "standard",
-      "sourceRefs": [
-        "BG-004",
-        "SC-008",
-        "plan-input.md",
-        "quickstart.md"
-      ],
       "sourceRefs": [
         "BG-004",
         "SC-008",
@@ -2680,6 +2611,14 @@
       "dependencies": [
         "US-016"
       ]
+    },
+    {
+      "id": "EPIC-005",
+      "workType": "epic",
+      "title": "test story",
+      "outcome": "testing for devlopment viral then",
+      "status": "ready",
+      "dependencies": []
     }
   ]
 }
